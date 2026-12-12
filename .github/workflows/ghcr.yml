@@ -10,7 +10,9 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
+  # NOTE: GHCR requires a fully lowercase image path; the owner "0xHO" is
+  # mixed-case, so github.repository cannot be used verbatim.
+  REGISTRY_IMAGE: ghcr.io/0xho/dht-crawler
 
 permissions:
   contents: write

@@ -95,7 +95,7 @@ To upgrade your installation you can run:
 
 ```sh
 docker compose down dht-crawler
-docker pull ghcr.io/0xHO/dht-crawler:latest
+docker pull ghcr.io/0xho/dht-crawler:latest
 docker compose up -d dht-crawler
 ```
 

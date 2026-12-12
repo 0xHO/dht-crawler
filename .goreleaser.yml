@@ -54,7 +54,7 @@ release:
 
     ## Docker images
 
-    - `docker pull ghcr.io/0xHO/dht-crawler:{{ .Tag }}`
+    - `docker pull ghcr.io/0xho/dht-crawler:{{ .Tag }}`
 
     ## What to do next?
 
