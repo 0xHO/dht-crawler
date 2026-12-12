@@ -1,10 +1,3 @@
----
-title: External Resources
-description: Community-developed resources, tools and packages for DHTCrawler
-layout: default
-nav_order: 7
----
-
 # External Resources
 
 Community members have developed the following resources, tools and packages; these are not maintained under the **DHTCrawler** project:

@@ -1,9 +1,3 @@
----
-title: Home
-layout: default
-nav_order: -1
----
-
 # DHTCrawler
 
 **A self-hosted BitTorrent DHT crawler with a local HTTP API and MySQL 8 storage.**
@@ -13,9 +7,7 @@ enrichment, and the MySQL-backed persistence layer. Content classification, the
 GraphQL API, the Angular web UI, the Torznab feed and the queue workers are
 **not** built here.
 
-{: .warning-title }
-
-> Important
+> **Important**
 >
 > This software is currently in alpha. It is ready to preview some interesting and unique features, but there will likely be bugs, as well as API and database schema changes before the (currently theoretical) 1.0 release. If you'd like to support this project and help it gain momentum, please **[give it a star on GitHub](https://github.com/0xHO/dht-crawler)** or **[sponsor it on OpenCollective](https://opencollective.com/bitmagnet)**.
 

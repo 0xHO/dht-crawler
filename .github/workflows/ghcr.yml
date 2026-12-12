@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - "v*.*.*"
+  # Manual trigger: used for the first GHCR publish of an existing tag
+  # (gh workflow run ghcr.yml --ref v0.10.1-beta.2).
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io

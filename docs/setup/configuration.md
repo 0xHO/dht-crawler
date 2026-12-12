@@ -1,14 +1,6 @@
----
-title: Configuration
-description: Configuration options for DHTCrawler
-parent: Setup
-layout: default
-nav_order: 2
----
-
 # Configuration
 
-**DHTCrawler** exposes quite a few configuration options. You shouldn't have to worry about most of them, but they are available for tinkering. If you're using the [example docker-compose file]({% link setup/installation.md %}#docker) then things _should_ "just work". I'll only cover only some of the more important options here:
+**DHTCrawler** exposes quite a few configuration options. You shouldn't have to worry about most of them, but they are available for tinkering. If you're using the [example docker-compose file](installation.md#docker) then things _should_ "just work". I'll only cover only some of the more important options here:
 
 - `mysql.host`, `mysql.port`, `mysql.name`, `mysql.user`, `mysql.password` (default: `localhost`, `3306`, `dhtcrawler`, `root`, _empty_): Set these values to configure connection to your MySQL database.
 - `mysql.dsn`: Alternatively a MySQL Data Source Name (DSN) can be specified, in the form `user:password@tcp(host:port)/database?params`. If specified, all other `mysql.*` options are ignored.
@@ -39,8 +31,9 @@ http_server:
       - https://example2.com
 ```
 
-{: .note }
-This is not a suggested configuration file, it's just an example of how to specify configuration values.
+> **Note**
+>
+> This is not a suggested configuration file, it's just an example of how to specify configuration values.
 
 To configure these same values with environment variables, upper-case the path and replace all dots with underscores, for example:
 
@@ -60,8 +53,9 @@ In order of precedence, configuration values will be read from:
 - `config.yml` in the [XDG-compliant](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) config location for the current user (for example on MacOS this is `~/Library/Application Support/dhtcrawler/config.yml`)
 - Default values
 
-{: .warning }
-Environment variables can be used to configure simple scalar types (strings, numbers, booleans) and slice types (arrays). For more complex configuration types such as maps you'll have to use YAML configuration. **DHTCrawler** will exit with an error if it's unable to parse a provided configuration value.
+> **Warning**
+>
+> Environment variables can be used to configure simple scalar types (strings, numbers, booleans) and slice types (arrays). For more complex configuration types such as maps you'll have to use YAML configuration. **DHTCrawler** will exit with an error if it's unable to parse a provided configuration value.
 
 ## VPN configuration
 

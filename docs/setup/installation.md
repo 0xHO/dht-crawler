@@ -1,11 +1,3 @@
----
-title: Installation
-description: Installation instructions for DHTCrawler
-parent: Setup
-layout: default
-nav_order: 1
----
-
 # Installation
 
 ## Docker

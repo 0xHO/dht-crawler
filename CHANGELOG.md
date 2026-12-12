@@ -13,9 +13,11 @@ fork 版本号沿用上游 `v0.10.x` 线。
 - **全量改名**：项目名 `bitmagnet` → `DHTCrawler`（GitHub slug `dht-crawler`，Go module `github.com/0xHO/dhtcrawler`）；二进制名 `dhtcrawler`（`373d709`）
 - Docker 镜像 `ghcr.io/0xHO/dht-crawler`、发行包名与 compose 服务名/容器名 `dht-crawler`（`8d5d129`、`344c055`）
 - 运行时标识随改名：数据库名与用户 `dhtcrawler`、xdg 配置目录 `~/.config/dhtcrawler`（保留旧路径回退读取）、Prometheus namespace `dhtcrawler`、健康检查 `name` 字段 `dhtcrawler`（`8d5d129`）
-- 文档站目录 `bitmagnet.io/` → `docs/`（`3ad12e8`）；Pages 工作流触发分支改为 `main`（改名后 `bitmagnet.io` 分支已不存在）
+- 文档目录 `bitmagnet.io/` → `docs/`（`3ad12e8`）
 - 文档按本 fork 现状重写：删除 web UI、GraphQL、Torznab、`/import`、分类器、仪表盘与 CLI 相关页面与文案（本 fork 无 CLI，worker 随进程自动启动）
 - DHT 客户端标识随改名切换：node ID 后缀与 peer ID 前缀由 `-BM0001-` 改为 `-DC0001-`（网络可见的身份变更，旧身份记录不再可比对）
+- 文档不再依赖 Jekyll 站点：删除站点脚手架（`Gemfile`、`_config.yml`、`_includes/`、`_plugins/`、`_sass/`、`assets/`、`404.md`）与 Pages 发布工作流，改为仓库内纯 Markdown 文档；`Taskfile.yml` 的 `build-docsite`/`serve-docsite`、flake 的 ruby/jekyll/bundler 依赖同步移除
+- CodeQL 分析矩阵移除 `ruby`（仓库已无 Ruby 代码）
 
 **破坏性变更**：存储仅支持 MySQL 8——PostgreSQL 支持已完全移除（`bbccada`）；
 现有部署需新建 MySQL 库并全量重新同步。
@@ -34,6 +36,7 @@ fork 版本号沿用上游 `v0.10.x` 线。
 
 ### Removed
 
+- GitHub Pages 发布工作流与 Jekyll 文档站脚手架（不再发布站点，文档以仓库内 Markdown 形式提供）
 - PostgreSQL 后端支持（`bbccada`）
 - GraphQL 服务面：gqlfx、resolvers、gql.gen 与手写转换器（`d813f43`）
 - Web UI、cobra/dev 模块、reprocess CLI 与队列化应用装配（`1d2a93c`）

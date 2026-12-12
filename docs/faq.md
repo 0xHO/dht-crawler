@@ -1,10 +1,3 @@
----
-title: FAQ
-description: Frequently Asked Questions about DHTCrawler
-layout: default
-nav_order: 1
----
-
 # Frequently Asked Questions
 
 ## Does **DHTCrawler** download or distribute any illegal or copyright-infringing content?
@@ -29,9 +22,7 @@ If everything is working, **DHTCrawler** will begin persisting torrents to the M
 
 ## **DHTCrawler** isn't finding any new torrents, what's wrong?
 
-{: .warning-title }
-
-> Important
+> **Important**
 >
 > **DHTCrawler** is known to work well on Linux and MacOS; if it isn't finding new torrents when running on these platforms, this is probably due to a misconfiguration, rather than a bug in the software.
 >
@@ -49,7 +40,7 @@ The container logs and the metrics endpoint are the tools for diagnosing a stall
 
 ## At what rate will **DHTCrawler** crawl torrents from the DHT?
 
-This will depend on a number of factors, including your hardware and network conditions, and your [`dht_crawler.scaling_factor` configuration](/setup/configuration.html). Typically it can be anything from 100 to 1,000 torrents per minute. Crawling is likely to slow down as your index grows larger, as it's more likely that any discovered torrent will already be in your index.
+This will depend on a number of factors, including your hardware and network conditions, and your [`dht_crawler.scaling_factor` configuration](setup/configuration.md). Typically it can be anything from 100 to 1,000 torrents per minute. Crawling is likely to slow down as your index grows larger, as it's more likely that any discovered torrent will already be in your index.
 
 ## How can I see exactly how many torrents **DHTCrawler** has crawled in the current session?
 
@@ -69,4 +60,4 @@ No. The DHT crawler works by sampling random info hashes from the network, and w
 
 ## Can I run multiple **DHTCrawler** instances pointing to the same database?
 
-Yes you can, just point multiple instances to one database and it will work - _but_ it will put more load on the database and cause the app to run slower. An alternative is to run multiple instances with multiple databases, and periodically [merge the databases](/guides/backup-restore-merge.html).
+Yes you can, just point multiple instances to one database and it will work - _but_ it will put more load on the database and cause the app to run slower. An alternative is to run multiple instances with multiple databases, and periodically [merge the databases](guides/backup-restore-merge.md).

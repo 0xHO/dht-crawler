@@ -4,11 +4,8 @@
 .idea
 /data
 /dhtcrawler
-/docs/_site
 /export.sql
 dump.rdb
-.jekyll-cache
-.sass-cache
 
 # Node
 npm-debug.log
@@ -32,14 +29,12 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-.sass-cache/
 testem.log
 
 # System files
 .DS_Store
 Thumbs.db
 
-/_site/
 /tmp/
 .gocache/
 .gomodcache/

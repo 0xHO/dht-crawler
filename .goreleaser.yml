@@ -58,7 +58,7 @@ release:
 
     ## What to do next?
 
-    - Read the [documentation](https://0xHO.github.io/dht-crawler/)
+    - Read the [documentation](https://github.com/0xHO/dht-crawler/tree/main/docs)
     - Upstream community: [bitmagnet Discord](https://discord.gg/6mFNszX8qM)
 
 checksum:
@@ -84,7 +84,7 @@ changelog:
 
 nfpms:
   - package_name: dht-crawler
-    homepage: https://0xHO.github.io/dht-crawler/
+    homepage: https://github.com/0xHO/dht-crawler
     maintainer: 0xHO <0xHO@users.noreply.github.com>
     description: |-
       DHTCrawler is a self-hosted BitTorrent DHT crawler with a local

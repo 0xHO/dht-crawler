@@ -17,12 +17,9 @@
       devShells = {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            bundler
             go
             go-task
             golangci-lint
-            jekyll
-            ruby
           ];
         };
       };

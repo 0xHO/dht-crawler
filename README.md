@@ -2,7 +2,7 @@
 
 A self-hosted BitTorrent DHT crawler with a local HTTP API and MySQL 8 storage. This fork keeps only the crawler slice of bitmagnet: the content classifier, GraphQL API, web UI, torznab feed and queue workers of the original project are not built here.
 
-Docs: [0xHO.github.io/dht-crawler](https://0xHO.github.io/dht-crawler/) (site source in [docs/](docs/)). The original project lives at [bitmagnet.io](https://bitmagnet.io).
+Docs: [docs/](docs/) in this repository. The original project lives at [bitmagnet.io](https://bitmagnet.io).
 
 ## Fork notice
 

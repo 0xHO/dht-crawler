@@ -1,19 +1,8 @@
----
-title: Tech Stack
-description: The technology stack used in DHTCrawler
-parent: Guides
-layout: default
-nav_order: 10
-redirect_from:
-  - /internals-development.html
-  - /internals-development/dht-crawler.html
-  - /internals-development/tech-stack.html
----
-
 # The Tech Stack
 
-{: .highlight }
-Are you an experienced developer with knowledge of GoLang, MySQL and/or BitTorrent protocols? This project is maintained as a focused fork of the upstream BitTorrent indexer, trimmed down to the crawler. If you're interested in contributing please [review the open issues](https://github.com/0xHO/dht-crawler/issues) and feel free to open a PR!
+> **Note**
+>
+> Are you an experienced developer with knowledge of GoLang, MySQL and/or BitTorrent protocols? This project is maintained as a focused fork of the upstream BitTorrent indexer, trimmed down to the crawler. If you're interested in contributing please [review the open issues](https://github.com/0xHO/dht-crawler/issues) and feel free to open a PR!
 
 ## MySQL
 

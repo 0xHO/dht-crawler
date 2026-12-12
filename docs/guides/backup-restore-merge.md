@@ -1,13 +1,3 @@
----
-title: Backup, Restore & Merge
-description: How to backup, restore, merge and share DHTCrawler databases
-parent: Guides
-layout: default
-nav_order: 7
-redirect_from:
-  - /tutorials/backup-restore-merge.html
----
-
 # Backup, Restore & Merge
 
 It's a good idea to take periodic backups of the **DHTCrawler** database. A system crash might corrupt the database, in which case MySQL may refuse to start, or start with the InnoDB tables in an inconsistent state.
@@ -16,16 +6,15 @@ Perhaps you'd like to move your **DHTCrawler** installation to a new server, or 
 
 This tutorial will show you how to backup, restore and merge **DHTCrawler** databases.
 
-{: .note-title }
-
-> Pre-requisites
+> **Pre-requisites**
 >
 > - [x] You'll need to have `mysqldump` and `mysql` installed. These are part of the MySQL client package. Use Google to find out how to install these tools on your operating system.
 
 ## Taking a backup
 
-{: .warning }
-If you intend to import your backup to another **DHTCrawler** instance, you should ensure the other instance is the same version. If the other instance is already a higher version, you'll need to upgrade the instance you're backing up from before taking a backup.
+> **Warning**
+>
+> If you intend to import your backup to another **DHTCrawler** instance, you should ensure the other instance is the same version. If the other instance is already a higher version, you'll need to upgrade the instance you're backing up from before taking a backup.
 
 The following command will take a backup of the critical **DHTCrawler** data and save it to a file named `export.sql`. (note this is not a full backup of the database which would include creation of tables, indexes etc.). By exporting with the `--data-only` flag the resulting file can be imported into a new or existing installation, after **DHTCrawler** has run its migrations to set up the database and tables.
 
@@ -58,8 +47,9 @@ mysqldump \
         > backup.sql
 ```
 
-{: .note }
-`--replace` emits `REPLACE INTO` statements, so that a backup can be restored into a database that already contains data without failing on duplicate primary keys. `--skip-extended-insert` writes one row per `INSERT` statement, which keeps the file readable and makes a partial restore easier.
+> **Note**
+>
+> `--replace` emits `REPLACE INTO` statements, so that a backup can be restored into a database that already contains data without failing on duplicate primary keys. `--skip-extended-insert` writes one row per `INSERT` statement, which keeps the file readable and makes a partial restore easier.
 
 ## Restoring a backup, or merging into another **DHTCrawler** instance
 

@@ -38,20 +38,6 @@ tasks:
     cmds:
       - go build -ldflags "-X github.com/0xHO/dhtcrawler/internal/version.GitTag=$(git describe --tags --always --dirty)"
 
-  build-docsite:
-    dir: ./docs
-    cmds:
-      - bundle install
-      - bundle exec jekyll build
-
-  serve-docsite:
-    dir: ./docs
-    cmds:
-      - bundle exec jekyll serve --host {{.HOST}} --port {{.PORT}} --livereload
-    vars:
-      HOST: localhost
-      PORT: 3335
-
   create-migration:
     dir: ./migrations
     cmds:

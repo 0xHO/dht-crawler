@@ -1,13 +1,3 @@
----
-title: Text Search
-description: Using DHTCrawler's text search
-parent: Guides
-layout: default
-nav_order: 2
-redirect_from:
-  - /tutorials/text-search.html
----
-
 # Text Search
 
 Text search has been designed to "just work", but understanding the available syntax and features can help you get the most out of it.
@@ -56,13 +46,14 @@ The search query parser is forgiving: any string is valid text search input, and
 - Search queries are translated to MySQL boolean-mode full-text queries, using `MATCH (tsv) AGAINST (? IN BOOLEAN MODE)`. Boolean mode supports the `+` (required), `-` (excluded) and `*` (prefix wildcard) operators, plus the natural-language operators `AND`, `OR` and `NEAR` that are available in non-boolean mode.
 - Search terms are normalised by **DHTCrawler**'s own tokenizer before being passed to MySQL, so that punctuation is treated as whitespace and text is normalised to ASCII (see [Normalisation](#normalisation) above).
 
-{: .note }
-MySQL's default full-text tokenizer settings are not suitable for **DHTCrawler**. The database server must therefore be started with:
+> **Note**
+>
+> MySQL's default full-text tokenizer settings are not suitable for **DHTCrawler**. The database server must therefore be started with:
+>
+> - `innodb_ft_min_token_size=1` - MySQL's default is `3`, which means single-character tokens (important for CJK text) would never be indexed.
+> - `innodb_ft_enable_stopword=0` - MySQL's default is `1`, which excludes a built-in list of English stopwords such as "the" and "in" from the index, making them unsearchable.
 
-- `innodb_ft_min_token_size=1` - MySQL's default is `3`, which means single-character tokens (important for CJK text) would never be indexed.
-- `innodb_ft_enable_stopword=0` - MySQL's default is `1`, which excludes a built-in list of English stopwords such as "the" and "in" from the index, making them unsearchable.
-
-The [docker-compose example]({% link setup/installation.md %}#docker) includes these options in the `command` section of the `mysql` service. If you run your own MySQL server you'll need to set them there too, for example in `/etc/mysql/conf.d/dhtcrawler.cnf`:
+The [docker-compose example](../setup/installation.md#docker) includes these options in the `command` section of the `mysql` service. If you run your own MySQL server you'll need to set them there too, for example in `/etc/mysql/conf.d/dhtcrawler.cnf`:
 
 ```ini
 [mysqld]
@@ -70,5 +61,6 @@ innodb_ft_min_token_size=1
 innodb_ft_enable_stopword=0
 ```
 
-{: .warning }
-Changing these options requires the FULLTEXT indexes to be rebuilt in order to take effect on existing data. If you change them after **DHTCrawler** has already indexed content, you should drop and recreate the FULLTEXT indexes (or re-index the affected content).
+> **Warning**
+>
+> Changing these options requires the FULLTEXT indexes to be rebuilt in order to take effect on existing data. If you change them after **DHTCrawler** has already indexed content, you should drop and recreate the FULLTEXT indexes (or re-index the affected content).
