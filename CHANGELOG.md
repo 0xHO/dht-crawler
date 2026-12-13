@@ -11,7 +11,7 @@ fork 版本号沿用上游 `v0.10.x` 线。
 
 ### Changed
 - **全量改名**：项目名 `bitmagnet` → `DHTCrawler`（GitHub slug `dht-crawler`，Go module `github.com/0xHO/dhtcrawler`）；二进制名 `dhtcrawler`（`373d709`）
-- Docker 镜像 `ghcr.io/0xHO/dht-crawler`、发行包名与 compose 服务名/容器名 `dht-crawler`（`8d5d129`、`344c055`）
+- Docker 镜像 `ghcr.io/0xho/dht-crawler`、发行包名与 compose 服务名/容器名 `dht-crawler`（`8d5d129`、`344c055`）
 - 运行时标识随改名：数据库名与用户 `dhtcrawler`、xdg 配置目录 `~/.config/dhtcrawler`（保留旧路径回退读取）、Prometheus namespace `dhtcrawler`、健康检查 `name` 字段 `dhtcrawler`（`8d5d129`）
 - 文档目录 `bitmagnet.io/` → `docs/`（`3ad12e8`）
 - 文档按本 fork 现状重写：删除 web UI、GraphQL、Torznab、`/import`、分类器、仪表盘与 CLI 相关页面与文案（本 fork 无 CLI，worker 随进程自动启动）
