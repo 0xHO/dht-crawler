@@ -30,7 +30,7 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
 	_torrent.InfoHash = field.NewField(tableName, "info_hash")
 	_torrent.Name = field.NewString(tableName, "name")
 	_torrent.Size = field.NewUint(tableName, "size")
-	_torrent.Private = field.NewBool(tableName, "private")
+	_torrent.Private = field.NewBool(tableName, "is_private")
 	_torrent.CreatedAt = field.NewTime(tableName, "created_at")
 	_torrent.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_torrent.FilesStatus = field.NewField(tableName, "files_status")
@@ -125,7 +125,7 @@ func (t *torrent) updateTableName(table string) *torrent {
 	t.InfoHash = field.NewField(table, "info_hash")
 	t.Name = field.NewString(table, "name")
 	t.Size = field.NewUint(table, "size")
-	t.Private = field.NewBool(table, "private")
+	t.Private = field.NewBool(table, "is_private")
 	t.CreatedAt = field.NewTime(table, "created_at")
 	t.UpdatedAt = field.NewTime(table, "updated_at")
 	t.FilesStatus = field.NewField(table, "files_status")
@@ -151,7 +151,7 @@ func (t *torrent) fillFieldMap() {
 	t.fieldMap["info_hash"] = t.InfoHash
 	t.fieldMap["name"] = t.Name
 	t.fieldMap["size"] = t.Size
-	t.fieldMap["private"] = t.Private
+	t.fieldMap["is_private"] = t.Private
 	t.fieldMap["created_at"] = t.CreatedAt
 	t.fieldMap["updated_at"] = t.UpdatedAt
 	t.fieldMap["files_status"] = t.FilesStatus

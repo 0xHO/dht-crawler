@@ -1,6 +1,7 @@
 package app
 
 import (
+	"os"
 	"time"
 
 	"github.com/0xHO/dhtcrawler/internal/app/appfx"
@@ -10,17 +11,31 @@ import (
 	"go.uber.org/zap"
 )
 
-// startTimeout bounds the whole fx start phase, which includes applying
-// database migrations. The crawler-only baseline is a single large migration
-// and DDL is not transactional, so a start timeout mid-migration leaves the
-// schema half-applied and the next boot fails with "table already exists".
-const startTimeout = 10 * time.Minute
+// defaultStartTimeout bounds the whole fx start phase, which includes applying
+// database migrations. DDL is not transactional, so a start timeout in the
+// middle of a migration aborts it half-way (goose resumes on the next boot, but
+// big tables are rebuilt more than once). Schema migrations that add comments
+// to the multi-hundred-megabyte tables (torrents, torrent_file_lists,
+// torrent_classifications) rebuild them and take well over ten minutes on a
+// populated database, hence the generous default. Override with
+// DHT_CRAWLER_START_TIMEOUT (e.g. "45m") for slower disks.
+const defaultStartTimeout = 60 * time.Minute
+
+func startTimeout() time.Duration {
+	if v := os.Getenv("DHT_CRAWLER_START_TIMEOUT"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil && d > 0 {
+			return d
+		}
+	}
+
+	return defaultStartTimeout
+}
 
 // New is the crawler-only minimal entry: it starts the process directly with
 // all registered workers enabled (dht_crawler + http_server). No CLI parsing.
 func New() *fx.App {
 	return fx.New(
-		fx.StartTimeout(startTimeout),
+		fx.StartTimeout(startTimeout()),
 		appfx.New(),
 		loggingfx.WithLogger(),
 		fx.Invoke(func(

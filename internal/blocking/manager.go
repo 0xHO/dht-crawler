@@ -115,10 +115,12 @@ func deleteTorrents(ctx context.Context, tx *sql.Tx, hashes []protocol.ID) error
 
 // loadBloomFilter reads the persisted bloom filter bytes, if any.
 func loadBloomFilter(ctx context.Context, tx *sql.Tx) (*bloom.StableBloomFilter, bool, error) {
+	const query = "SELECT filter_payload FROM bloom_filters" +
+		" WHERE filter_key = ?"
+
 	var data []byte
 
-	err := tx.QueryRowContext(ctx, "SELECT `bytes` FROM bloom_filters WHERE `key` = ?", blockedTorrentsBloomFilterKey).
-		Scan(&data)
+	err := tx.QueryRowContext(ctx, query, blockedTorrentsBloomFilterKey).Scan(&data)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, false, nil
@@ -147,8 +149,8 @@ func saveBloomFilter(ctx context.Context, tx *sql.Tx, bf *bloom.StableBloomFilte
 	}
 
 	_, err := tx.ExecContext(ctx,
-		"INSERT INTO bloom_filters (`key`, `bytes`, created_at, updated_at) VALUES (?, ?, ?, ?) "+
-			"ON DUPLICATE KEY UPDATE `bytes` = VALUES(`bytes`), updated_at = VALUES(updated_at)",
+		"INSERT INTO bloom_filters (filter_key, filter_payload, created_at, updated_at) VALUES (?, ?, ?, ?) "+
+			"ON DUPLICATE KEY UPDATE filter_payload = VALUES(filter_payload), updated_at = VALUES(updated_at)",
 		blockedTorrentsBloomFilterKey, buf.Bytes(), now, now)
 	if err != nil {
 		return fmt.Errorf("failed to save bloom filter record: %w", err)
