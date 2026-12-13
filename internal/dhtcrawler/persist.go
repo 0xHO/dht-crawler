@@ -23,7 +23,7 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 		case is := <-c.persistTorrents.Out():
 			torrentsToPersist := make([]*model.Torrent, 0, len(is))
 
-			var torrentFilesToPersist []*model.TorrentFile
+			var torrentFileListsToPersist []*model.TorrentFileList
 
 			var torrentSourcesToPersist []*model.TorrentsTorrentSource
 
@@ -38,13 +38,12 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 
 				hashMap[i.infoHash] = i
 
-				if t, err := createTorrentModel(
+				if t, fileList, err := createTorrentModel(
 					i.infoHash, i.metaInfo, c.savePieces, c.saveFilesThreshold); err != nil {
 					c.logger.Errorf("error creating torrent model: %s", err.Error())
 				} else {
-					for _, f := range t.Files {
-						fc := f
-						torrentFilesToPersist = append(torrentFilesToPersist, &fc)
+					if fileList != nil {
+						torrentFileListsToPersist = append(torrentFileListsToPersist, fileList)
 					}
 
 					t.Files = nil
@@ -76,10 +75,12 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 				}).CreateInBatches(torrentsToPersist, 100); err != nil {
 					return err
 				}
-				if len(torrentFilesToPersist) > 0 {
-					if err := tx.WithContext(ctx).TorrentFile.Clauses(clause.OnConflict{
-						DoNothing: true,
-					}).CreateInBatches(torrentFilesToPersist, 100); err != nil {
+				if len(torrentFileListsToPersist) > 0 {
+					if err := tx.TorrentFile.UnderlyingDB().WithContext(ctx).
+						Table(model.TableNameTorrentFileList).
+						Clauses(clause.OnConflict{
+							DoNothing: true,
+						}).CreateInBatches(torrentFileListsToPersist, 100).Error; err != nil {
 						return err
 					}
 				}
@@ -120,7 +121,7 @@ func createTorrentModel(
 	info metainfo.Info,
 	savePieces bool,
 	saveFilesThreshold uint,
-) (model.Torrent, error) {
+) (model.Torrent, *model.TorrentFileList, error) {
 	name := info.BestName()
 
 	private := false
@@ -136,7 +137,10 @@ func createTorrentModel(
 		filesCount = model.NewNullUint(uint(len(info.Files)))
 	}
 
-	files := make([]model.TorrentFile, 0, min(int(saveFilesThreshold), len(info.Files)))
+	var fileList *model.TorrentFileList
+
+	paths := make([]string, 0, min(int(saveFilesThreshold), len(info.Files)))
+	sizes := make([]uint, 0, min(int(saveFilesThreshold), len(info.Files)))
 
 	for i, file := range info.Files {
 		if i >= int(saveFilesThreshold) {
@@ -144,12 +148,13 @@ func createTorrentModel(
 			break
 		}
 
-		files = append(files, model.TorrentFile{
-			InfoHash: hash,
-			Index:    uint(i),
-			Path:     file.DisplayPath(&info),
-			Size:     uint(file.Length),
-		})
+		paths = append(paths, file.DisplayPath(&info))
+		sizes = append(sizes, uint(file.Length))
+	}
+
+	if len(paths) > 0 {
+		packed := model.PackTorrentFileList(hash, paths, sizes)
+		fileList = &packed
 	}
 
 	var pieces model.TorrentPieces
@@ -167,7 +172,6 @@ func createTorrentModel(
 		Size:        uint(info.TotalLength()),
 		Private:     private,
 		Pieces:      pieces,
-		Files:       files,
 		FilesStatus: filesStatus,
 		FilesCount:  filesCount,
 		Sources: []model.TorrentsTorrentSource{
@@ -176,7 +180,7 @@ func createTorrentModel(
 				InfoHash: hash,
 			},
 		},
-	}, nil
+	}, fileList, nil
 }
 
 // runPersistSources waits on the persistSources channel for scraped torrents, and persists sources
