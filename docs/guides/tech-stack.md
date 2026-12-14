@@ -26,7 +26,7 @@ The repository includes a Nix shell for a reproducible development environment. 
 ## Other tooling
 
 - The repository includes a [Taskfile](https://taskfile.dev/) containing several useful development scripts
-- GitHub actions are used for CI, building the Docker image and for building this website
+- GitHub actions are used for CI and for building/publishing the Docker image (the documentation is plain Markdown, with no site build)
 
 ## Architecture & Lifecycle of the DHT Crawler
 

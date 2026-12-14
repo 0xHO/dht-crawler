@@ -38,16 +38,25 @@ mysqldump \
         content_collections_content \
         torrent_sources \
         torrents \
-        torrent_files \
+        torrent_file_lists \
         torrent_hints \
         torrent_contents \
         torrent_tags \
         torrents_torrent_sources \
         key_values \
+        classification_specs \
+        classification_runs \
+        torrent_classifications \
+        torrent_classification_evidence \
+        torrent_quarantines \
+        torrent_external_refs \
+        work_metadata \
         > backup.sql
 ```
 
 > **Note**
+>
+> This list covers crawl results plus classification/enrichment data. The crawl working-state tables `torrent_pieces`, `bloom_filters` and `queue_jobs` are omitted; add them if you need an exact copy of the database.
 >
 > `--replace` emits `REPLACE INTO` statements, so that a backup can be restored into a database that already contains data without failing on duplicate primary keys. `--skip-extended-insert` writes one row per `INSERT` statement, which keeps the file readable and makes a partial restore easier.
 

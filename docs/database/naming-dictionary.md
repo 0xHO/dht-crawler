@@ -4,12 +4,12 @@ Database: `dhtcrawler` (MySQL 8.0, InnoDB, `utf8mb4_0900_ai_ci`).
 Purpose: DHT crawl results plus content classification and external-work
 enrichment storage.
 
-Schema is owned by the goose migration chain in
-`dht-crawler/migrations/`. There is no second DDL source: `dht-classification/schema.sql`
-is now only a pointer, and `dht-classification/spec.yml` points at the migration.
+Schema is owned by the goose migration chain in this repository's `migrations/`.
+There is no second DDL source: in the sibling `dht-classification/` project,
+`schema.sql` is now only a pointer and `spec.yml` points at the migration.
 
 - Migration that established the current naming/types/comments:
-  `dht-crawler/migrations/00004_database_law_v1_naming_comments.sql`
+  `migrations/00004_database_law_v1_naming_comments.sql`
 - It is applied automatically at crawler start (`goose.Up` in
   `internal/database/migrations/migrator.go`).
 
@@ -24,7 +24,7 @@ is now only a pointer, and `dht-classification/spec.yml` points at the migration
 | Times | business times `DATETIME(6)`; `TIMESTAMP` only for row-creation/audit columns is also acceptable, but one table must not mix the two |
 | Binary ids | `BINARY(20)` for every `info_hash` |
 | Charset | `utf8mb4` / `utf8mb4_0900_ai_ci` per table |
-| Indexes | `idx_<table>_<columns>`, unique `uq_<table>_<columns>` |
+| Indexes | `idx_<table>_<columns>`, unique `uq_<table>_<columns>` (00004 renamed the indexes it touched; older indexes keep their names, e.g. `torrents_tsv_idx`, `content_tsv_idx`) |
 | Foreign keys | `fk_<table>_<referenced>` |
 | Comments | every table and column carries a `COMMENT` |
 
@@ -55,8 +55,9 @@ is now only a pointer, and `dht-classification/spec.yml` points at the migration
 
 Note: on the live database only the crawl, classification and enrichment tables
 are present; `content*`, `key_values`, `queue_jobs`, `metadata_sources`,
-`torrent_sources`, `torrent_tags`, `torrent_hints`, `torrent_files` remain in
-`00001` for historical reasons. Do not add new consumers for them.
+`torrent_sources`, `torrent_tags` and `torrent_hints` remain in `00001` for
+historical reasons. `torrent_files` was dropped by `00003` and replaced by
+`torrent_file_lists`. Do not add new consumers for the legacy tables.
 
 ## Rename map (00004)
 

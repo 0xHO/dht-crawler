@@ -1,6 +1,6 @@
 # Text Search
 
-Text search has been designed to "just work", but understanding the available syntax and features can help you get the most out of it.
+Text search is implemented over the crawled metadata in MySQL. This fork exposes no content query API yet (the HTTP server serves only operational endpoints), so the syntax below documents the search layer itself rather than a public endpoint.
 
 ## Quotes
 
@@ -15,6 +15,10 @@ The `.` character is an alternative way of specifying word order. For example, s
 ## OR Operator
 
 The `|` character is an OR operator. Search will return results that contain either term on either side of the `|`. For example, searching for `apple | orange` will return results that contain either `apple` or `orange`.
+
+## AND Operator
+
+The `&` character is an explicit AND operator. Bare terms are already ANDed together, but `&` is useful to make the intent explicit inside parentheses or alongside `|`, for example `(apple & banana) | orange`.
 
 ## Negation Operator
 
@@ -32,7 +36,7 @@ Parentheses can be used to control operator precedence. For example, searching f
 
 ## Normalisation
 
-Search text is case-insensitive. Any punctuation characters not mentioned above are treated as whitespace. The search index along with search terms are normalised to ascii characters (meaning searches for `cafe` will match records containing "café", and vice versa). This applies to all languages, for example simplified and traditional Chinese characters can be considered interchangeable for search.
+Search text is case-insensitive. Any punctuation characters not mentioned above are treated as whitespace. The search index along with search terms are normalised to ascii characters (meaning searches for `cafe` will match records containing "café", and vice versa). CJK text is transliterated character by character (e.g. `给我` becomes `Gei Wo`), so many simplified/traditional pairs happen to match (both `繁体` and `繁體` become `Fan Ti`) - but that is a side effect of the transliteration table, not a guarantee that every variant pair is interchangeable.
 
 ## Syntax validation
 
@@ -43,7 +47,7 @@ The search query parser is forgiving: any string is valid text search input, and
 **DHTCrawler** stores its search index in MySQL, using InnoDB FULLTEXT indexes.
 
 - The searchable text of each record is written to a `tsv` column, which is indexed by a FULLTEXT index (e.g. `content_tsv_idx` on the `content` table).
-- Search queries are translated to MySQL boolean-mode full-text queries, using `MATCH (tsv) AGAINST (? IN BOOLEAN MODE)`. Boolean mode supports the `+` (required), `-` (excluded) and `*` (prefix wildcard) operators, plus the natural-language operators `AND`, `OR` and `NEAR` that are available in non-boolean mode.
+- Search queries are translated to MySQL boolean-mode full-text queries, using `MATCH (tsv) AGAINST (? IN BOOLEAN MODE)`. The `+` (required), `-` (excluded), `*` (prefix wildcard) and quoted-phrase forms are supported; an OR is compiled into multiple `MATCH` clauses combined with SQL `OR`, and relevance ranking uses `IN NATURAL LANGUAGE MODE`.
 - Search terms are normalised by **DHTCrawler**'s own tokenizer before being passed to MySQL, so that punctuation is treated as whitespace and text is normalised to ASCII (see [Normalisation](#normalisation) above).
 
 > **Note**

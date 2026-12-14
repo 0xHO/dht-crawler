@@ -1,6 +1,6 @@
 # DHTCrawler
 
-**A self-hosted BitTorrent DHT crawler with a local HTTP API and MySQL 8 storage.**
+**A self-hosted BitTorrent DHT crawler with a local HTTP server and MySQL 8 storage.**
 
 This fork ships the crawler only: the DHT protocol implementation, its metadata
 enrichment, and the MySQL-backed persistence layer. Content classification, the
@@ -9,7 +9,7 @@ GraphQL API, the Angular web UI, the Torznab feed and the queue workers are
 
 > **Important**
 >
-> This software is currently in alpha. It is ready to preview some interesting and unique features, but there will likely be bugs, as well as API and database schema changes before the (currently theoretical) 1.0 release. If you'd like to support this project and help it gain momentum, please **[give it a star on GitHub](https://github.com/0xHO/dht-crawler)** or **[sponsor it on OpenCollective](https://opencollective.com/bitmagnet)**.
+> This software is currently in alpha. It is ready to preview some interesting and unique features, but there will likely be bugs, as well as API and database schema changes before the (currently theoretical) 1.0 release. If you'd like to support this project and help it gain momentum, please **[give it a star on GitHub](https://github.com/0xHO/dht-crawler)**.
 
 ## DHT what now...?
 
@@ -26,11 +26,11 @@ This means that **DHTCrawler** is not reliant on any external trackers or torren
 - [x] A DHT crawler and protocol implementation
 - [x] MySQL 8 persistence with an InnoDB FULLTEXT search index over the crawled torrent metadata
 - [x] A local HTTP server exposing crawler status, Prometheus metrics and debug endpoints
-- [x] A torrent search engine over the crawled metadata
+- [x] A torrent search layer over the crawled metadata (InnoDB FULLTEXT index and query compiler; no public query API yet)
 
 ### High priority features not yet implemented
 
-- [ ] A query API for searching the indexed metadata (the HTTP server currently exposes status and metrics only)
+- [ ] A query API for searching the indexed metadata (the HTTP server currently exposes only `/status`, `/metrics` and `/debug/pprof`)
 - [ ] Authentication, API keys, access levels etc.
 - [ ] Saved searches for content of particular interest
 
