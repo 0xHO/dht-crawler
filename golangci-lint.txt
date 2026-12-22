@@ -1,0 +1,69 @@
+internal/enrich/i18n.go:94:15: string literal contains rune in Han script (gosmopolitan)
+		"zh-CN": "3D模型",
+		            ^
+internal/enrich/i18n.go:152:13: string literal contains rune in Han script (gosmopolitan)
+		"zh-CN": "动作",
+		          ^
+internal/enrich/i18n.go:160:13: string literal contains rune in Han script (gosmopolitan)
+		"zh-CN": "成人",
+		          ^
+internal/model/torrents.go:59: line-length-limit: line is 124 characters, out of limit 120 (revive)
+	if t.SourcePublishedAt.Valid && t.SourcePublishedAt.Time.After(cutoff) && t.SourcePublishedAt.Time.Before(publishedAt) {
+internal/dhtcrawler/infohash_triage.go:87:5: if statements should only be cuddled with assignments (wsl)
+				if t, ok := foundTorrents[r.infoHash]; !ok ||
+				^
+internal/dhtcrawler/persist.go:205:2: only one cuddle assignment allowed before if statement (wsl)
+	if flagErr != nil {
+	^
+internal/dhtcrawler/persist.go:283:6: if statements should only be cuddled with assignments (wsl)
+					if _, err := tx.Torrent.WithContext(ctx).Where(
+					^
+internal/dhtcrawler/persist.go:289:5: return statements should not be cuddled if block has more than two lines (wsl)
+				return nil
+				^
+internal/dhtcrawler/persist.go:315:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, l := range links {
+	^
+internal/dhtcrawler/persist.go:323:2: only one cuddle assignment allowed before range statement (wsl)
+	for name, group := range dict {
+	^
+internal/enrich/enrich.go:79:2: assignments should only be cuddled with other assignments (wsl)
+	i := strings.LastIndex(base, ".")
+	^
+internal/enrich/enrich.go:80:2: only one cuddle assignment allowed before if statement (wsl)
+	if i < 0 || i == len(base)-1 {
+	^
+internal/enrich/enrich.go:83:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return strings.ToLower(base[i+1:])
+	^
+internal/enrich/enrich.go:100:2: if statements should only be cuddled with assignments (wsl)
+	if c, ok := nonAdultTypeCategory[nonAdultType]; ok {
+	^
+internal/enrich/enrich.go:124:3: ranges should only be cuddled with assignments used in the iteration (wsl)
+		for _, p := range filePaths {
+		^
+internal/enrich/enrich.go:175:2: expressions should not be cuddled with blocks (wsl)
+	sort.Strings(out)
+	^
+internal/enrich/enrich.go:176:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return out
+	^
+internal/enrich/enrich_test.go:19:2: assignments should only be cuddled with other assignments (wsl)
+	tags := Tags("Some.Movie.2019.1080p.BluRay.x264-GRP.mkv", "mkv", 3, 1, 1)
+	^
+internal/enrich/enrich_test.go:44:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, locale := range Locales {
+	^
+internal/enrich/i18n.go:1115:3: assignments should only be cuddled with other assignments (wsl)
+		words[i] = strings.ToUpper(word[:1]) + word[1:]
+		^
+internal/model/insert_sql_test.go:22:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:42:2: expressions should not be cuddled with blocks (wsl)
+	t.Log(sql[:200])
+	^
+22 issues:
+* gosmopolitan: 3
+* revive: 1
+* wsl: 18
