@@ -1,0 +1,52 @@
+internal/enrich/i18n.go:287: line-length-limit: line is 123 characters, out of limit 120 (revive)
+		"ru":    "\u041a\u0438\u0442\u0430\u0439\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+internal/enrich/i18n.go:436: line-length-limit: line is 129 characters, out of limit 120 (revive)
+		"ru":    "\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+internal/enrich/enrich.go:84:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return strings.ToLower(base[i+1:])
+	^
+internal/enrich/enrich.go:101:2: if statements should only be cuddled with assignments (wsl)
+	if c, ok := nonAdultTypeCategory[nonAdultType]; ok {
+	^
+internal/enrich/enrich.go:104:2: if statements should only be cuddled with assignments (wsl)
+	if c, ok := mediumCategory[medium]; ok {
+	^
+internal/enrich/enrich.go:124:2: if statements should only be cuddled with assignments (wsl)
+	if len(filePaths) > 0 {
+	^
+internal/enrich/enrich.go:137:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return flags
+	^
+internal/enrich/enrich_test.go:25:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, tag := range tags {
+	^
+internal/enrich/enrich_test.go:44:2: assignments should only be cuddled with other assignments (wsl)
+	tr := Translations("movie")
+	^
+internal/enrich/enrich_test.go:45:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, locale := range Locales {
+	^
+internal/model/insert_sql_test.go:16:2: assignments should only be cuddled with other assignments (wsl)
+	sqlDB, _, err := sqlmock.New()
+	^
+internal/model/insert_sql_test.go:17:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:22:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:25:2: assignments should only be cuddled with other assignments (wsl)
+	row := Torrent{
+	^
+internal/model/insert_sql_test.go:32:2: only one cuddle assignment allowed before if statement (wsl)
+	if tx.Error != nil {
+	^
+internal/model/insert_sql_test.go:37:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, col := range []string{"category", "heat", "quality_flags"} {
+	^
+internal/model/insert_sql_test.go:42:2: expressions should not be cuddled with blocks (wsl)
+	t.Log(sql[:200])
+	^
+17 issues:
+* revive: 2
+* wsl: 15
