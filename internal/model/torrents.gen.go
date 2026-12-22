@@ -5,6 +5,7 @@
 package model
 
 import (
+	"database/sql"
 	"time"
 
 	"github.com/0xHO/dhtcrawler/internal/protocol"
@@ -23,6 +24,28 @@ type Torrent struct {
 	FilesStatus FilesStatus             `gorm:"column:files_status;not null" json:"filesStatus"`
 	Extension   NullString              `gorm:"column:extension;<-:false" json:"extension"`
 	FilesCount  NullUint                `gorm:"column:files_count" json:"filesCount"`
+	// DiscoveryCount counts how many times the crawler has discovered this torrent.
+	DiscoveryCount uint       `gorm:"column:discovery_count;not null" json:"discoveryCount"`
+	// LastSeenAt is the time of the most recent crawler observation.
+	LastSeenAt sql.NullTime `gorm:"column:last_seen_at" json:"lastSeenAt"`
+	// IsRemoved marks a torrent as withdrawn (complaint or DMCA).
+	IsRemoved bool        `gorm:"column:is_removed;not null" json:"isRemoved"`
+	RemovedAt sql.NullTime `gorm:"column:removed_at" json:"removedAt"`
+	RemovedReason NullString `gorm:"column:removed_reason" json:"removedReason"`
+	// Category is the site-facing type badge (Video/Audio/Document/...).
+	Category NullString `gorm:"column:category" json:"category"`
+	// Heat is the internal popularity score used for the hot listings.
+	Heat uint `gorm:"column:heat;not null" json:"heat"`
+	// QualityFlags holds the optional quality hints (large-manifest, ...).
+	QualityFlags NullString `gorm:"column:quality_flags" json:"qualityFlags"`
+	// SeederCount/LeecherCount are the last numbers reported by the DHT scrape.
+	// (The Seeders()/Leechers() accessors live in torrents.go.)
+	SeederCount NullUint `gorm:"column:seeders" json:"seeders"`
+	LeecherCount NullUint `gorm:"column:leechers" json:"leechers"`
+	// SourcePublishedAt is the release time reported by the source, if any.
+	SourcePublishedAt sql.NullTime `gorm:"column:published_at" json:"publishedAt"`
+	// ObservationCount counts how many scrapes saw this torrent.
+	ObservationCount uint `gorm:"column:observation_count;not null" json:"observationCount"`
 	Hint        TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
 	Contents    []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
 	Sources     []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`

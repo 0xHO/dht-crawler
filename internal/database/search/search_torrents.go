@@ -105,7 +105,7 @@ func (s search) TorrentSuggestTags(
 		criteria = append(criteria, query.DaoCriteria{
 			Conditions: func(dbCtx query.DBContext) ([]field.Expr, error) {
 				return []field.Expr{
-					dbCtx.Query().TorrentTag.Name.Like(q.Prefix + "%"),
+					dbCtx.Query().TorrentTag.TagName.Like(q.Prefix + "%"),
 				}, nil
 			},
 		})
@@ -115,7 +115,7 @@ func (s search) TorrentSuggestTags(
 		criteria = append(criteria, query.DaoCriteria{
 			Conditions: func(dbCtx query.DBContext) ([]field.Expr, error) {
 				return []field.Expr{
-					dbCtx.Query().TorrentTag.Name.NotIn(q.Exclusions...),
+					dbCtx.Query().TorrentTag.TagName.NotIn(q.Exclusions...),
 				}, nil
 			},
 		})

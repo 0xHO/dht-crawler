@@ -15,8 +15,10 @@ const TableNameTorrentTag = "torrent_tags"
 // TorrentTag mapped from table <torrent_tags>
 type TorrentTag struct {
 	InfoHash  protocol.ID `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
-	Name      string      `gorm:"column:name;primaryKey;<-:create" json:"name"`
-	CreatedAt time.Time   `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+	TagName    string      `gorm:"column:tag_name;primaryKey;<-:create" json:"tagName"`
+	Source     string      `gorm:"column:source;not null" json:"source"`
+	Confidence uint8       `gorm:"column:confidence;not null" json:"confidence"`
+	CreatedAt  time.Time   `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
 	UpdatedAt time.Time   `gorm:"column:updated_at;not null" json:"updatedAt"`
 }
 

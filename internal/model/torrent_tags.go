@@ -28,5 +28,5 @@ func ValidateTagName(name string) error {
 }
 
 func (t *TorrentTag) BeforeCreate(*gorm.DB) error {
-	return ValidateTagName(t.Name)
+	return ValidateTagName(t.TagName)
 }

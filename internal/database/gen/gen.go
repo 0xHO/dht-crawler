@@ -140,6 +140,8 @@ func BuildGenerator(db *gorm.DB) *gen.Generator {
 		gen.FieldType("seeders", "NullUint"),
 		gen.FieldType("leechers", "NullUint"),
 		gen.FieldType("published_at", "sql.NullTime"),
+		gen.FieldType("observation_count", "uint"),
+		gen.FieldType("last_seen_at", "sql.NullTime"),
 		gen.FieldRelate(
 			field.HasOne,
 			"TorrentSource",
@@ -152,15 +154,54 @@ func BuildGenerator(db *gorm.DB) *gen.Generator {
 		),
 		createdAtReadOnly,
 	)
-	torrentTags := g.GenerateModel(
-		"torrent_tags",
-		infoHashType,
-		infoHashReadOnly,
+	// tags — independent tag dictionary (migration 00005).
+	tags := g.GenerateModel(
+		"tags",
 		gen.FieldGenType("name", "String"),
 		gen.FieldGORMTag("name", func(tag field.GormTag) field.GormTag {
 			tag.Set("<-", "create")
 			return tag
 		}),
+		gen.FieldType("tag_count", "uint"),
+		// Tag entity metadata (migration 00008): the site needs a display
+		// name, aliases, a description, a status and a heat value per tag.
+		gen.FieldType("slug", "NullString"),
+		gen.FieldType("display_name", "NullString"),
+		gen.FieldType("localized_name", "NullString"),
+		gen.FieldType("aliases", "NullString"),
+		gen.FieldType("description", "NullString"),
+		gen.FieldType("status", "string"),
+		gen.FieldType("heat", "uint"),
+		createdAtReadOnly,
+	)
+	// torrent_tag_links — torrent <-> tag link table (migration 00005).
+	torrentTagLinks := g.GenerateModelAs(
+		"torrent_tags",
+		"TorrentTag",
+		infoHashType,
+		infoHashReadOnly,
+		gen.FieldGenType("tag_name", "String"),
+		gen.FieldType("source", "string"),
+		gen.FieldType("confidence", "uint"),
+		createdAtReadOnly,
+	)
+	// torrent_reports — complaint / DMCA intake (migration 00005).
+	torrentReports := g.GenerateModel(
+		"torrent_reports",
+		gen.FieldGenType("report_id", "String"),
+		gen.FieldGORMTag("report_id", func(tag field.GormTag) field.GormTag {
+			tag.Set("<-", "create")
+			return tag
+		}),
+		infoHashType,
+		gen.FieldType("report_type", "string"),
+		gen.FieldType("status", "string"),
+		gen.FieldType("reason", "string"),
+		gen.FieldType("detail", "NullString"),
+		gen.FieldType("reporter", "NullString"),
+		gen.FieldType("reporter_contact", "NullString"),
+		gen.FieldType("handled_at", "sql.NullTime"),
+		gen.FieldType("handled_by", "NullString"),
 		createdAtReadOnly,
 	)
 	torrents := g.GenerateModel(
@@ -227,7 +268,7 @@ func BuildGenerator(db *gorm.DB) *gen.Generator {
 		gen.FieldRelate(
 			field.HasMany,
 			"Tags",
-			torrentTags,
+			torrentTagLinks,
 			&field.RelateConfig{
 				RelateSlice: true,
 				GORMTag: field.GormTag{
@@ -243,6 +284,11 @@ func BuildGenerator(db *gorm.DB) *gen.Generator {
 			return tag
 		}),
 		gen.FieldType("files_count", "NullUint"),
+		gen.FieldType("discovery_count", "uint"),
+		gen.FieldType("last_seen_at", "sql.NullTime"),
+		gen.FieldType("is_removed", "bool"),
+		gen.FieldType("removed_at", "sql.NullTime"),
+		gen.FieldType("removed_reason", "NullString"),
 		gen.FieldGenType("extension", "String"),
 		gen.FieldGORMTag("extension", func(tag field.GormTag) field.GormTag {
 			tag.Set("<-", "false")
@@ -499,7 +545,9 @@ func BuildGenerator(db *gorm.DB) *gen.Generator {
 		torrentFiles,
 		torrentsTorrentSources,
 		torrentPieces,
-		torrentTags,
+		tags,
+		torrentTagLinks,
+		torrentReports,
 		torrents,
 		metadataSources,
 		torrentContent,

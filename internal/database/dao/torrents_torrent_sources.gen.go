@@ -33,6 +33,8 @@ func newTorrentsTorrentSource(db *gorm.DB, opts ...gen.DOOption) torrentsTorrent
 	_torrentsTorrentSource.Seeders = field.NewField(tableName, "seeders")
 	_torrentsTorrentSource.Leechers = field.NewField(tableName, "leechers")
 	_torrentsTorrentSource.PublishedAt = field.NewField(tableName, "published_at")
+	_torrentsTorrentSource.ObservationCount = field.NewUint(tableName, "observation_count")
+	_torrentsTorrentSource.LastSeenAt = field.NewField(tableName, "last_seen_at")
 	_torrentsTorrentSource.CreatedAt = field.NewTime(tableName, "created_at")
 	_torrentsTorrentSource.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_torrentsTorrentSource.TorrentSource = torrentsTorrentSourceHasOneTorrentSource{
@@ -56,6 +58,8 @@ type torrentsTorrentSource struct {
 	Seeders       field.Field
 	Leechers      field.Field
 	PublishedAt   field.Field
+	ObservationCount field.Uint
+	LastSeenAt field.Field
 	CreatedAt     field.Time
 	UpdatedAt     field.Time
 	TorrentSource torrentsTorrentSourceHasOneTorrentSource
@@ -81,6 +85,8 @@ func (t *torrentsTorrentSource) updateTableName(table string) *torrentsTorrentSo
 	t.Seeders = field.NewField(table, "seeders")
 	t.Leechers = field.NewField(table, "leechers")
 	t.PublishedAt = field.NewField(table, "published_at")
+	t.ObservationCount = field.NewUint(table, "observation_count")
+	t.LastSeenAt = field.NewField(table, "last_seen_at")
 	t.CreatedAt = field.NewTime(table, "created_at")
 	t.UpdatedAt = field.NewTime(table, "updated_at")
 
@@ -106,6 +112,8 @@ func (t *torrentsTorrentSource) fillFieldMap() {
 	t.fieldMap["seeders"] = t.Seeders
 	t.fieldMap["leechers"] = t.Leechers
 	t.fieldMap["published_at"] = t.PublishedAt
+	t.fieldMap["observation_count"] = t.ObservationCount
+	t.fieldMap["last_seen_at"] = t.LastSeenAt
 	t.fieldMap["created_at"] = t.CreatedAt
 	t.fieldMap["updated_at"] = t.UpdatedAt
 

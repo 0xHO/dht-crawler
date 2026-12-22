@@ -28,14 +28,14 @@ type torrentTagFacet struct {
 func (torrentTagFacet) Values(ctx query.FacetContext) (map[string]string, error) {
 	q := ctx.Query().TorrentTag
 
-	tags, tagsErr := q.WithContext(ctx.Context()).Distinct(q.Name).Find()
+	tags, tagsErr := q.WithContext(ctx.Context()).Distinct(q.TagName).Find()
 	if tagsErr != nil {
 		return nil, tagsErr
 	}
 
 	values := make(map[string]string, len(tags))
 	for _, tag := range tags {
-		values[tag.Name] = tag.Name
+		values[tag.TagName] = tag.TagName
 	}
 
 	return values, nil

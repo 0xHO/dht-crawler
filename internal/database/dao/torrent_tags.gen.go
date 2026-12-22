@@ -28,7 +28,9 @@ func newTorrentTag(db *gorm.DB, opts ...gen.DOOption) torrentTag {
 	tableName := _torrentTag.torrentTagDo.TableName()
 	_torrentTag.ALL = field.NewAsterisk(tableName)
 	_torrentTag.InfoHash = field.NewField(tableName, "info_hash")
-	_torrentTag.Name = field.NewString(tableName, "name")
+	_torrentTag.TagName = field.NewString(tableName, "tag_name")
+	_torrentTag.Source = field.NewString(tableName, "source")
+	_torrentTag.Confidence = field.NewUint8(tableName, "confidence")
 	_torrentTag.CreatedAt = field.NewTime(tableName, "created_at")
 	_torrentTag.UpdatedAt = field.NewTime(tableName, "updated_at")
 
@@ -42,7 +44,9 @@ type torrentTag struct {
 
 	ALL       field.Asterisk
 	InfoHash  field.Field
-	Name      field.String
+	TagName    field.String
+	Source     field.String
+	Confidence field.Uint8
 	CreatedAt field.Time
 	UpdatedAt field.Time
 
@@ -62,7 +66,9 @@ func (t torrentTag) As(alias string) *torrentTag {
 func (t *torrentTag) updateTableName(table string) *torrentTag {
 	t.ALL = field.NewAsterisk(table)
 	t.InfoHash = field.NewField(table, "info_hash")
-	t.Name = field.NewString(table, "name")
+	t.TagName = field.NewString(table, "tag_name")
+	t.Source = field.NewString(table, "source")
+	t.Confidence = field.NewUint8(table, "confidence")
 	t.CreatedAt = field.NewTime(table, "created_at")
 	t.UpdatedAt = field.NewTime(table, "updated_at")
 
@@ -83,7 +89,9 @@ func (t *torrentTag) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 func (t *torrentTag) fillFieldMap() {
 	t.fieldMap = make(map[string]field.Expr, 4)
 	t.fieldMap["info_hash"] = t.InfoHash
-	t.fieldMap["name"] = t.Name
+	t.fieldMap["tag_name"] = t.TagName
+	t.fieldMap["source"] = t.Source
+	t.fieldMap["confidence"] = t.Confidence
 	t.fieldMap["created_at"] = t.CreatedAt
 	t.fieldMap["updated_at"] = t.UpdatedAt
 }

@@ -34,7 +34,7 @@ func (t *torrentTag) Put(ctx context.Context, infoHashes []protocol.ID, tagNames
 			for tagName := range tagMap {
 				torrentTags = append(torrentTags, &model.TorrentTag{
 					InfoHash: infoHash,
-					Name:     tagName,
+					TagName:  tagName,
 				})
 			}
 		}
@@ -73,7 +73,7 @@ func (t *torrentTag) Set(ctx context.Context, infoHashes []protocol.ID, tagNames
 			for tagName := range tagMap {
 				torrentTags = append(torrentTags, &model.TorrentTag{
 					InfoHash: infoHash,
-					Name:     tagName,
+					TagName:  tagName,
 				})
 			}
 		}
@@ -82,7 +82,7 @@ func (t *torrentTag) Set(ctx context.Context, infoHashes []protocol.ID, tagNames
 	return Use(t.UnderlyingDB()).Transaction(func(tx *Query) error {
 		if _, deleteErr := tx.TorrentTag.WithContext(ctx).Where(
 			t.InfoHash.In(valuers...),
-			t.Name.NotIn(tagNames...),
+			t.TagName.NotIn(tagNames...),
 		).Delete(); deleteErr != nil {
 			return deleteErr
 		}
@@ -110,7 +110,7 @@ func (t *torrentTag) Delete(ctx context.Context, infoHashes []protocol.ID, tagNa
 	}
 
 	if len(tagNames) > 0 {
-		q = q.Where(t.Name.In(tagNames...))
+		q = q.Where(t.TagName.In(tagNames...))
 	}
 
 	_, err := q.Delete()

@@ -17,7 +17,7 @@ func TorrentTagCriteria(tagNames ...string) query.Criteria {
 					Query: gen.Exists(
 						q.TorrentTag.Where(
 							q.TorrentTag.InfoHash.EqCol(q.Torrent.InfoHash),
-							q.TorrentTag.Name.In(tagNames...),
+							q.TorrentTag.TagName.In(tagNames...),
 						),
 					),
 					Joins: maps.NewInsertMap(

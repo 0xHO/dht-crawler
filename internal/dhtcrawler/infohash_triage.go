@@ -61,13 +61,10 @@ func (c *crawler) runInfoHashTriage(ctx context.Context) {
 				c.dao.Torrent.InfoHash,
 				c.dao.Torrent.FilesStatus,
 				c.dao.Torrent.FilesCount,
-				c.dao.TorrentsTorrentSource.Seeders,
-				c.dao.TorrentsTorrentSource.Leechers,
-				c.dao.TorrentsTorrentSource.UpdatedAt,
-			).LeftJoin(
-				c.dao.TorrentsTorrentSource,
-				c.dao.Torrent.InfoHash.EqCol(c.dao.TorrentsTorrentSource.InfoHash),
-				c.dao.TorrentsTorrentSource.Source.Eq("dht"),
+				c.dao.Torrent.Seeders,
+				c.dao.Torrent.Leechers,
+				c.dao.Torrent.UpdatedAt,
+				c.dao.Torrent.IsRemoved,
 			).Where(
 				c.dao.Torrent.InfoHash.In(valuers...),
 			).UnderlyingDB().Find(&result).Error; queryErr != nil {
@@ -82,6 +79,10 @@ func (c *crawler) runInfoHashTriage(ctx context.Context) {
 
 			for h := range filteredHashMap {
 				r := reqMap[h]
+				// Withdrawn torrents (complaint / DMCA) are not crawled again.
+				if t, ok := foundTorrents[r.infoHash]; ok && t.IsRemoved {
+					continue
+				}
 				if t, ok := foundTorrents[r.infoHash]; !ok ||
 					t.FilesStatus == model.FilesStatusNoInfo ||
 					(t.FilesStatus != model.FilesStatusSingle && !t.FilesCount.Valid) ||
@@ -113,4 +114,5 @@ type triageResult struct {
 	Seeders     model.NullUint
 	Leechers    model.NullUint
 	UpdatedAt   time.Time
+	IsRemoved   bool
 }

@@ -36,6 +36,18 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
 	_torrent.FilesStatus = field.NewField(tableName, "files_status")
 	_torrent.Extension = field.NewString(tableName, "extension")
 	_torrent.FilesCount = field.NewField(tableName, "files_count")
+	_torrent.DiscoveryCount = field.NewUint(tableName, "discovery_count")
+	_torrent.LastSeenAt = field.NewField(tableName, "last_seen_at")
+	_torrent.IsRemoved = field.NewBool(tableName, "is_removed")
+	_torrent.RemovedAt = field.NewField(tableName, "removed_at")
+	_torrent.RemovedReason = field.NewString(tableName, "removed_reason")
+	_torrent.Category = field.NewString(tableName, "category")
+	_torrent.Heat = field.NewUint(tableName, "heat")
+	_torrent.QualityFlags = field.NewString(tableName, "quality_flags")
+	_torrent.Seeders = field.NewInt(tableName, "seeders")
+	_torrent.Leechers = field.NewInt(tableName, "leechers")
+	_torrent.PublishedAt = field.NewField(tableName, "published_at")
+	_torrent.ObservationCount = field.NewUint(tableName, "observation_count")
 	_torrent.Hint = torrentHasOneHint{
 		db: db.Session(&gorm.Session{}),
 
@@ -95,6 +107,18 @@ type torrent struct {
 	FilesStatus field.Field
 	Extension   field.String
 	FilesCount  field.Field
+	DiscoveryCount field.Uint
+	LastSeenAt field.Field
+	IsRemoved field.Bool
+	RemovedAt field.Field
+	RemovedReason field.String
+	Category field.String
+	Heat field.Uint
+	QualityFlags field.String
+	Seeders field.Int
+	Leechers field.Int
+	PublishedAt field.Field
+	ObservationCount field.Uint
 	Hint        torrentHasOneHint
 
 	Contents torrentHasManyContents
@@ -131,6 +155,18 @@ func (t *torrent) updateTableName(table string) *torrent {
 	t.FilesStatus = field.NewField(table, "files_status")
 	t.Extension = field.NewString(table, "extension")
 	t.FilesCount = field.NewField(table, "files_count")
+	t.DiscoveryCount = field.NewUint(table, "discovery_count")
+	t.LastSeenAt = field.NewField(table, "last_seen_at")
+	t.IsRemoved = field.NewBool(table, "is_removed")
+	t.RemovedAt = field.NewField(table, "removed_at")
+	t.RemovedReason = field.NewString(table, "removed_reason")
+	t.Category = field.NewString(table, "category")
+	t.Heat = field.NewUint(table, "heat")
+	t.QualityFlags = field.NewString(table, "quality_flags")
+	t.Seeders = field.NewInt(table, "seeders")
+	t.Leechers = field.NewInt(table, "leechers")
+	t.PublishedAt = field.NewField(table, "published_at")
+	t.ObservationCount = field.NewUint(table, "observation_count")
 
 	t.fillFieldMap()
 
@@ -147,7 +183,7 @@ func (t *torrent) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (t *torrent) fillFieldMap() {
-	t.fieldMap = make(map[string]field.Expr, 15)
+	t.fieldMap = make(map[string]field.Expr, 18)
 	t.fieldMap["info_hash"] = t.InfoHash
 	t.fieldMap["name"] = t.Name
 	t.fieldMap["size"] = t.Size
@@ -157,6 +193,18 @@ func (t *torrent) fillFieldMap() {
 	t.fieldMap["files_status"] = t.FilesStatus
 	t.fieldMap["extension"] = t.Extension
 	t.fieldMap["files_count"] = t.FilesCount
+	t.fieldMap["discovery_count"] = t.DiscoveryCount
+	t.fieldMap["last_seen_at"] = t.LastSeenAt
+	t.fieldMap["is_removed"] = t.IsRemoved
+	t.fieldMap["removed_at"] = t.RemovedAt
+	t.fieldMap["removed_reason"] = t.RemovedReason
+	t.fieldMap["category"] = t.Category
+	t.fieldMap["heat"] = t.Heat
+	t.fieldMap["quality_flags"] = t.QualityFlags
+	t.fieldMap["seeders"] = t.Seeders
+	t.fieldMap["leechers"] = t.Leechers
+	t.fieldMap["published_at"] = t.PublishedAt
+	t.fieldMap["observation_count"] = t.ObservationCount
 
 }
 

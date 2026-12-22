@@ -21,48 +21,27 @@ func (t *Torrent) AfterFind(_ *gorm.DB) error {
 
 	if t.Tags != nil {
 		sort.Slice(t.Tags, func(i, j int) bool {
-			return natsort.Compare(t.Tags[i].Name, t.Tags[j].Name)
+			return natsort.Compare(t.Tags[i].TagName, t.Tags[j].TagName)
 		})
 	}
 
 	return nil
 }
 
-// Seeders returns the highest number of seeders from all sources
-// todo: Add up bloom filters
+// Seeders returns the number of seeders reported by the last scrape.
 func (t Torrent) Seeders() NullUint {
-	seeders := NullUint{}
-
-	for _, source := range t.Sources {
-		if source.Seeders.Valid {
-			seeders.Valid = true
-			if source.Seeders.Uint > seeders.Uint {
-				seeders.Uint = source.Seeders.Uint
-			}
-		}
-	}
-
-	return seeders
+	return t.SeederCount
 }
 
-// Leechers returns the highest number of leechers from all sources
+// Leechers returns the number of leechers reported by the last scrape.
 func (t Torrent) Leechers() NullUint {
-	leechers := NullUint{}
-
-	for _, source := range t.Sources {
-		if source.Leechers.Valid {
-			leechers.Valid = true
-			if source.Leechers.Uint > leechers.Uint {
-				leechers.Uint = source.Leechers.Uint
-			}
-		}
-	}
-
-	return leechers
+	return t.LeecherCount
 }
 
 var cutoff = time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
+// PublishedAt returns the release time reported by the source when it looks
+// sane, and the row creation time otherwise.
 func (t Torrent) PublishedAt() time.Time {
 	publishedAt := t.CreatedAt
 
@@ -75,6 +54,10 @@ func (t Torrent) PublishedAt() time.Time {
 		if dt.Before(publishedAt) {
 			publishedAt = dt
 		}
+	}
+
+	if t.SourcePublishedAt.Valid && t.SourcePublishedAt.Time.After(cutoff) && t.SourcePublishedAt.Time.Before(publishedAt) {
+		publishedAt = t.SourcePublishedAt.Time
 	}
 
 	return publishedAt
@@ -175,7 +158,7 @@ func (t Torrent) HasFileType(fts ...FileType) NullBool {
 func (t Torrent) TagNames() []string {
 	tagNames := make([]string, 0, len(t.Tags))
 	for _, tag := range t.Tags {
-		tagNames = append(tagNames, tag.Name)
+		tagNames = append(tagNames, tag.TagName)
 	}
 
 	return tagNames

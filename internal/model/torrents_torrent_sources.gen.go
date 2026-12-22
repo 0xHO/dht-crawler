@@ -21,6 +21,10 @@ type TorrentsTorrentSource struct {
 	Seeders       NullUint      `gorm:"column:seeders" json:"seeders"`
 	Leechers      NullUint      `gorm:"column:leechers" json:"leechers"`
 	PublishedAt   sql.NullTime  `gorm:"column:published_at" json:"publishedAt"`
+	// ObservationCount counts how many times the crawler has observed this torrent via this source.
+	ObservationCount uint       `gorm:"column:observation_count;not null" json:"observationCount"`
+	// LastSeenAt is the time of the most recent observation via this source.
+	LastSeenAt sql.NullTime  `gorm:"column:last_seen_at" json:"lastSeenAt"`
 	CreatedAt     time.Time     `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
 	UpdatedAt     time.Time     `gorm:"column:updated_at;not null" json:"updatedAt"`
 	TorrentSource TorrentSource `gorm:"foreignKey:Source" json:"torrent_source"`
