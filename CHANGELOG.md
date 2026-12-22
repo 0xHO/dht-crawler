@@ -9,6 +9,18 @@ fork 版本号沿用上游 `v0.10.x` 线。
 
 ## [Unreleased]
 
+### Added
+- 站点数据模型：`tags`、`torrent_tags`、`torrent_reports`、`torrent_similar`、
+  `tag_cooccurrence`、`tag_localizations`、`site_featured_keywords`、
+  `site_index_stats_daily`（迁移 `00005`–`00018`）
+- `torrents` 新增观测计数、下架状态、`category`、`heat`、`quality_flags`，并并入原
+  `torrents_torrent_sources` 的 seeders/leechers 等列
+- 爬虫入库即处理：`internal/enrich` 依据规则派生七类分类、热度、质量标记与标签，
+  `persist` 在同一事务写入标签字典、关联与多语言名称
+- 生产者脚本：标签（规则 + LLM）、分类角标、相关种子、热度质量、共现、
+  标签元数据与 7 语翻译、站点统计、内容运营位、举报受理
+
+
 ### Changed
 - **全量改名**：项目名 `bitmagnet` → `DHTCrawler`（GitHub slug `dht-crawler`，Go module `github.com/0xHO/dhtcrawler`）；二进制名 `dhtcrawler`（`373d709`）
 - Docker 镜像 `ghcr.io/0xho/dht-crawler`、发行包名与 compose 服务名/容器名 `dht-crawler`（`8d5d129`、`344c055`）
