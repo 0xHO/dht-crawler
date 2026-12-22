@@ -1,0 +1,228 @@
+diff --git a/internal/database/dao/torrent_tags.gen.go b/internal/database/dao/torrent_tags.gen.go
+index e8b2f59..8ae67b7 100644
+--- a/internal/database/dao/torrent_tags.gen.go
++++ b/internal/database/dao/torrent_tags.gen.go
+@@ -42,13 +42,13 @@ func newTorrentTag(db *gorm.DB, opts ...gen.DOOption) torrentTag {
+ type torrentTag struct {
+ 	torrentTagDo
+ 
+-	ALL       field.Asterisk
+-	InfoHash  field.Field
++	ALL        field.Asterisk
++	InfoHash   field.Field
+ 	TagName    field.String
+ 	Source     field.String
+ 	Confidence field.Uint8
+-	CreatedAt field.Time
+-	UpdatedAt field.Time
++	CreatedAt  field.Time
++	UpdatedAt  field.Time
+ 
+ 	fieldMap map[string]field.Expr
+ }
+diff --git a/internal/database/dao/torrents.gen.go b/internal/database/dao/torrents.gen.go
+index 8dbd7cd..7f24b53 100644
+--- a/internal/database/dao/torrents.gen.go
++++ b/internal/database/dao/torrents.gen.go
+@@ -97,29 +97,29 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
+ type torrent struct {
+ 	torrentDo
+ 
+-	ALL         field.Asterisk
+-	InfoHash    field.Field
+-	Name        field.String
+-	Size        field.Uint
+-	Private     field.Bool
+-	CreatedAt   field.Time
+-	UpdatedAt   field.Time
+-	FilesStatus field.Field
+-	Extension   field.String
+-	FilesCount  field.Field
+-	DiscoveryCount field.Uint
+-	LastSeenAt field.Field
+-	IsRemoved field.Bool
+-	RemovedAt field.Field
+-	RemovedReason field.String
+-	Category field.String
+-	Heat field.Uint
+-	QualityFlags field.String
+-	Seeders field.Int
+-	Leechers field.Int
+-	PublishedAt field.Field
++	ALL              field.Asterisk
++	InfoHash         field.Field
++	Name             field.String
++	Size             field.Uint
++	Private          field.Bool
++	CreatedAt        field.Time
++	UpdatedAt        field.Time
++	FilesStatus      field.Field
++	Extension        field.String
++	FilesCount       field.Field
++	DiscoveryCount   field.Uint
++	LastSeenAt       field.Field
++	IsRemoved        field.Bool
++	RemovedAt        field.Field
++	RemovedReason    field.String
++	Category         field.String
++	Heat             field.Uint
++	QualityFlags     field.String
++	Seeders          field.Int
++	Leechers         field.Int
++	PublishedAt      field.Field
+ 	ObservationCount field.Uint
+-	Hint        torrentHasOneHint
++	Hint             torrentHasOneHint
+ 
+ 	Contents torrentHasManyContents
+ 
+diff --git a/internal/database/dao/torrents_torrent_sources.gen.go b/internal/database/dao/torrents_torrent_sources.gen.go
+index bcf0a7c..4259cb3 100644
+--- a/internal/database/dao/torrents_torrent_sources.gen.go
++++ b/internal/database/dao/torrents_torrent_sources.gen.go
+@@ -51,18 +51,18 @@ func newTorrentsTorrentSource(db *gorm.DB, opts ...gen.DOOption) torrentsTorrent
+ type torrentsTorrentSource struct {
+ 	torrentsTorrentSourceDo
+ 
+-	ALL           field.Asterisk
+-	Source        field.String
+-	InfoHash      field.Field
+-	ImportID      field.Field
+-	Seeders       field.Field
+-	Leechers      field.Field
+-	PublishedAt   field.Field
++	ALL              field.Asterisk
++	Source           field.String
++	InfoHash         field.Field
++	ImportID         field.Field
++	Seeders          field.Field
++	Leechers         field.Field
++	PublishedAt      field.Field
+ 	ObservationCount field.Uint
+-	LastSeenAt field.Field
+-	CreatedAt     field.Time
+-	UpdatedAt     field.Time
+-	TorrentSource torrentsTorrentSourceHasOneTorrentSource
++	LastSeenAt       field.Field
++	CreatedAt        field.Time
++	UpdatedAt        field.Time
++	TorrentSource    torrentsTorrentSourceHasOneTorrentSource
+ 
+ 	fieldMap map[string]field.Expr
+ }
+diff --git a/internal/model/torrent_tags.gen.go b/internal/model/torrent_tags.gen.go
+index 48df3c0..b1c2135 100644
+--- a/internal/model/torrent_tags.gen.go
++++ b/internal/model/torrent_tags.gen.go
+@@ -14,12 +14,12 @@ const TableNameTorrentTag = "torrent_tags"
+ 
+ // TorrentTag mapped from table <torrent_tags>
+ type TorrentTag struct {
+-	InfoHash  protocol.ID `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
++	InfoHash   protocol.ID `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
+ 	TagName    string      `gorm:"column:tag_name;primaryKey;<-:create" json:"tagName"`
+ 	Source     string      `gorm:"column:source;not null" json:"source"`
+ 	Confidence uint8       `gorm:"column:confidence;not null" json:"confidence"`
+ 	CreatedAt  time.Time   `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+-	UpdatedAt time.Time   `gorm:"column:updated_at;not null" json:"updatedAt"`
++	UpdatedAt  time.Time   `gorm:"column:updated_at;not null" json:"updatedAt"`
+ }
+ 
+ // TableName TorrentTag's table name
+diff --git a/internal/model/torrents.gen.go b/internal/model/torrents.gen.go
+index 67757db..aa5a44e 100644
+--- a/internal/model/torrents.gen.go
++++ b/internal/model/torrents.gen.go
+@@ -15,23 +15,23 @@ const TableNameTorrent = "torrents"
+ 
+ // Torrent mapped from table <torrents>
+ type Torrent struct {
+-	InfoHash    protocol.ID             `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
+-	Name        string                  `gorm:"column:name;not null" json:"name"`
+-	Size        uint                    `gorm:"column:size;not null" json:"size"`
+-	Private     bool                    `gorm:"column:is_private;not null" json:"private"`
+-	CreatedAt   time.Time               `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+-	UpdatedAt   time.Time               `gorm:"column:updated_at;not null" json:"updatedAt"`
+-	FilesStatus FilesStatus             `gorm:"column:files_status;not null" json:"filesStatus"`
+-	Extension   NullString              `gorm:"column:extension;<-:false" json:"extension"`
+-	FilesCount  NullUint                `gorm:"column:files_count" json:"filesCount"`
++	InfoHash    protocol.ID `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
++	Name        string      `gorm:"column:name;not null" json:"name"`
++	Size        uint        `gorm:"column:size;not null" json:"size"`
++	Private     bool        `gorm:"column:is_private;not null" json:"private"`
++	CreatedAt   time.Time   `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
++	UpdatedAt   time.Time   `gorm:"column:updated_at;not null" json:"updatedAt"`
++	FilesStatus FilesStatus `gorm:"column:files_status;not null" json:"filesStatus"`
++	Extension   NullString  `gorm:"column:extension;<-:false" json:"extension"`
++	FilesCount  NullUint    `gorm:"column:files_count" json:"filesCount"`
+ 	// DiscoveryCount counts how many times the crawler has discovered this torrent.
+-	DiscoveryCount uint       `gorm:"column:discovery_count;not null" json:"discoveryCount"`
++	DiscoveryCount uint `gorm:"column:discovery_count;not null" json:"discoveryCount"`
+ 	// LastSeenAt is the time of the most recent crawler observation.
+ 	LastSeenAt sql.NullTime `gorm:"column:last_seen_at" json:"lastSeenAt"`
+ 	// IsRemoved marks a torrent as withdrawn (complaint or DMCA).
+-	IsRemoved bool        `gorm:"column:is_removed;not null" json:"isRemoved"`
+-	RemovedAt sql.NullTime `gorm:"column:removed_at" json:"removedAt"`
+-	RemovedReason NullString `gorm:"column:removed_reason" json:"removedReason"`
++	IsRemoved     bool         `gorm:"column:is_removed;not null" json:"isRemoved"`
++	RemovedAt     sql.NullTime `gorm:"column:removed_at" json:"removedAt"`
++	RemovedReason NullString   `gorm:"column:removed_reason" json:"removedReason"`
+ 	// Category is the site-facing type badge (Video/Audio/Document/...).
+ 	Category NullString `gorm:"column:category" json:"category"`
+ 	// Heat is the internal popularity score used for the hot listings.
+@@ -40,18 +40,18 @@ type Torrent struct {
+ 	QualityFlags NullString `gorm:"column:quality_flags" json:"qualityFlags"`
+ 	// SeederCount/LeecherCount are the last numbers reported by the DHT scrape.
+ 	// (The Seeders()/Leechers() accessors live in torrents.go.)
+-	SeederCount NullUint `gorm:"column:seeders" json:"seeders"`
++	SeederCount  NullUint `gorm:"column:seeders" json:"seeders"`
+ 	LeecherCount NullUint `gorm:"column:leechers" json:"leechers"`
+ 	// SourcePublishedAt is the release time reported by the source, if any.
+ 	SourcePublishedAt sql.NullTime `gorm:"column:published_at" json:"publishedAt"`
+ 	// ObservationCount counts how many scrapes saw this torrent.
+-	ObservationCount uint `gorm:"column:observation_count;not null" json:"observationCount"`
+-	Hint        TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
+-	Contents    []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
+-	Sources     []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`
+-	Files       []TorrentFile           `gorm:"foreignKey:InfoHash" json:"files"`
+-	Pieces      TorrentPieces           `gorm:"foreignKey:InfoHash" json:"-"`
+-	Tags        []TorrentTag            `gorm:"foreignKey:InfoHash" json:"tags"`
++	ObservationCount uint                    `gorm:"column:observation_count;not null" json:"observationCount"`
++	Hint             TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
++	Contents         []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
++	Sources          []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`
++	Files            []TorrentFile           `gorm:"foreignKey:InfoHash" json:"files"`
++	Pieces           TorrentPieces           `gorm:"foreignKey:InfoHash" json:"-"`
++	Tags             []TorrentTag            `gorm:"foreignKey:InfoHash" json:"tags"`
+ }
+ 
+ // TableName Torrent's table name
+diff --git a/internal/model/torrents_torrent_sources.gen.go b/internal/model/torrents_torrent_sources.gen.go
+index 3f11187..8b2b0ed 100644
+--- a/internal/model/torrents_torrent_sources.gen.go
++++ b/internal/model/torrents_torrent_sources.gen.go
+@@ -15,16 +15,16 @@ const TableNameTorrentsTorrentSource = "torrents_torrent_sources"
+ 
+ // TorrentsTorrentSource mapped from table <torrents_torrent_sources>
+ type TorrentsTorrentSource struct {
+-	Source        string        `gorm:"column:source;primaryKey;<-:create" json:"source"`
+-	InfoHash      protocol.ID   `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
+-	ImportID      NullString    `gorm:"column:import_id" json:"importId"`
+-	Seeders       NullUint      `gorm:"column:seeders" json:"seeders"`
+-	Leechers      NullUint      `gorm:"column:leechers" json:"leechers"`
+-	PublishedAt   sql.NullTime  `gorm:"column:published_at" json:"publishedAt"`
++	Source      string       `gorm:"column:source;primaryKey;<-:create" json:"source"`
++	InfoHash    protocol.ID  `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
++	ImportID    NullString   `gorm:"column:import_id" json:"importId"`
++	Seeders     NullUint     `gorm:"column:seeders" json:"seeders"`
++	Leechers    NullUint     `gorm:"column:leechers" json:"leechers"`
++	PublishedAt sql.NullTime `gorm:"column:published_at" json:"publishedAt"`
+ 	// ObservationCount counts how many times the crawler has observed this torrent via this source.
+-	ObservationCount uint       `gorm:"column:observation_count;not null" json:"observationCount"`
++	ObservationCount uint `gorm:"column:observation_count;not null" json:"observationCount"`
+ 	// LastSeenAt is the time of the most recent observation via this source.
+-	LastSeenAt sql.NullTime  `gorm:"column:last_seen_at" json:"lastSeenAt"`
++	LastSeenAt    sql.NullTime  `gorm:"column:last_seen_at" json:"lastSeenAt"`
+ 	CreatedAt     time.Time     `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+ 	UpdatedAt     time.Time     `gorm:"column:updated_at;not null" json:"updatedAt"`
+ 	TorrentSource TorrentSource `gorm:"foreignKey:Source" json:"torrent_source"`

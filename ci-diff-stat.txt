@@ -1,0 +1,7 @@
+ internal/database/dao/torrent_tags.gen.go          |  8 ++--
+ internal/database/dao/torrents.gen.go              | 44 +++++++++++-----------
+ .../database/dao/torrents_torrent_sources.gen.go   | 22 +++++------
+ internal/model/torrent_tags.gen.go                 |  4 +-
+ internal/model/torrents.gen.go                     | 42 ++++++++++-----------
+ internal/model/torrents_torrent_sources.gen.go     | 16 ++++----
+ 6 files changed, 68 insertions(+), 68 deletions(-)
