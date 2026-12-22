@@ -37,53 +37,32 @@ alter database `dhtcrawler`
 
 
 -- create classification_spec unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('classification_spec','classification_specs')) > 0, 'do 0',
-  'create table if not exists classification_spec ( spec_id smallint unsigned not null auto_increment, version varchar(16) not null, spec_hash binary(16) not null, created_at timestamp not null default current_timestamp, metrics json null, primary key (spec_id), unique key classification_spec_version_uq (version) ) engine=innodb default charset=utf8mb4'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists classification_spec ( spec_id smallint unsigned not null auto_increment, version varchar(16) not null, spec_hash binary(16) not null, created_at timestamp not null default current_timestamp, metrics json null, primary key (spec_id), unique key classification_spec_version_uq (version) ) engine=innodb default charset=utf8mb4;
+
 
 -- create classification_run unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('classification_run','classification_runs')) > 0, 'do 0',
-  'create table if not exists classification_run ( run_id smallint unsigned not null auto_increment, spec_id smallint unsigned not null, started_at datetime not null, finished_at datetime null, corpus_size int unsigned not null, n_adult int unsigned not null default 0, n_non_adult int unsigned not null default 0, n_unknown int unsigned not null default 0, n_quarantine int unsigned not null default 0, notes varchar(255) null, primary key (run_id), key classification_run_spec_idx (spec_id), constraint classification_run_spec_fk foreign key (spec_id) references classification_spec (spec_id) ) engine=innodb default charset=utf8mb4'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists classification_run ( run_id smallint unsigned not null auto_increment, spec_id smallint unsigned not null, started_at datetime not null, finished_at datetime null, corpus_size int unsigned not null, n_adult int unsigned not null default 0, n_non_adult int unsigned not null default 0, n_unknown int unsigned not null default 0, n_quarantine int unsigned not null default 0, notes varchar(255) null, primary key (run_id), key classification_run_spec_idx (spec_id), constraint classification_run_spec_fk foreign key (spec_id) references classification_spec (spec_id) ) engine=innodb default charset=utf8mb4;
+
 
 -- create torrent_classification unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('torrent_classification','torrent_classifications')) > 0, 'do 0',
-  'create table if not exists torrent_classification ( info_hash binary(20) not null, run_id smallint unsigned not null, content_class tinyint unsigned not null, non_adult_type tinyint unsigned not null default 0, adult_subtypes smallint unsigned not null default 0, language tinyint unsigned not null default 0, medium tinyint unsigned not null default 0, flags tinyint unsigned not null default 0, confidence tinyint unsigned not null, score tinyint not null, rule_mask binary(4) not null, decided_by tinyint unsigned not null default 0, primary key (info_hash), key torrent_classification_class_score_idx (content_class, score) ) engine=innodb default charset=utf8mb4 row_format=compressed key_block_size=8'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists torrent_classification ( info_hash binary(20) not null, run_id smallint unsigned not null, content_class tinyint unsigned not null, non_adult_type tinyint unsigned not null default 0, adult_subtypes smallint unsigned not null default 0, language tinyint unsigned not null default 0, medium tinyint unsigned not null default 0, flags tinyint unsigned not null default 0, confidence tinyint unsigned not null, score tinyint not null, rule_mask binary(4) not null, decided_by tinyint unsigned not null default 0, primary key (info_hash), key torrent_classification_class_score_idx (content_class, score) ) engine=innodb default charset=utf8mb4 row_format=compressed key_block_size=8;
+
 
 -- create torrent_quarantine unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('torrent_quarantine','torrent_quarantines')) > 0, 'do 0',
-  'create table if not exists torrent_quarantine ( info_hash binary(20) not null, run_id smallint unsigned not null, indicator tinyint unsigned not null, review_status tinyint unsigned not null default 0, flagged_at timestamp not null default current_timestamp, reviewed_at timestamp null, primary key (info_hash), key torrent_quarantine_status_idx (review_status) ) engine=innodb default charset=utf8mb4'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists torrent_quarantine ( info_hash binary(20) not null, run_id smallint unsigned not null, indicator tinyint unsigned not null, review_status tinyint unsigned not null default 0, flagged_at timestamp not null default current_timestamp, reviewed_at timestamp null, primary key (info_hash), key torrent_quarantine_status_idx (review_status) ) engine=innodb default charset=utf8mb4;
+
 
 -- create torrent_classification_evidence unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('torrent_classification_evidence')) > 0, 'do 0',
-  'create table if not exists torrent_classification_evidence ( info_hash binary(20) not null, rule_id smallint unsigned not null, field tinyint unsigned not null, matched_text varchar(64) not null, weight tinyint not null, primary key (info_hash, rule_id, field), constraint torrent_classification_evidence_fk foreign key (info_hash) references torrent_classification (info_hash) on delete cascade ) engine=innodb default charset=utf8mb4'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists torrent_classification_evidence ( info_hash binary(20) not null, rule_id smallint unsigned not null, field tinyint unsigned not null, matched_text varchar(64) not null, weight tinyint not null, primary key (info_hash, rule_id, field), constraint torrent_classification_evidence_fk foreign key (info_hash) references torrent_classification (info_hash) on delete cascade ) engine=innodb default charset=utf8mb4;
+
 
 -- create torrent_external_ref unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('torrent_external_ref','torrent_external_refs')) > 0, 'do 0',
-  "create table if not exists torrent_external_ref ( info_hash binary(20) not null, source enum('wikidata','wikipedia','imdb','douban') not null, external_id varchar(255) not null, external_url varchar(1024) not null, match_grade enum('A','B') not null, match_method varchar(32) not null, run_id varchar(32) not null, created_at datetime not null default current_timestamp, updated_at datetime not null default current_timestamp on update current_timestamp, primary key (info_hash, source, external_id), key idx_external (source, external_id), key idx_run (run_id) ) engine=innodb default charset=utf8mb4"));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists torrent_external_ref ( info_hash binary(20) not null, source enum('wikidata','wikipedia','imdb','douban') not null, external_id varchar(255) not null, external_url varchar(1024) not null, match_grade enum('A','B') not null, match_method varchar(32) not null, run_id varchar(32) not null, created_at datetime not null default current_timestamp, updated_at datetime not null default current_timestamp on update current_timestamp, primary key (info_hash, source, external_id), key idx_external (source, external_id), key idx_run (run_id) ) engine=innodb default charset=utf8mb4;
+
 
 -- create work_metadata unless it already exists under either name
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name in ('work_metadata')) > 0, 'do 0',
-  "create table if not exists work_metadata ( source enum('wikidata','wikipedia','imdb','douban') not null, external_id varchar(255) not null, title_en varchar(512) null, title_zh varchar(512) null, title_ja varchar(512) null, original_title varchar(512) null, description_zh varchar(1000) null, description_en varchar(1000) null, release_year smallint unsigned null, work_type varchar(32) null, country varchar(128) null, original_lang varchar(64) null, genres_json json null, imdb_id varchar(32) null, poster_url varchar(1024) null, source_url varchar(1024) not null, run_id varchar(32) not null, fetched_at datetime not null default current_timestamp, updated_at datetime not null default current_timestamp on update current_timestamp, primary key (source, external_id), key idx_imdb (imdb_id), key idx_run (run_id) ) engine=innodb default charset=utf8mb4"));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+create table if not exists work_metadata ( source enum('wikidata','wikipedia','imdb','douban') not null, external_id varchar(255) not null, title_en varchar(512) null, title_zh varchar(512) null, title_ja varchar(512) null, original_title varchar(512) null, description_zh varchar(1000) null, description_en varchar(1000) null, release_year smallint unsigned null, work_type varchar(32) null, country varchar(128) null, original_lang varchar(64) null, genres_json json null, imdb_id varchar(32) null, poster_url varchar(1024) null, source_url varchar(1024) not null, run_id varchar(32) not null, fetched_at datetime not null default current_timestamp, updated_at datetime not null default current_timestamp on update current_timestamp, primary key (source, external_id), key idx_imdb (imdb_id), key idx_run (run_id) ) engine=innodb default charset=utf8mb4;
+
 
 -- ============================================================================
 -- Part 2. Renames (idempotent: skipped when the final name is already in place).
@@ -91,84 +70,51 @@ deallocate prepare st;
 
 
 -- table rename classification_spec -> classification_specs
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name = 'classification_specs') > 0, 'do 0',
-  'rename table classification_spec to classification_specs'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+rename table classification_spec to classification_specs;
+
 
 -- table rename classification_run -> classification_runs
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name = 'classification_runs') > 0, 'do 0',
-  'rename table classification_run to classification_runs'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+rename table classification_run to classification_runs;
+
 
 -- table rename torrent_classification -> torrent_classifications
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name = 'torrent_classifications') > 0, 'do 0',
-  'rename table torrent_classification to torrent_classifications'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+rename table torrent_classification to torrent_classifications;
+
 
 -- table rename torrent_quarantine -> torrent_quarantines
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name = 'torrent_quarantines') > 0, 'do 0',
-  'rename table torrent_quarantine to torrent_quarantines'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+rename table torrent_quarantine to torrent_quarantines;
+
 
 -- table rename torrent_external_ref -> torrent_external_refs
-set @ddl = (select if((select count(*) from information_schema.tables where table_schema = database() and table_name = 'torrent_external_refs') > 0, 'do 0',
-  'rename table torrent_external_ref to torrent_external_refs'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+rename table torrent_external_ref to torrent_external_refs;
+
 
 
 -- reserved word `key`, type name `bytes`, unprefixed boolean, ambiguous nouns
 
 -- column rename bloom_filters.key -> filter_key
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'bloom_filters' and column_name = 'key') = 0, 'do 0',
-  'alter table bloom_filters rename column `key` to filter_key'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table bloom_filters rename column `key` to filter_key;
+
 
 -- column rename bloom_filters.bytes -> filter_payload
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'bloom_filters' and column_name = 'bytes') = 0, 'do 0',
-  'alter table bloom_filters rename column `bytes` to filter_payload'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table bloom_filters rename column `bytes` to filter_payload;
+
 
 -- column rename torrents.private -> is_private
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'torrents' and column_name = 'private') = 0, 'do 0',
-  'alter table torrents rename column `private` to is_private'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents rename column `private` to is_private;
+
 
 -- column rename torrent_classification_evidence.field -> match_field
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'torrent_classification_evidence' and column_name = 'field') = 0, 'do 0',
-  'alter table torrent_classification_evidence rename column `field` to match_field'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_classification_evidence rename column `field` to match_field;
+
 
 -- column rename torrent_external_refs.run_id -> enrich_run_id
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'torrent_external_refs' and column_name = 'run_id') = 0, 'do 0',
-  'alter table torrent_external_refs rename column `run_id` to enrich_run_id'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_external_refs rename column `run_id` to enrich_run_id;
+
 
 -- column rename work_metadata.run_id -> enrich_run_id
-set @ddl = (select if((select count(*) from information_schema.columns where table_schema = database() and table_name = 'work_metadata' and column_name = 'run_id') = 0, 'do 0',
-  'alter table work_metadata rename column `run_id` to enrich_run_id'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table work_metadata rename column `run_id` to enrich_run_id;
+
 
 -- ============================================================================
 -- Part 2b. Classification projection columns on `torrents`.
@@ -177,61 +123,26 @@ deallocate prepare st;
 -- a no-op. MySQL 8 has no ADD COLUMN IF NOT EXISTS, so each add is guarded.
 -- ============================================================================
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `content_class` tinyint unsigned null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'content_class');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` add column `content_class` tinyint unsigned null;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `non_adult_type` tinyint unsigned null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'non_adult_type');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `adult_subtypes` smallint unsigned null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'adult_subtypes');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` add column `non_adult_type` tinyint unsigned null;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `content_flags` tinyint unsigned null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'content_flags');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `class_confidence` tinyint unsigned null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'class_confidence');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` add column `adult_subtypes` smallint unsigned null;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `class_score` tinyint null')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'class_score');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
 
-set @ddl = (select if(count(*) = 1, 'do 0',
-  'alter table `torrents` add column `classified_at` timestamp null default current_timestamp on update current_timestamp')
-  from information_schema.columns
-  where table_schema = database() and table_name = 'torrents' and column_name = 'classified_at');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` add column `content_flags` tinyint unsigned null;
+
+
+alter table `torrents` add column `class_confidence` tinyint unsigned null;
+
+
+alter table `torrents` add column `class_score` tinyint null;
+
+
+alter table `torrents` add column `classified_at` timestamp null default current_timestamp on update current_timestamp;
+
 
 -- ============================================================================
 -- Part 3. Type consistency and comments (single rebuild per table).
@@ -413,140 +324,83 @@ alter table work_metadata comment='外部作品元数据缓存表：按来源与
 
 
 -- index torrents.torrents_files_status_idx -> idx_torrents_files_status
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents' and index_name = 'torrents_files_status_idx') = 0, 'do 0',
-  'alter table torrents rename index torrents_files_status_idx to idx_torrents_files_status'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents rename index torrents_files_status_idx to idx_torrents_files_status;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_seeders_idx -> idx_torrents_torrent_sources_seeders
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_seeders_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_seeders_idx to idx_torrents_torrent_sources_seeders'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_seeders_idx to idx_torrents_torrent_sources_seeders;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_leechers_idx -> idx_torrents_torrent_sources_leechers
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_leechers_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_leechers_idx to idx_torrents_torrent_sources_leechers'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_leechers_idx to idx_torrents_torrent_sources_leechers;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_info_hash_idx -> idx_torrents_torrent_sources_info_hash
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_info_hash_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_info_hash_idx to idx_torrents_torrent_sources_info_hash'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_info_hash_idx to idx_torrents_torrent_sources_info_hash;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_import_id_idx -> idx_torrents_torrent_sources_import_id
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_import_id_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_import_id_idx to idx_torrents_torrent_sources_import_id'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_import_id_idx to idx_torrents_torrent_sources_import_id;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_created_at_idx -> idx_torrents_torrent_sources_created_at
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_created_at_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_created_at_idx to idx_torrents_torrent_sources_created_at'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_created_at_idx to idx_torrents_torrent_sources_created_at;
+
 
 -- index torrents_torrent_sources.torrents_torrent_sources_updated_at_idx -> idx_torrents_torrent_sources_updated_at
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrents_torrent_sources' and index_name = 'torrents_torrent_sources_updated_at_idx') = 0, 'do 0',
-  'alter table torrents_torrent_sources rename index torrents_torrent_sources_updated_at_idx to idx_torrents_torrent_sources_updated_at'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrents_torrent_sources rename index torrents_torrent_sources_updated_at_idx to idx_torrents_torrent_sources_updated_at;
+
 
 -- index classification_specs.classification_spec_version_uq -> uq_classification_specs_version
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'classification_specs' and index_name = 'classification_spec_version_uq') = 0, 'do 0',
-  'alter table classification_specs rename index classification_spec_version_uq to uq_classification_specs_version'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table classification_specs rename index classification_spec_version_uq to uq_classification_specs_version;
+
 
 -- index classification_runs.classification_run_spec_idx -> idx_classification_runs_spec_id
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'classification_runs' and index_name = 'classification_run_spec_idx') = 0, 'do 0',
-  'alter table classification_runs rename index classification_run_spec_idx to idx_classification_runs_spec_id'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table classification_runs rename index classification_run_spec_idx to idx_classification_runs_spec_id;
+
 
 -- index torrent_classifications.torrent_classification_class_score_idx -> idx_torrent_classifications_content_class_score
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrent_classifications' and index_name = 'torrent_classification_class_score_idx') = 0, 'do 0',
-  'alter table torrent_classifications rename index torrent_classification_class_score_idx to idx_torrent_classifications_content_class_score'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_classifications rename index torrent_classification_class_score_idx to idx_torrent_classifications_content_class_score;
+
 
 -- index torrent_quarantines.torrent_quarantine_status_idx -> idx_torrent_quarantines_review_status
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrent_quarantines' and index_name = 'torrent_quarantine_status_idx') = 0, 'do 0',
-  'alter table torrent_quarantines rename index torrent_quarantine_status_idx to idx_torrent_quarantines_review_status'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_quarantines rename index torrent_quarantine_status_idx to idx_torrent_quarantines_review_status;
+
 
 -- index torrent_external_refs.idx_external -> idx_torrent_external_refs_source_external
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrent_external_refs' and index_name = 'idx_external') = 0, 'do 0',
-  'alter table torrent_external_refs rename index idx_external to idx_torrent_external_refs_source_external'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_external_refs rename index idx_external to idx_torrent_external_refs_source_external;
+
 
 -- index torrent_external_refs.idx_run -> idx_torrent_external_refs_enrich_run
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'torrent_external_refs' and index_name = 'idx_run') = 0, 'do 0',
-  'alter table torrent_external_refs rename index idx_run to idx_torrent_external_refs_enrich_run'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_external_refs rename index idx_run to idx_torrent_external_refs_enrich_run;
+
 
 -- index work_metadata.idx_imdb -> idx_work_metadata_imdb_id
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'work_metadata' and index_name = 'idx_imdb') = 0, 'do 0',
-  'alter table work_metadata rename index idx_imdb to idx_work_metadata_imdb_id'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table work_metadata rename index idx_imdb to idx_work_metadata_imdb_id;
+
 
 -- index work_metadata.idx_run -> idx_work_metadata_enrich_run
-set @ddl = (select if((select count(*) from information_schema.statistics where table_schema = database() and table_name = 'work_metadata' and index_name = 'idx_run') = 0, 'do 0',
-  'alter table work_metadata rename index idx_run to idx_work_metadata_enrich_run'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table work_metadata rename index idx_run to idx_work_metadata_enrich_run;
+
 
 
 -- foreign keys: drop the pre-migration name, add the final name
 
 -- drop old FK classification_run_spec_fk
-set @ddl = (select if((select count(*) from information_schema.table_constraints where constraint_schema = database() and table_name = 'classification_runs' and constraint_name = 'classification_run_spec_fk') = 0, 'do 0',
-  'alter table classification_runs drop foreign key classification_run_spec_fk'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table classification_runs drop foreign key classification_run_spec_fk;
+
 
 -- add FK fk_classification_runs_spec
-set @ddl = (select if((select count(*) from information_schema.table_constraints where constraint_schema = database() and table_name = 'classification_runs' and constraint_name = 'fk_classification_runs_spec') > 0, 'do 0',
-  'alter table classification_runs add constraint fk_classification_runs_spec foreign key (spec_id) references classification_specs (spec_id)'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table classification_runs add constraint fk_classification_runs_spec foreign key (spec_id) references classification_specs (spec_id);
+
 
 -- drop old FK torrent_classification_evidence_fk
-set @ddl = (select if((select count(*) from information_schema.table_constraints where constraint_schema = database() and table_name = 'torrent_classification_evidence' and constraint_name = 'torrent_classification_evidence_fk') = 0, 'do 0',
-  'alter table torrent_classification_evidence drop foreign key torrent_classification_evidence_fk'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_classification_evidence drop foreign key torrent_classification_evidence_fk;
+
 
 -- add FK fk_torrent_classification_evidence_torrent
-set @ddl = (select if((select count(*) from information_schema.table_constraints where constraint_schema = database() and table_name = 'torrent_classification_evidence' and constraint_name = 'fk_torrent_classification_evidence_torrent') > 0, 'do 0',
-  'alter table torrent_classification_evidence add constraint fk_torrent_classification_evidence_torrent foreign key (info_hash) references torrent_classifications (info_hash) on delete cascade'));
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table torrent_classification_evidence add constraint fk_torrent_classification_evidence_torrent foreign key (info_hash) references torrent_classifications (info_hash) on delete cascade;
+
 
 
 -- ============================================================================
@@ -557,34 +411,14 @@ deallocate prepare st;
 -- Dropping them here makes a fresh chain converge on the live shape.
 -- ============================================================================
 
-set @ddl = (select if(count(*) = 0, 'do 0',
-  'alter table `torrents` drop index `torrents_size_idx`')
-  from information_schema.statistics
-  where table_schema = database() and table_name = 'torrents' and index_name = 'torrents_size_idx');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` drop index `torrents_size_idx`;
 
-set @ddl = (select if(count(*) = 0, 'do 0',
-  'alter table `torrents` drop index `torrents_created_at_idx`')
-  from information_schema.statistics
-  where table_schema = database() and table_name = 'torrents' and index_name = 'torrents_created_at_idx');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
 
-set @ddl = (select if(count(*) = 0, 'do 0',
-  'alter table `torrents` drop index `torrents_extension_idx`')
-  from information_schema.statistics
-  where table_schema = database() and table_name = 'torrents' and index_name = 'torrents_extension_idx');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+alter table `torrents` drop index `torrents_created_at_idx`;
 
-set @ddl = (select if(count(*) = 0, 'do 0',
-  'alter table `torrents` drop index `torrents_name_idx`')
-  from information_schema.statistics
-  where table_schema = database() and table_name = 'torrents' and index_name = 'torrents_name_idx');
-prepare st from @ddl;
-execute st;
-deallocate prepare st;
+
+alter table `torrents` drop index `torrents_extension_idx`;
+
+
+alter table `torrents` drop index `torrents_name_idx`;
+

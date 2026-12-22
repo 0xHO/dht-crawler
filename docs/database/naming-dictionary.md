@@ -32,12 +32,12 @@ There is no second DDL source: in the sibling `dht-classification/` project,
 
 | Table | Purpose |
 |---|---|
-| `torrents` | one row per torrent, natural key `info_hash` |
-| `torrents_torrent_sources` | per-source listing info for a torrent |
+| `torrents` | one row per torrent, natural key `info_hash`; also carries the merged source observation columns (`seeders`, `leechers`, `published_at`, `observation_count`) and the site projection (`category`, `heat`, `quality_flags`, `content_class`, …) |
+| `torrents_torrent_sources` | per-source listing info for a torrent (merged into `torrents` by `00016`; the table itself is dropped after the new binary is deployed) |
 | `torrent_sources` | known source catalog (legacy join partner) |
-| `torrent_pieces` | piece length + piece hash blob per torrent |
+| `torrent_pieces` | piece length + piece hash blob per torrent (only when `SavePieces` is enabled) |
 | `torrent_file_lists` | packed file paths/sizes per torrent (post-compression shape) |
-| `torrent_tags` | torrent tags |
+| `torrent_tags` | torrent ↔ tag relation (`info_hash`, `tag_name`, `source`, `confidence`); renamed from `torrent_tag_links` by `00014` |
 | `torrent_hints` | crawler hints |
 | `torrent_contents` | torrent content rows |
 | `bloom_filters` | persisted bloom filters (`filter_key`, `filter_payload`) |
@@ -45,19 +45,25 @@ There is no second DDL source: in the sibling `dht-classification/` project,
 | `queue_jobs` | job queue |
 | `metadata_sources` | metadata source registry |
 | `content`, `content_attributes`, `content_collections`, `content_collections_content` | content model tables |
-| `classification_specs` | one row per published classification spec version |
-| `classification_runs` | one row per classification run |
+| `torrent_classification_specs` | one row per published classification spec version (renamed by `00015`) |
+| `torrent_classification_runs` | one row per classification run (renamed by `00015`) |
 | `torrent_classifications` | latest classification result per torrent |
 | `torrent_quarantines` | review queue (hash + indicator only, no text) |
 | `torrent_classification_evidence` | optional per-rule evidence (off by default) |
 | `torrent_external_refs` | torrent → external work id match (`enrich_run_id`) |
 | `work_metadata` | cached structured work description per external id |
+| `torrent_similar` | precomputed "more like this" pairs (`00006`) |
+| `torrent_reports` | complaint / DMCA intake (`00005`); accepted reports flip `torrents.is_removed` |
+| `tag_cooccurrence` | tag ↔ tag co-occurrence counts for the related-tags block (`00010`) |
+| `tag_localizations` | localized tag display names and descriptions, one row per tag and locale (`00012`) |
+| `site_featured_keywords` | audited homepage keyword whitelist, each keyword mapped to one tag slug (`00011`) |
+| `site_index_stats_daily` | daily index snapshot used by `/status` and the knowledge base (`00013`) |
 
-Note: on the live database only the crawl, classification and enrichment tables
-are present; `content*`, `key_values`, `queue_jobs`, `metadata_sources`,
-`torrent_sources`, `torrent_tags` and `torrent_hints` remain in `00001` for
-historical reasons. `torrent_files` was dropped by `00003` and replaced by
-`torrent_file_lists`. Do not add new consumers for the legacy tables.
+Note: on the live database only the crawl, classification, tag and enrichment
+tables are present; `content*`, `key_values`, `queue_jobs`, `metadata_sources`,
+`torrent_sources`, `torrent_hints` remain in `00001` for historical reasons.
+`torrent_files` was dropped by `00003` and replaced by `torrent_file_lists`.
+Do not add new consumers for the legacy tables.
 
 ## Rename map (00004)
 
