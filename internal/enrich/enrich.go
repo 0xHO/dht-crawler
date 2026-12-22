@@ -81,6 +81,7 @@ func Extension(path string) string {
 	if i < 0 || i == len(base)-1 {
 		return ""
 	}
+
 	return strings.ToLower(base[i+1:])
 }
 
@@ -92,15 +93,19 @@ func Category(name, extension string, filePaths []string, nonAdultType, medium i
 	if ext == "" {
 		ext = Extension(name)
 	}
+
 	if ext == "" && len(filePaths) > 0 {
 		ext = Extension(filePaths[0])
 	}
+
 	if c, ok := extensionCategory[ext]; ok {
 		return c
 	}
+
 	if c, ok := nonAdultTypeCategory[nonAdultType]; ok {
 		return c
 	}
+
 	if c, ok := mediumCategory[medium]; ok {
 		return c
 	}
@@ -121,6 +126,7 @@ func QualityFlags(filesCount int, filePaths []string) []string {
 	if filesCount > 50 {
 		flags = append(flags, "large-manifest")
 	}
+
 	if len(filePaths) > 0 {
 		seen := make(map[string]struct{}, len(filePaths))
 
@@ -134,6 +140,7 @@ func QualityFlags(filesCount int, filePaths []string) []string {
 			flags = append(flags, "mixed-files")
 		}
 	}
+
 	return flags
 }
 
@@ -154,6 +161,7 @@ func Tags(name, extension string, nonAdultType, language, medium int) []string {
 	if tag, ok := languageTags[language]; ok {
 		add(tag)
 	}
+
 	if tag, ok := mediumTags[medium]; ok {
 		add(tag)
 	}

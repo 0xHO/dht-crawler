@@ -134,7 +134,8 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 			}); persistErr != nil {
 				c.logger.Errorf("error persisting torrents: %s", persistErr)
 			} else {
-				c.persistedTotal.With(prometheus.Labels{"entity": "Torrent"}).Add(float64(len(torrentsToPersist)))
+				c.persistedTotal.With(prometheus.Labels{entityLabel: "Torrent"}).
+					Add(float64(len(torrentsToPersist)))
 				c.logger.Debugw("persisted torrents", "count", len(torrentsToPersist))
 
 				for _, i := range hashMap {
@@ -291,7 +292,8 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 			if persistErr != nil {
 				c.logger.Errorf("error persisting torrent observations: %s", persistErr.Error())
 			} else {
-				c.persistedTotal.With(prometheus.Labels{"entity": "TorrentObservation"}).Add(float64(len(seen)))
+				c.persistedTotal.With(prometheus.Labels{"entity": "TorrentObservation"}).
+					Add(float64(len(seen)))
 				c.logger.Debugw("persisted torrent observations", "count", len(seen))
 			}
 		}
@@ -305,6 +307,8 @@ func extensionOf(name string) string {
 
 // persistTags stores the tags of a freshly crawled batch.  The dictionary row
 // is inserted if the tag is new, the link row is inserted or kept.
+const entityLabel = "entity"
+
 func persistTags(ctx context.Context, tx *dao.Query, links []tagLink) error {
 	if len(links) == 0 {
 		return nil
