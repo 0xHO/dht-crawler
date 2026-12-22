@@ -1,0 +1,12 @@
+internal/logging/file_rotator.go:159:2: Consider pre-allocating `backupFiles` (prealloc)
+	var backupFiles []string
+	^
+internal/protocol/dht/ktable/btree/cmp_property_test.go:23:3: only one cuddle assignment allowed before if statement (wsl)
+		if want != got {
+		^
+internal/protocol/dht/ktable/btree/property_test.go:132:6: ranges should only be cuddled with assignments used in the iteration (wsl)
+					for i := range got {
+					^
+3 issues:
+* prealloc: 1
+* wsl: 2
