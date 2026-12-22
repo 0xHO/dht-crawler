@@ -91,11 +91,11 @@ var tagI18n = map[string]map[string]string{
 		"de":    "2027",
 	},
 	"3d-model": {
-		"zh-CN": "3D模型",      //nolint:gosmopolitan // localized name
-		"ru":    "3D-модель", //nolint:gosmopolitan // localized name
-		"ja":    "3Dモデル",     //nolint:gosmopolitan // localized name
-		"ko":    "3D 모델",     //nolint:gosmopolitan // localized name
-		"fr":    "Modèle 3D", //nolint:gosmopolitan // localized name
+		"zh-CN": "3D\u6a21\u578b",
+		"ru":    "3D-\u043c\u043e\u0434\u0435\u043b\u044c",
+		"ja":    "3D\u30e2\u30c7\u30eb",
+		"ko":    "3D \ubaa8\ub378",
+		"fr":    "Mod\u00e8le 3D",
 		"de":    "3D-Modell",
 	},
 	"4k": {
@@ -149,39 +149,39 @@ var tagI18n = map[string]map[string]string{
 		"de":    "AC3",
 	},
 	"action": {
-		"zh-CN": "动作",     //nolint:gosmopolitan // localized name
-		"ru":    "Боевик", //nolint:gosmopolitan // localized name
-		"ja":    "アクション",  //nolint:gosmopolitan // localized name
-		"ko":    "액션",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u52a8\u4f5c",
+		"ru":    "\u0411\u043e\u0435\u0432\u0438\u043a",
+		"ja":    "\u30a2\u30af\u30b7\u30e7\u30f3",
+		"ko":    "\uc561\uc158",
 		"fr":    "Action",
 		"de":    "Action",
 	},
 	"adult": {
-		"zh-CN": "成人",       //nolint:gosmopolitan // localized name
-		"ru":    "Взрослое", //nolint:gosmopolitan // localized name
-		"ja":    "成人",       //nolint:gosmopolitan // localized name
-		"ko":    "성인",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6210\u4eba",
+		"ru":    "\u0412\u0437\u0440\u043e\u0441\u043b\u043e\u0435",
+		"ja":    "\u6210\u4eba",
+		"ko":    "\uc131\uc778",
 		"fr":    "Adulte",
 		"de":    "Erwachsene",
 	},
 	"adventure": {
-		"zh-CN": "冒险",          //nolint:gosmopolitan // localized name
-		"ru":    "Приключения", //nolint:gosmopolitan // localized name
-		"ja":    "冒険",          //nolint:gosmopolitan // localized name
-		"ko":    "모험",          //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5192\u9669",
+		"ru":    "\u041f\u0440\u0438\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f",
+		"ja":    "\u5192\u967a",
+		"ko":    "\ubaa8\ud5d8",
 		"fr":    "Aventure",
 		"de":    "Abenteuer",
 	},
 	"album": {
-		"zh-CN": "专辑",     //nolint:gosmopolitan // localized name
-		"ru":    "Альбом", //nolint:gosmopolitan // localized name
-		"ja":    "アルバム",   //nolint:gosmopolitan // localized name
-		"ko":    "앨범",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4e13\u8f91",
+		"ru":    "\u0410\u043b\u044c\u0431\u043e\u043c",
+		"ja":    "\u30a2\u30eb\u30d0\u30e0",
+		"ko":    "\uc568\ubc94",
 		"fr":    "Album",
 		"de":    "Album",
 	},
 	"amazon_prime": {
-		"zh-CN": "亚马逊Prime", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4e9a\u9a6c\u900aPrime",
 		"ru":    "Amazon Prime",
 		"ja":    "Amazon Prime",
 		"ko":    "Amazon Prime",
@@ -189,19 +189,19 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Amazon Prime",
 	},
 	"animation": {
-		"zh-CN": "动画",       //nolint:gosmopolitan // localized name
-		"ru":    "Анимация", //nolint:gosmopolitan // localized name
-		"ja":    "アニメ",      //nolint:gosmopolitan // localized name
-		"ko":    "애니메이션",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u52a8\u753b",
+		"ru":    "\u0410\u043d\u0438\u043c\u0430\u0446\u0438\u044f",
+		"ja":    "\u30a2\u30cb\u30e1",
+		"ko":    "\uc560\ub2c8\uba54\uc774\uc158",
 		"fr":    "Animation",
 		"de":    "Animation",
 	},
 	"anime": {
 		"en":    "Anime",
-		"zh-CN": "动画",    //nolint:gosmopolitan // localized name
-		"ru":    "Аниме", //nolint:gosmopolitan // localized name
-		"ja":    "アニメ",   //nolint:gosmopolitan // localized name
-		"ko":    "애니메이션", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u52a8\u753b",
+		"ru":    "\u0410\u043d\u0438\u043c\u0435",
+		"ja":    "\u30a2\u30cb\u30e1",
+		"ko":    "\uc560\ub2c8\uba54\uc774\uc158",
 		"fr":    "Anime",
 		"de":    "Anime",
 	},
@@ -223,12 +223,12 @@ var tagI18n = map[string]map[string]string{
 	},
 	"audiobook": {
 		"en":    "Audiobook",
-		"zh-CN": "有声书",        //nolint:gosmopolitan // localized name
-		"ru":    "Аудиокнига", //nolint:gosmopolitan // localized name
-		"ja":    "オーディオブック",   //nolint:gosmopolitan // localized name
-		"ko":    "오디오북",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6709\u58f0\u4e66",
+		"ru":    "\u0410\u0443\u0434\u0438\u043e\u043a\u043d\u0438\u0433\u0430",
+		"ja":    "\u30aa\u30fc\u30c7\u30a3\u30aa\u30d6\u30c3\u30af",
+		"ko":    "\uc624\ub514\uc624\ubd81",
 		"fr":    "Livre audio",
-		"de":    "Hörbuch", //nolint:gosmopolitan // localized name
+		"de":    "H\u00f6rbuch",
 	},
 	"av1": {
 		"zh-CN": "AV1",
@@ -256,102 +256,102 @@ var tagI18n = map[string]map[string]string{
 	},
 	"bluray": {
 		"en":    "Blu-ray",
-		"zh-CN": "蓝光", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u84dd\u5149",
 		"ru":    "Blu-ray",
-		"ja":    "ブルーレイ", //nolint:gosmopolitan // localized name
-		"ko":    "블루레이",  //nolint:gosmopolitan // localized name
+		"ja":    "\u30d6\u30eb\u30fc\u30ec\u30a4",
+		"ko":    "\ube14\ub8e8\ub808\uc774",
 		"fr":    "Blu-ray",
 		"de":    "Blu-ray",
 	},
 	"cam": {
-		"zh-CN": "枪版",   //nolint:gosmopolitan // localized name
-		"ru":    "Кам",  //nolint:gosmopolitan // localized name
-		"ja":    "カメラ版", //nolint:gosmopolitan // localized name
-		"ko":    "캠",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u67aa\u7248",
+		"ru":    "\u041a\u0430\u043c",
+		"ja":    "\u30ab\u30e1\u30e9\u7248",
+		"ko":    "\ucea0",
 		"fr":    "Cam",
 		"de":    "Cam",
 	},
 	"chinese": {
 		"en":    "Chinese",
-		"zh-CN": "中文",        //nolint:gosmopolitan // localized name
-		"ru":    "Китайский", //nolint:gosmopolitan // localized name
-		"ja":    "中国語",       //nolint:gosmopolitan // localized name
-		"ko":    "중국어",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4e2d\u6587",
+		"ru":    "\u041a\u0438\u0442\u0430\u0439\u0441\u043a\u0438\u0439",
+		"ja":    "\u4e2d\u56fd\u8a9e",
+		"ko":    "\uc911\uad6d\uc5b4",
 		"fr":    "Chinois",
 		"de":    "Chinesisch",
 	},
 	"chinese_subtitles": {
 		"en":    "Chinese subtitles",
-		"zh-CN": "中文字幕",               //nolint:gosmopolitan // localized name
-		"ru":    "Китайские субтитры", //nolint:gosmopolitan // localized name
-		"ja":    "中国語字幕",              //nolint:gosmopolitan // localized name
-		"ko":    "중국어 자막",             //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4e2d\u6587\u5b57\u5e55",
+		"ru":    "\u041a\u0438\u0442\u0430\u0439\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+		"ja":    "\u4e2d\u56fd\u8a9e\u5b57\u5e55",
+		"ko":    "\uc911\uad6d\uc5b4 \uc790\ub9c9",
 		"fr":    "Sous-titres chinois",
 		"de":    "Chinesische Untertitel",
 	},
 	"comedy": {
-		"zh-CN": "喜剧",      //nolint:gosmopolitan // localized name
-		"ru":    "Комедия", //nolint:gosmopolitan // localized name
-		"ja":    "コメディ",    //nolint:gosmopolitan // localized name
-		"ko":    "코미디",     //nolint:gosmopolitan // localized name
-		"fr":    "Comédie", //nolint:gosmopolitan // localized name
-		"de":    "Komödie", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u559c\u5267",
+		"ru":    "\u041a\u043e\u043c\u0435\u0434\u0438\u044f",
+		"ja":    "\u30b3\u30e1\u30c7\u30a3",
+		"ko":    "\ucf54\ubbf8\ub514",
+		"fr":    "Com\u00e9die",
+		"de":    "Kom\u00f6die",
 	},
 	"comic": {
 		"en":    "Comic",
-		"zh-CN": "漫画",     //nolint:gosmopolitan // localized name
-		"ru":    "Комикс", //nolint:gosmopolitan // localized name
-		"ja":    "コミック",   //nolint:gosmopolitan // localized name
-		"ko":    "만화",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6f2b\u753b",
+		"ru":    "\u041a\u043e\u043c\u0438\u043a\u0441",
+		"ja":    "\u30b3\u30df\u30c3\u30af",
+		"ko":    "\ub9cc\ud654",
 		"fr":    "BD",
 		"de":    "Comic",
 	},
 	"comic_archive": {
-		"zh-CN": "漫画存档",           //nolint:gosmopolitan // localized name
-		"ru":    "Архив комиксов", //nolint:gosmopolitan // localized name
-		"ja":    "コミックアーカイブ",      //nolint:gosmopolitan // localized name
-		"ko":    "만화 아카이브",        //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6f2b\u753b\u5b58\u6863",
+		"ru":    "\u0410\u0440\u0445\u0438\u0432 \u043a\u043e\u043c\u0438\u043a\u0441\u043e\u0432",
+		"ja":    "\u30b3\u30df\u30c3\u30af\u30a2\u30fc\u30ab\u30a4\u30d6",
+		"ko":    "\ub9cc\ud654 \uc544\uce74\uc774\ube0c",
 		"fr":    "Archive de BD",
 		"de":    "Comic-Archiv",
 	},
 	"compilation": {
-		"zh-CN": "合集",       //nolint:gosmopolitan // localized name
-		"ru":    "Сборник",  //nolint:gosmopolitan // localized name
-		"ja":    "コンピレーション", //nolint:gosmopolitan // localized name
-		"ko":    "컴필레이션",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5408\u96c6",
+		"ru":    "\u0421\u0431\u043e\u0440\u043d\u0438\u043a",
+		"ja":    "\u30b3\u30f3\u30d4\u30ec\u30fc\u30b7\u30e7\u30f3",
+		"ko":    "\ucef4\ud544\ub808\uc774\uc158",
 		"fr":    "Compilation",
 		"de":    "Kompilation",
 	},
 	"course": {
-		"zh-CN": "课程",   //nolint:gosmopolitan // localized name
-		"ru":    "Курс", //nolint:gosmopolitan // localized name
-		"ja":    "講座",   //nolint:gosmopolitan // localized name
-		"ko":    "강좌",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u8bfe\u7a0b",
+		"ru":    "\u041a\u0443\u0440\u0441",
+		"ja":    "\u8b1b\u5ea7",
+		"ko":    "\uac15\uc88c",
 		"fr":    "Cours",
 		"de":    "Kurs",
 	},
 	"data": {
 		"en":    "Data",
-		"zh-CN": "数据",      //nolint:gosmopolitan // localized name
-		"ru":    "Данные",  //nolint:gosmopolitan // localized name
-		"ja":    "データ",     //nolint:gosmopolitan // localized name
-		"ko":    "데이터",     //nolint:gosmopolitan // localized name
-		"fr":    "Données", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6570\u636e",
+		"ru":    "\u0414\u0430\u043d\u043d\u044b\u0435",
+		"ja":    "\u30c7\u30fc\u30bf",
+		"ko":    "\ub370\uc774\ud130",
+		"fr":    "Donn\u00e9es",
 		"de":    "Daten",
 	},
 	"disc_image": {
-		"zh-CN": "镜像",          //nolint:gosmopolitan // localized name
-		"ru":    "Образ диска", //nolint:gosmopolitan // localized name
-		"ja":    "ディスクイメージ",    //nolint:gosmopolitan // localized name
-		"ko":    "디스크 이미지",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u955c\u50cf",
+		"ru":    "\u041e\u0431\u0440\u0430\u0437 \u0434\u0438\u0441\u043a\u0430",
+		"ja":    "\u30c7\u30a3\u30b9\u30af\u30a4\u30e1\u30fc\u30b8",
+		"ko":    "\ub514\uc2a4\ud06c \uc774\ubbf8\uc9c0",
 		"fr":    "Image disque",
 		"de":    "Disc-Image",
 	},
 	"disk_image": {
-		"zh-CN": "磁盘镜像",        //nolint:gosmopolitan // localized name
-		"ru":    "Образ диска", //nolint:gosmopolitan // localized name
-		"ja":    "ディスクイメージ",    //nolint:gosmopolitan // localized name
-		"ko":    "디스크 이미지",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u78c1\u76d8\u955c\u50cf",
+		"ru":    "\u041e\u0431\u0440\u0430\u0437 \u0434\u0438\u0441\u043a\u0430",
+		"ja":    "\u30c7\u30a3\u30b9\u30af\u30a4\u30e1\u30fc\u30b8",
+		"ko":    "\ub514\uc2a4\ud06c \uc774\ubbf8\uc9c0",
 		"fr":    "Image disque",
 		"de":    "Disk-Image",
 	},
@@ -372,10 +372,10 @@ var tagI18n = map[string]map[string]string{
 		"de":    "DJVU",
 	},
 	"drama": {
-		"zh-CN": "剧情",    //nolint:gosmopolitan // localized name
-		"ru":    "Драма", //nolint:gosmopolitan // localized name
-		"ja":    "ドラマ",   //nolint:gosmopolitan // localized name
-		"ko":    "드라마",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5267\u60c5",
+		"ru":    "\u0414\u0440\u0430\u043c\u0430",
+		"ja":    "\u30c9\u30e9\u30de",
+		"ko":    "\ub4dc\ub77c\ub9c8",
 		"fr":    "Drame",
 		"de":    "Drama",
 	},
@@ -405,36 +405,36 @@ var tagI18n = map[string]map[string]string{
 	},
 	"ebook": {
 		"en":    "E-book",
-		"zh-CN": "电子书",               //nolint:gosmopolitan // localized name
-		"ru":    "Электронная книга", //nolint:gosmopolitan // localized name
-		"ja":    "電子書",               //nolint:gosmopolitan // localized name
-		"ko":    "전자책",               //nolint:gosmopolitan // localized name
-		"fr":    "Livre numérique",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7535\u5b50\u4e66",
+		"ru":    "\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u0430\u044f \u043a\u043d\u0438\u0433\u0430",
+		"ja":    "\u96fb\u5b50\u66f8",
+		"ko":    "\uc804\uc790\ucc45",
+		"fr":    "Livre num\u00e9rique",
 		"de":    "E-Book",
 	},
 	"electronic": {
-		"zh-CN": "电子",           //nolint:gosmopolitan // localized name
-		"ru":    "Электронная",  //nolint:gosmopolitan // localized name
-		"ja":    "エレクトロニカ",      //nolint:gosmopolitan // localized name
-		"ko":    "일렉트로닉",        //nolint:gosmopolitan // localized name
-		"fr":    "Électronique", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7535\u5b50",
+		"ru":    "\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u0430\u044f",
+		"ja":    "\u30a8\u30ec\u30af\u30c8\u30ed\u30cb\u30ab",
+		"ko":    "\uc77c\ub809\ud2b8\ub85c\ub2c9",
+		"fr":    "\u00c9lectronique",
 		"de":    "Elektronik",
 	},
 	"english": {
 		"en":    "English",
-		"zh-CN": "英语",         //nolint:gosmopolitan // localized name
-		"ru":    "Английский", //nolint:gosmopolitan // localized name
-		"ja":    "英語",         //nolint:gosmopolitan // localized name
-		"ko":    "영어",         //nolint:gosmopolitan // localized name
+		"zh-CN": "\u82f1\u8bed",
+		"ru":    "\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0439",
+		"ja":    "\u82f1\u8a9e",
+		"ko":    "\uc601\uc5b4",
 		"fr":    "Anglais",
 		"de":    "Englisch",
 	},
 	"english_subtitles": {
 		"en":    "English subtitles",
-		"zh-CN": "英文字幕",                //nolint:gosmopolitan // localized name
-		"ru":    "Английские субтитры", //nolint:gosmopolitan // localized name
-		"ja":    "英語字幕",                //nolint:gosmopolitan // localized name
-		"ko":    "영어 자막",               //nolint:gosmopolitan // localized name
+		"zh-CN": "\u82f1\u6587\u5b57\u5e55",
+		"ru":    "\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+		"ja":    "\u82f1\u8a9e\u5b57\u5e55",
+		"ko":    "\uc601\uc5b4 \uc790\ub9c9",
 		"fr":    "Sous-titres anglais",
 		"de":    "Englische Untertitel",
 	},
@@ -447,26 +447,26 @@ var tagI18n = map[string]map[string]string{
 		"de":    "EPUB",
 	},
 	"executable": {
-		"zh-CN": "可执行文件",            //nolint:gosmopolitan // localized name
-		"ru":    "Исполняемый файл", //nolint:gosmopolitan // localized name
-		"ja":    "実行可能ファイル",         //nolint:gosmopolitan // localized name
-		"ko":    "실행 파일",            //nolint:gosmopolitan // localized name
-		"fr":    "Exécutable",       //nolint:gosmopolitan // localized name
-		"de":    "Ausführbar",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u53ef\u6267\u884c\u6587\u4ef6",
+		"ru":    "\u0418\u0441\u043f\u043e\u043b\u043d\u044f\u0435\u043c\u044b\u0439 \u0444\u0430\u0439\u043b",
+		"ja":    "\u5b9f\u884c\u53ef\u80fd\u30d5\u30a1\u30a4\u30eb",
+		"ko":    "\uc2e4\ud589 \ud30c\uc77c",
+		"fr":    "Ex\u00e9cutable",
+		"de":    "Ausf\u00fchrbar",
 	},
 	"family": {
-		"zh-CN": "家庭",       //nolint:gosmopolitan // localized name
-		"ru":    "Семейное", //nolint:gosmopolitan // localized name
-		"ja":    "ファミリー",    //nolint:gosmopolitan // localized name
-		"ko":    "가족",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5bb6\u5ead",
+		"ru":    "\u0421\u0435\u043c\u0435\u0439\u043d\u043e\u0435",
+		"ja":    "\u30d5\u30a1\u30df\u30ea\u30fc",
+		"ko":    "\uac00\uc871",
 		"fr":    "Famille",
 		"de":    "Familie",
 	},
 	"fantasy": {
-		"zh-CN": "奇幻",      //nolint:gosmopolitan // localized name
-		"ru":    "Фэнтези", //nolint:gosmopolitan // localized name
-		"ja":    "ファンタジー",  //nolint:gosmopolitan // localized name
-		"ko":    "판타지",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5947\u5e7b",
+		"ru":    "\u0424\u044d\u043d\u0442\u0435\u0437\u0438",
+		"ja":    "\u30d5\u30a1\u30f3\u30bf\u30b8\u30fc",
+		"ko":    "\ud310\ud0c0\uc9c0",
 		"fr":    "Fantasy",
 		"de":    "Fantasy",
 	},
@@ -487,27 +487,27 @@ var tagI18n = map[string]map[string]string{
 		"de":    "FLV",
 	},
 	"folk": {
-		"zh-CN": "民谣",   //nolint:gosmopolitan // localized name
-		"ru":    "Фолк", //nolint:gosmopolitan // localized name
-		"ja":    "フォーク", //nolint:gosmopolitan // localized name
-		"ko":    "포크",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6c11\u8c23",
+		"ru":    "\u0424\u043e\u043b\u043a",
+		"ja":    "\u30d5\u30a9\u30fc\u30af",
+		"ko":    "\ud3ec\ud06c",
 		"fr":    "Folk",
 		"de":    "Folk",
 	},
 	"full_disc": {
-		"zh-CN": "完整光盘",        //nolint:gosmopolitan // localized name
-		"ru":    "Полный диск", //nolint:gosmopolitan // localized name
-		"ja":    "フルディスク",      //nolint:gosmopolitan // localized name
-		"ko":    "풀 디스크",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5b8c\u6574\u5149\u76d8",
+		"ru":    "\u041f\u043e\u043b\u043d\u044b\u0439 \u0434\u0438\u0441\u043a",
+		"ja":    "\u30d5\u30eb\u30c7\u30a3\u30b9\u30af",
+		"ko":    "\ud480 \ub514\uc2a4\ud06c",
 		"fr":    "Disque complet",
-		"de":    "Vollständige Disc", //nolint:gosmopolitan // localized name
+		"de":    "Vollst\u00e4ndige Disc",
 	},
 	"game": {
 		"en":    "Game",
-		"zh-CN": "游戏",   //nolint:gosmopolitan // localized name
-		"ru":    "Игра", //nolint:gosmopolitan // localized name
-		"ja":    "ゲーム",  //nolint:gosmopolitan // localized name
-		"ko":    "게임",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6e38\u620f",
+		"ru":    "\u0418\u0433\u0440\u0430",
+		"ja":    "\u30b2\u30fc\u30e0",
+		"ko":    "\uac8c\uc784",
 		"fr":    "Jeu",
 		"de":    "Spiel",
 	},
@@ -530,11 +530,11 @@ var tagI18n = map[string]map[string]string{
 		"de":    "H.265",
 	},
 	"has_year": {
-		"zh-CN": "有年份",         //nolint:gosmopolitan // localized name
-		"ru":    "Есть год",    //nolint:gosmopolitan // localized name
-		"ja":    "年あり",         //nolint:gosmopolitan // localized name
-		"ko":    "연도 있음",       //nolint:gosmopolitan // localized name
-		"fr":    "A une année", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6709\u5e74\u4efd",
+		"ru":    "\u0415\u0441\u0442\u044c \u0433\u043e\u0434",
+		"ja":    "\u5e74\u3042\u308a",
+		"ko":    "\uc5f0\ub3c4 \uc788\uc74c",
+		"fr":    "A une ann\u00e9e",
 		"de":    "Hat Jahr",
 	},
 	"hbo_max": {
@@ -546,7 +546,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "HBO Max",
 	},
 	"hd": {
-		"zh-CN": "高清", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u9ad8\u6e05",
 		"ru":    "HD",
 		"ja":    "HD",
 		"ko":    "HD",
@@ -562,7 +562,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "HDR",
 	},
 	"hdtv": {
-		"zh-CN": "高清电视", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u9ad8\u6e05\u7535\u89c6",
 		"ru":    "HDTV",
 		"ja":    "HDTV",
 		"ko":    "HDTV",
@@ -570,86 +570,86 @@ var tagI18n = map[string]map[string]string{
 		"de":    "HDTV",
 	},
 	"high_fps": {
-		"zh-CN": "高帧率",         //nolint:gosmopolitan // localized name
-		"ru":    "Высокий FPS", //nolint:gosmopolitan // localized name
-		"ja":    "高フレームレート",    //nolint:gosmopolitan // localized name
-		"ko":    "고 프레임",       //nolint:gosmopolitan // localized name
-		"fr":    "FPS élevé",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u9ad8\u5e27\u7387",
+		"ru":    "\u0412\u044b\u0441\u043e\u043a\u0438\u0439 FPS",
+		"ja":    "\u9ad8\u30d5\u30ec\u30fc\u30e0\u30ec\u30fc\u30c8",
+		"ko":    "\uace0 \ud504\ub808\uc784",
+		"fr":    "FPS \u00e9lev\u00e9",
 		"de":    "Hohe FPS",
 	},
 	"history": {
-		"zh-CN": "历史",      //nolint:gosmopolitan // localized name
-		"ru":    "История", //nolint:gosmopolitan // localized name
-		"ja":    "歴史",      //nolint:gosmopolitan // localized name
-		"ko":    "역사",      //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5386\u53f2",
+		"ru":    "\u0418\u0441\u0442\u043e\u0440\u0438\u044f",
+		"ja":    "\u6b74\u53f2",
+		"ko":    "\uc5ed\uc0ac",
 		"fr":    "Histoire",
 		"de":    "Geschichte",
 	},
 	"horror": {
-		"zh-CN": "恐怖",    //nolint:gosmopolitan // localized name
-		"ru":    "Ужасы", //nolint:gosmopolitan // localized name
-		"ja":    "ホラー",   //nolint:gosmopolitan // localized name
-		"ko":    "호러",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6050\u6016",
+		"ru":    "\u0423\u0436\u0430\u0441\u044b",
+		"ja":    "\u30db\u30e9\u30fc",
+		"ko":    "\ud638\ub7ec",
 		"fr":    "Horreur",
 		"de":    "Horror",
 	},
 	"images": {
 		"en":    "Images",
-		"zh-CN": "图片",          //nolint:gosmopolitan // localized name
-		"ru":    "Изображения", //nolint:gosmopolitan // localized name
-		"ja":    "画像",          //nolint:gosmopolitan // localized name
-		"ko":    "이미지",         //nolint:gosmopolitan // localized name
+		"zh-CN": "\u56fe\u7247",
+		"ru":    "\u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f",
+		"ja":    "\u753b\u50cf",
+		"ko":    "\uc774\ubbf8\uc9c0",
 		"fr":    "Images",
 		"de":    "Bilder",
 	},
 	"installer": {
-		"zh-CN": "安装程序",       //nolint:gosmopolitan // localized name
-		"ru":    "Установщик", //nolint:gosmopolitan // localized name
-		"ja":    "インストーラー",    //nolint:gosmopolitan // localized name
-		"ko":    "설치 프로그램",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5b89\u88c5\u7a0b\u5e8f",
+		"ru":    "\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a",
+		"ja":    "\u30a4\u30f3\u30b9\u30c8\u30fc\u30e9\u30fc",
+		"ko":    "\uc124\uce58 \ud504\ub85c\uadf8\ub7a8",
 		"fr":    "Installeur",
 		"de":    "Installer",
 	},
 	"italian": {
-		"zh-CN": "意大利语",        //nolint:gosmopolitan // localized name
-		"ru":    "Итальянский", //nolint:gosmopolitan // localized name
-		"ja":    "イタリア語",       //nolint:gosmopolitan // localized name
-		"ko":    "이탈리아어",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u610f\u5927\u5229\u8bed",
+		"ru":    "\u0418\u0442\u0430\u043b\u044c\u044f\u043d\u0441\u043a\u0438\u0439",
+		"ja":    "\u30a4\u30bf\u30ea\u30a2\u8a9e",
+		"ko":    "\uc774\ud0c8\ub9ac\uc544\uc5b4",
 		"fr":    "Italien",
 		"de":    "Italienisch",
 	},
 	"japanese": {
 		"en":    "Japanese",
-		"zh-CN": "日语",       //nolint:gosmopolitan // localized name
-		"ru":    "Японский", //nolint:gosmopolitan // localized name
-		"ja":    "日本語",      //nolint:gosmopolitan // localized name
-		"ko":    "일본어",      //nolint:gosmopolitan // localized name
+		"zh-CN": "\u65e5\u8bed",
+		"ru":    "\u042f\u043f\u043e\u043d\u0441\u043a\u0438\u0439",
+		"ja":    "\u65e5\u672c\u8a9e",
+		"ko":    "\uc77c\ubcf8\uc5b4",
 		"fr":    "Japonais",
 		"de":    "Japanisch",
 	},
 	"japanese_subtitles": {
-		"zh-CN": "日文字幕",              //nolint:gosmopolitan // localized name
-		"ru":    "Японские субтитры", //nolint:gosmopolitan // localized name
-		"ja":    "日本語字幕",             //nolint:gosmopolitan // localized name
-		"ko":    "일본어 자막",            //nolint:gosmopolitan // localized name
+		"zh-CN": "\u65e5\u6587\u5b57\u5e55",
+		"ru":    "\u042f\u043f\u043e\u043d\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+		"ja":    "\u65e5\u672c\u8a9e\u5b57\u5e55",
+		"ko":    "\uc77c\ubcf8\uc5b4 \uc790\ub9c9",
 		"fr":    "Sous-titres japonais",
 		"de":    "Japanische Untertitel",
 	},
 	"korean": {
 		"en":    "Korean",
-		"zh-CN": "韩语",        //nolint:gosmopolitan // localized name
-		"ru":    "Корейский", //nolint:gosmopolitan // localized name
-		"ja":    "韓国語",       //nolint:gosmopolitan // localized name
-		"ko":    "한국어",       //nolint:gosmopolitan // localized name
-		"fr":    "Coréen",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u97e9\u8bed",
+		"ru":    "\u041a\u043e\u0440\u0435\u0439\u0441\u043a\u0438\u0439",
+		"ja":    "\u97d3\u56fd\u8a9e",
+		"ko":    "\ud55c\uad6d\uc5b4",
+		"fr":    "Cor\u00e9en",
 		"de":    "Koreanisch",
 	},
 	"lossless_audio": {
 		"en":    "Lossless audio",
-		"zh-CN": "无损音频",           //nolint:gosmopolitan // localized name
-		"ru":    "Lossless-аудио", //nolint:gosmopolitan // localized name
-		"ja":    "ロスレス音声",         //nolint:gosmopolitan // localized name
-		"ko":    "무손실 오디오",        //nolint:gosmopolitan // localized name
+		"zh-CN": "\u65e0\u635f\u97f3\u9891",
+		"ru":    "Lossless-\u0430\u0443\u0434\u0438\u043e",
+		"ja":    "\u30ed\u30b9\u30ec\u30b9\u97f3\u58f0",
+		"ko":    "\ubb34\uc190\uc2e4 \uc624\ub514\uc624",
 		"fr":    "Audio sans perte",
 		"de":    "Verlustfreies Audio",
 	},
@@ -662,11 +662,11 @@ var tagI18n = map[string]map[string]string{
 		"de":    "M2TS",
 	},
 	"mixed_media": {
-		"zh-CN": "混合媒体",            //nolint:gosmopolitan // localized name
-		"ru":    "Смешанные медиа", //nolint:gosmopolitan // localized name
-		"ja":    "混合メディア",          //nolint:gosmopolitan // localized name
-		"ko":    "혼합 미디어",          //nolint:gosmopolitan // localized name
-		"fr":    "Médias mixtes",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6df7\u5408\u5a92\u4f53",
+		"ru":    "\u0421\u043c\u0435\u0448\u0430\u043d\u043d\u044b\u0435 \u043c\u0435\u0434\u0438\u0430",
+		"ja":    "\u6df7\u5408\u30e1\u30c7\u30a3\u30a2",
+		"ko":    "\ud63c\ud569 \ubbf8\ub514\uc5b4",
+		"fr":    "M\u00e9dias mixtes",
 		"de":    "Gemischte Medien",
 	},
 	"mkv": {
@@ -696,10 +696,10 @@ var tagI18n = map[string]map[string]string{
 	},
 	"movie": {
 		"en":    "Movie",
-		"zh-CN": "电影",    //nolint:gosmopolitan // localized name
-		"ru":    "Фильм", //nolint:gosmopolitan // localized name
-		"ja":    "映画",    //nolint:gosmopolitan // localized name
-		"ko":    "영화",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7535\u5f71",
+		"ru":    "\u0424\u0438\u043b\u044c\u043c",
+		"ja":    "\u6620\u753b",
+		"ko":    "\uc601\ud654",
 		"fr":    "Film",
 		"de":    "Film",
 	},
@@ -722,19 +722,19 @@ var tagI18n = map[string]map[string]string{
 	},
 	"multi_audio": {
 		"en":    "Multi-audio",
-		"zh-CN": "多音轨",               //nolint:gosmopolitan // localized name
-		"ru":    "Несколько дорожек", //nolint:gosmopolitan // localized name
-		"ja":    "マルチ音声",             //nolint:gosmopolitan // localized name
-		"ko":    "다중 오디오",            //nolint:gosmopolitan // localized name
+		"zh-CN": "\u591a\u97f3\u8f68",
+		"ru":    "\u041d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0434\u043e\u0440\u043e\u0436\u0435\u043a",
+		"ja":    "\u30de\u30eb\u30c1\u97f3\u58f0",
+		"ko":    "\ub2e4\uc911 \uc624\ub514\uc624",
 		"fr":    "Multi-audio",
 		"de":    "Mehrsprachige Tonspur",
 	},
 	"music": {
 		"en":    "Music",
-		"zh-CN": "音乐",     //nolint:gosmopolitan // localized name
-		"ru":    "Музыка", //nolint:gosmopolitan // localized name
-		"ja":    "音楽",     //nolint:gosmopolitan // localized name
-		"ko":    "음악",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u97f3\u4e50",
+		"ru":    "\u041c\u0443\u0437\u044b\u043a\u0430",
+		"ja":    "\u97f3\u697d",
+		"ko":    "\uc74c\uc545",
 		"fr":    "Musique",
 		"de":    "Musik",
 	},
@@ -755,7 +755,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Opus",
 	},
 	"ost": {
-		"zh-CN": "原声", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u539f\u58f0",
 		"ru":    "OST",
 		"ja":    "OST",
 		"ko":    "OST",
@@ -764,18 +764,18 @@ var tagI18n = map[string]map[string]string{
 	},
 	"other": {
 		"en":    "Other",
-		"zh-CN": "其他",     //nolint:gosmopolitan // localized name
-		"ru":    "Другое", //nolint:gosmopolitan // localized name
-		"ja":    "その他",    //nolint:gosmopolitan // localized name
-		"ko":    "기타",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5176\u4ed6",
+		"ru":    "\u0414\u0440\u0443\u0433\u043e\u0435",
+		"ja":    "\u305d\u306e\u4ed6",
+		"ko":    "\uae30\ud0c0",
 		"fr":    "Autre",
 		"de":    "Andere",
 	},
 	"other-language": {
-		"zh-CN": "其他语言",         //nolint:gosmopolitan // localized name
-		"ru":    "Другие языки", //nolint:gosmopolitan // localized name
-		"ja":    "その他言語",        //nolint:gosmopolitan // localized name
-		"ko":    "기타 언어",        //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5176\u4ed6\u8bed\u8a00",
+		"ru":    "\u0414\u0440\u0443\u0433\u0438\u0435 \u044f\u0437\u044b\u043a\u0438",
+		"ja":    "\u305d\u306e\u4ed6\u8a00\u8a9e",
+		"ko":    "\uae30\ud0c0 \uc5b8\uc5b4",
 		"fr":    "Autres langues",
 		"de":    "Andere Sprachen",
 	},
@@ -789,26 +789,26 @@ var tagI18n = map[string]map[string]string{
 		"de":    "PDF",
 	},
 	"podcast": {
-		"zh-CN": "播客",      //nolint:gosmopolitan // localized name
-		"ru":    "Подкаст", //nolint:gosmopolitan // localized name
-		"ja":    "ポッドキャスト", //nolint:gosmopolitan // localized name
-		"ko":    "팟캐스트",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u64ad\u5ba2",
+		"ru":    "\u041f\u043e\u0434\u043a\u0430\u0441\u0442",
+		"ja":    "\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8",
+		"ko":    "\ud31f\uce90\uc2a4\ud2b8",
 		"fr":    "Podcast",
 		"de":    "Podcast",
 	},
 	"pop": {
-		"zh-CN": "流行",  //nolint:gosmopolitan // localized name
-		"ru":    "Поп", //nolint:gosmopolitan // localized name
-		"ja":    "ポップ", //nolint:gosmopolitan // localized name
-		"ko":    "팝",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6d41\u884c",
+		"ru":    "\u041f\u043e\u043f",
+		"ja":    "\u30dd\u30c3\u30d7",
+		"ko":    "\ud31d",
 		"fr":    "Pop",
 		"de":    "Pop",
 	},
 	"racing": {
-		"zh-CN": "竞速",    //nolint:gosmopolitan // localized name
-		"ru":    "Гонки", //nolint:gosmopolitan // localized name
-		"ja":    "レース",   //nolint:gosmopolitan // localized name
-		"ko":    "레이싱",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7ade\u901f",
+		"ru":    "\u0413\u043e\u043d\u043a\u0438",
+		"ja":    "\u30ec\u30fc\u30b9",
+		"ko":    "\ub808\uc774\uc2f1",
 		"fr":    "Course",
 		"de":    "Racing",
 	},
@@ -829,56 +829,56 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Remux",
 	},
 	"repack": {
-		"zh-CN": "重打包", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u91cd\u6253\u5305",
 		"ru":    "Repack",
-		"ja":    "リパック", //nolint:gosmopolitan // localized name
-		"ko":    "리팩",   //nolint:gosmopolitan // localized name
+		"ja":    "\u30ea\u30d1\u30c3\u30af",
+		"ko":    "\ub9ac\ud329",
 		"fr":    "Repack",
 		"de":    "Repack",
 	},
 	"romance": {
-		"zh-CN": "浪漫",        //nolint:gosmopolitan // localized name
-		"ru":    "Романтика", //nolint:gosmopolitan // localized name
-		"ja":    "ロマン",       //nolint:gosmopolitan // localized name
-		"ko":    "로맨스",       //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6d6a\u6f2b",
+		"ru":    "\u0420\u043e\u043c\u0430\u043d\u0442\u0438\u043a\u0430",
+		"ja":    "\u30ed\u30de\u30f3",
+		"ko":    "\ub85c\ub9e8\uc2a4",
 		"fr":    "Romance",
 		"de":    "Romantik",
 	},
 	"russian": {
 		"en":    "Russian",
-		"zh-CN": "俄语",      //nolint:gosmopolitan // localized name
-		"ru":    "Русский", //nolint:gosmopolitan // localized name
-		"ja":    "ロシア語",    //nolint:gosmopolitan // localized name
-		"ko":    "러시아어",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4fc4\u8bed",
+		"ru":    "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+		"ja":    "\u30ed\u30b7\u30a2\u8a9e",
+		"ko":    "\ub7ec\uc2dc\uc544\uc5b4",
 		"fr":    "Russe",
 		"de":    "Russisch",
 	},
 	"russian_subtitles": {
-		"zh-CN": "俄文字幕",             //nolint:gosmopolitan // localized name
-		"ru":    "Русские субтитры", //nolint:gosmopolitan // localized name
-		"ja":    "ロシア語字幕",           //nolint:gosmopolitan // localized name
-		"ko":    "러시아어 자막",          //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4fc4\u6587\u5b57\u5e55",
+		"ru":    "\u0420\u0443\u0441\u0441\u043a\u0438\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+		"ja":    "\u30ed\u30b7\u30a2\u8a9e\u5b57\u5e55",
+		"ko":    "\ub7ec\uc2dc\uc544\uc5b4 \uc790\ub9c9",
 		"fr":    "Sous-titres russes",
 		"de":    "Russische Untertitel",
 	},
 	"sci-fi": {
-		"zh-CN": "科幻",         //nolint:gosmopolitan // localized name
-		"ru":    "Фантастика", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u79d1\u5e7b",
+		"ru":    "\u0424\u0430\u043d\u0442\u0430\u0441\u0442\u0438\u043a\u0430",
 		"ja":    "SF",
 		"ko":    "SF",
 		"fr":    "SF",
 		"de":    "SF",
 	},
 	"screener": {
-		"zh-CN": "样片",      //nolint:gosmopolitan // localized name
-		"ru":    "Скринер", //nolint:gosmopolitan // localized name
-		"ja":    "スクリーナー",  //nolint:gosmopolitan // localized name
-		"ko":    "스크리너",    //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6837\u7247",
+		"ru":    "\u0421\u043a\u0440\u0438\u043d\u0435\u0440",
+		"ja":    "\u30b9\u30af\u30ea\u30fc\u30ca\u30fc",
+		"ko":    "\uc2a4\ud06c\ub9ac\ub108",
 		"fr":    "Screener",
 		"de":    "Screener",
 	},
 	"sd": {
-		"zh-CN": "标清", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6807\u6e05",
 		"ru":    "SD",
 		"ja":    "SD",
 		"ko":    "SD",
@@ -887,58 +887,58 @@ var tagI18n = map[string]map[string]string{
 	},
 	"software": {
 		"en":    "Software",
-		"zh-CN": "软件",        //nolint:gosmopolitan // localized name
-		"ru":    "Программа", //nolint:gosmopolitan // localized name
-		"ja":    "ソフトウェア",    //nolint:gosmopolitan // localized name
-		"ko":    "소프트웨어",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u8f6f\u4ef6",
+		"ru":    "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430",
+		"ja":    "\u30bd\u30d5\u30c8\u30a6\u30a7\u30a2",
+		"ko":    "\uc18c\ud504\ud2b8\uc6e8\uc5b4",
 		"fr":    "Logiciel",
 		"de":    "Software",
 	},
 	"soundtrack": {
-		"zh-CN": "原声带",       //nolint:gosmopolitan // localized name
-		"ru":    "Саундтрек", //nolint:gosmopolitan // localized name
-		"ja":    "サウンドトラック",  //nolint:gosmopolitan // localized name
-		"ko":    "사운드트랙",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u539f\u58f0\u5e26",
+		"ru":    "\u0421\u0430\u0443\u043d\u0434\u0442\u0440\u0435\u043a",
+		"ja":    "\u30b5\u30a6\u30f3\u30c9\u30c8\u30e9\u30c3\u30af",
+		"ko":    "\uc0ac\uc6b4\ub4dc\ud2b8\ub799",
 		"fr":    "Bande originale",
 		"de":    "Soundtrack",
 	},
 	"spanish": {
-		"zh-CN": "西班牙语",      //nolint:gosmopolitan // localized name
-		"ru":    "Испанский", //nolint:gosmopolitan // localized name
-		"ja":    "スペイン語",     //nolint:gosmopolitan // localized name
-		"ko":    "스페인어",      //nolint:gosmopolitan // localized name
+		"zh-CN": "\u897f\u73ed\u7259\u8bed",
+		"ru":    "\u0418\u0441\u043f\u0430\u043d\u0441\u043a\u0438\u0439",
+		"ja":    "\u30b9\u30da\u30a4\u30f3\u8a9e",
+		"ko":    "\uc2a4\ud398\uc778\uc5b4",
 		"fr":    "Espagnol",
 		"de":    "Spanisch",
 	},
 	"sports": {
-		"zh-CN": "体育",    //nolint:gosmopolitan // localized name
-		"ru":    "Спорт", //nolint:gosmopolitan // localized name
-		"ja":    "スポーツ",  //nolint:gosmopolitan // localized name
-		"ko":    "스포츠",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u4f53\u80b2",
+		"ru":    "\u0421\u043f\u043e\u0440\u0442",
+		"ja":    "\u30b9\u30dd\u30fc\u30c4",
+		"ko":    "\uc2a4\ud3ec\uce20",
 		"fr":    "Sport",
 		"de":    "Sport",
 	},
 	"subtitled": {
-		"zh-CN": "字幕",         //nolint:gosmopolitan // localized name
-		"ru":    "Субтитры",   //nolint:gosmopolitan // localized name
-		"ja":    "字幕付き",       //nolint:gosmopolitan // localized name
-		"ko":    "자막",         //nolint:gosmopolitan // localized name
-		"fr":    "Sous-titré", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5b57\u5e55",
+		"ru":    "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u044b",
+		"ja":    "\u5b57\u5e55\u4ed8\u304d",
+		"ko":    "\uc790\ub9c9",
+		"fr":    "Sous-titr\u00e9",
 		"de":    "Untertitelt",
 	},
 	"survival": {
-		"zh-CN": "生存",        //nolint:gosmopolitan // localized name
-		"ru":    "Выживание", //nolint:gosmopolitan // localized name
-		"ja":    "サバイバル",     //nolint:gosmopolitan // localized name
-		"ko":    "생존",        //nolint:gosmopolitan // localized name
+		"zh-CN": "\u751f\u5b58",
+		"ru":    "\u0412\u044b\u0436\u0438\u0432\u0430\u043d\u0438\u0435",
+		"ja":    "\u30b5\u30d0\u30a4\u30d0\u30eb",
+		"ko":    "\uc0dd\uc874",
 		"fr":    "Survie",
 		"de":    "Survival",
 	},
 	"talk-show": {
-		"zh-CN": "脱口秀",     //nolint:gosmopolitan // localized name
-		"ru":    "Ток-шоу", //nolint:gosmopolitan // localized name
-		"ja":    "トークショー",  //nolint:gosmopolitan // localized name
-		"ko":    "토크쇼",     //nolint:gosmopolitan // localized name
+		"zh-CN": "\u8131\u53e3\u79c0",
+		"ru":    "\u0422\u043e\u043a-\u0448\u043e\u0443",
+		"ja":    "\u30c8\u30fc\u30af\u30b7\u30e7\u30fc",
+		"ko":    "\ud1a0\ud06c\uc1fc",
 		"fr":    "Talk-show",
 		"de":    "Talk-Show",
 	},
@@ -959,37 +959,37 @@ var tagI18n = map[string]map[string]string{
 		"de":    "TrueHD",
 	},
 	"tv-show": {
-		"zh-CN": "电视剧",         //nolint:gosmopolitan // localized name
-		"ru":    "Телешоу",     //nolint:gosmopolitan // localized name
-		"ja":    "テレビ番組",       //nolint:gosmopolitan // localized name
-		"ko":    "TV 프로그램",     //nolint:gosmopolitan // localized name
-		"fr":    "Émission TV", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7535\u89c6\u5267",
+		"ru":    "\u0422\u0435\u043b\u0435\u0448\u043e\u0443",
+		"ja":    "\u30c6\u30ec\u30d3\u756a\u7d44",
+		"ko":    "TV \ud504\ub85c\uadf8\ub7a8",
+		"fr":    "\u00c9mission TV",
 		"de":    "TV-Sendung",
 	},
 	"tv_series_pack": {
 		"en":    "TV Series Pack",
-		"zh-CN": "剧集打包",            //nolint:gosmopolitan // localized name
-		"ru":    "Сборник сериала", //nolint:gosmopolitan // localized name
-		"ja":    "シリーズ一括",          //nolint:gosmopolitan // localized name
-		"ko":    "시리즈 모음",          //nolint:gosmopolitan // localized name
-		"fr":    "Pack série TV",   //nolint:gosmopolitan // localized name
+		"zh-CN": "\u5267\u96c6\u6253\u5305",
+		"ru":    "\u0421\u0431\u043e\u0440\u043d\u0438\u043a \u0441\u0435\u0440\u0438\u0430\u043b\u0430",
+		"ja":    "\u30b7\u30ea\u30fc\u30ba\u4e00\u62ec",
+		"ko":    "\uc2dc\ub9ac\uc988 \ubaa8\uc74c",
+		"fr":    "Pack s\u00e9rie TV",
 		"de":    "Serienpaket",
 	},
 	"tv_show": {
 		"en":    "TV Show",
-		"zh-CN": "电视剧",      //nolint:gosmopolitan // localized name
-		"ru":    "Сериал",   //nolint:gosmopolitan // localized name
-		"ja":    "テレビ番組",    //nolint:gosmopolitan // localized name
-		"ko":    "TV 프로그램",  //nolint:gosmopolitan // localized name
-		"fr":    "Série TV", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7535\u89c6\u5267",
+		"ru":    "\u0421\u0435\u0440\u0438\u0430\u043b",
+		"ja":    "\u30c6\u30ec\u30d3\u756a\u7d44",
+		"ko":    "TV \ud504\ub85c\uadf8\ub7a8",
+		"fr":    "S\u00e9rie TV",
 		"de":    "Fernsehserie",
 	},
 	"video": {
-		"zh-CN": "视频",    //nolint:gosmopolitan // localized name
-		"ru":    "Видео", //nolint:gosmopolitan // localized name
-		"ja":    "動画",    //nolint:gosmopolitan // localized name
-		"ko":    "비디오",   //nolint:gosmopolitan // localized name
-		"fr":    "Vidéo", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u89c6\u9891",
+		"ru":    "\u0412\u0438\u0434\u0435\u043e",
+		"ja":    "\u52d5\u753b",
+		"ko":    "\ube44\ub514\uc624",
+		"fr":    "Vid\u00e9o",
 		"de":    "Video",
 	},
 	"vob": {
@@ -1001,7 +1001,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Vob",
 	},
 	"web": {
-		"zh-CN": "网络", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7f51\u7edc",
 		"ru":    "Web",
 		"ja":    "Web",
 		"ko":    "Web",
@@ -1009,7 +1009,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Web",
 	},
 	"web-dl": {
-		"zh-CN": "网络下载", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7f51\u7edc\u4e0b\u8f7d",
 		"ru":    "Web-DL",
 		"ja":    "Web-DL",
 		"ko":    "Web-DL",
@@ -1017,7 +1017,7 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Web-DL",
 	},
 	"web-rip": {
-		"zh-CN": "网络抓取", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7f51\u7edc\u6293\u53d6",
 		"ru":    "Web-rip",
 		"ja":    "Web-rip",
 		"ko":    "Web-rip",
@@ -1034,10 +1034,10 @@ var tagI18n = map[string]map[string]string{
 		"de":    "WEB-DL",
 	},
 	"web_rip": {
-		"zh-CN": "网络抓取", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u7f51\u7edc\u6293\u53d6",
 		"ru":    "Web Rip",
 		"ja":    "Web Rip",
-		"ko":    "웹 리프", //nolint:gosmopolitan // localized name
+		"ko":    "\uc6f9 \ub9ac\ud504",
 		"fr":    "Web Rip",
 		"de":    "Web Rip",
 	},
@@ -1066,19 +1066,19 @@ var tagI18n = map[string]map[string]string{
 		"de":    "Xvid",
 	},
 	"xxx": {
-		"zh-CN": "成人", //nolint:gosmopolitan // localized name
+		"zh-CN": "\u6210\u4eba",
 		"ru":    "XXX",
-		"ja":    "成人", //nolint:gosmopolitan // localized name
-		"ko":    "成人", //nolint:gosmopolitan // localized name
+		"ja":    "\u6210\u4eba",
+		"ko":    "\u6210\u4eba",
 		"fr":    "XXX",
 		"de":    "XXX",
 	},
 	"zip": {
 		"en":    "ZIP",
-		"zh-CN": "ZIP 压缩包",   //nolint:gosmopolitan // localized name
-		"ru":    "ZIP-архив", //nolint:gosmopolitan // localized name
-		"ja":    "ZIP アーカイブ", //nolint:gosmopolitan // localized name
-		"ko":    "ZIP 압축",    //nolint:gosmopolitan // localized name
+		"zh-CN": "ZIP \u538b\u7f29\u5305",
+		"ru":    "ZIP-\u0430\u0440\u0445\u0438\u0432",
+		"ja":    "ZIP \u30a2\u30fc\u30ab\u30a4\u30d6",
+		"ko":    "ZIP \uc555\ucd95",
 		"fr":    "Archive ZIP",
 		"de":    "ZIP-Archiv",
 	},

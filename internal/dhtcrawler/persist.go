@@ -271,9 +271,8 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 					leechers := uint(s.bfpe.ApproximatedSize())
 					now := time.Now()
 
-					if _, err := tx.Torrent.WithContext(ctx).Where(
-						tx.Torrent.InfoHash.Eq(s.infoHash),
-					).Updates(map[string]interface{}{
+					q := tx.Torrent.WithContext(ctx).Where(tx.Torrent.InfoHash.Eq(s.infoHash))
+					if _, err := q.Updates(map[string]interface{}{
 						string(tx.Torrent.Seeders.ColumnName()):    seeders,
 						string(tx.Torrent.Leechers.ColumnName()):   leechers,
 						string(tx.Torrent.UpdatedAt.ColumnName()):  now,
@@ -281,12 +280,10 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 					}); err != nil {
 						return err
 					}
-					if _, err := tx.Torrent.WithContext(ctx).Where(
-						tx.Torrent.InfoHash.Eq(s.infoHash),
-					).UpdateSimple(tx.Torrent.ObservationCount.Add(1)); err != nil {
+
+					if _, err := q.UpdateSimple(tx.Torrent.ObservationCount.Add(1)); err != nil {
 						return err
 					}
-
 				}
 				return nil
 			})
@@ -323,6 +320,7 @@ func persistTags(ctx context.Context, tx *dao.Query, links []tagLink) error {
 	dictValues := make([]string, 0, len(dict))
 
 	localizedValues := make([]string, 0, len(dict)*len(enrich.Locales))
+
 	for name, group := range dict {
 		dictValues = append(dictValues, fmt.Sprintf(
 			"('%s','%s','%s','%s','active',0,NOW(6),NOW(6))",

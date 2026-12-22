@@ -76,6 +76,7 @@ func Extension(path string) string {
 	if i := strings.LastIndexAny(base, "/\\"); i >= 0 {
 		base = base[i+1:]
 	}
+
 	i := strings.LastIndex(base, ".")
 	if i < 0 || i == len(base)-1 {
 		return ""
