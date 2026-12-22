@@ -129,6 +129,7 @@ func TestBtreeModel(t *testing.T) {
 					}
 
 					seen := make(map[string]struct{}, len(got))
+
 					for i := range got {
 						if !bytes.Equal(got[i], want[i]) {
 							t.Fatalf(

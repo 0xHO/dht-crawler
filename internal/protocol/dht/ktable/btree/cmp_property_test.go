@@ -20,6 +20,7 @@ func TestBitsCmpIsLexicographic(t *testing.T) {
 
 		want := bytes.Compare(a, b)
 		got := a.Bits().Cmp(b.Bits())
+
 		if want != got {
 			t.Fatalf("Cmp disagrees with bytes.Compare for %x vs %x: got %d, want %d", a, b, got, want)
 		}

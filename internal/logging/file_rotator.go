@@ -156,7 +156,7 @@ func (r *fileRotator) pruneBackups(now time.Time) error {
 		return err
 	}
 
-	var backupFiles []string
+	backupFiles := make([]string, 0, len(files))
 
 	strNow := now.Format(timeFormat)
 
