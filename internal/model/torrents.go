@@ -56,7 +56,9 @@ func (t Torrent) PublishedAt() time.Time {
 		}
 	}
 
-	if t.SourcePublishedAt.Valid && t.SourcePublishedAt.Time.After(cutoff) && t.SourcePublishedAt.Time.Before(publishedAt) {
+	if t.SourcePublishedAt.Valid &&
+		t.SourcePublishedAt.Time.After(cutoff) &&
+		t.SourcePublishedAt.Time.Before(publishedAt) {
 		publishedAt = t.SourcePublishedAt.Time
 	}
 

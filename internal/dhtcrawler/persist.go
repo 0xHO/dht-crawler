@@ -202,6 +202,7 @@ func createTorrentModel(
 	now := time.Now()
 	category := enrich.Category(name, "", paths, 0, 0)
 	qualityFlags, flagErr := json.Marshal(enrich.QualityFlags(int(filesCount.Uint), paths))
+
 	if flagErr != nil {
 		qualityFlags = []byte("[]")
 	}
@@ -285,6 +286,7 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 					).UpdateSimple(tx.Torrent.ObservationCount.Add(1)); err != nil {
 						return err
 					}
+
 				}
 				return nil
 			})
@@ -319,6 +321,7 @@ func persistTags(ctx context.Context, tx *dao.Query, links []tagLink) error {
 	}
 
 	dictValues := make([]string, 0, len(dict))
+
 	localizedValues := make([]string, 0, len(dict)*len(enrich.Locales))
 	for name, group := range dict {
 		dictValues = append(dictValues, fmt.Sprintf(
