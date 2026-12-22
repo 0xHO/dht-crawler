@@ -1,0 +1,97 @@
+internal/enrich/i18n.go:95:31: directive `//nolint:gosmopolitan // localized name` is unused for linter "gosmopolitan" (nolintlint)
+		"ru":    "3D-модель", //nolint:gosmopolitan // localized name
+		                            ^
+internal/enrich/i18n.go:96:31: directive `//nolint:gosmopolitan // localized name` is unused for linter "gosmopolitan" (nolintlint)
+		"ja":    "3Dモデル",     //nolint:gosmopolitan // localized name
+		                            ^
+internal/enrich/i18n.go:97:29: directive `//nolint:gosmopolitan // localized name` is unused for linter "gosmopolitan" (nolintlint)
+		"ko":    "3D 모델",     //nolint:gosmopolitan // localized name
+		                          ^
+internal/dhtcrawler/persist.go:269:28: empty-lines: extra empty line at the end of a block (revive)
+				for _, s := range seen {
+					seeders := uint(s.bfsd.ApproximatedSize())
+					leechers := uint(s.bfpe.ApproximatedSize())
+					now := time.Now()
+
+					if _, err := tx.Torrent.WithContext(ctx).Where(
+						tx.Torrent.InfoHash.Eq(s.infoHash),
+					).Updates(map[string]interface{}{
+						string(tx.Torrent.Seeders.ColumnName()):    seeders,
+						string(tx.Torrent.Leechers.ColumnName()):   leechers,
+						string(tx.Torrent.UpdatedAt.ColumnName()):  now,
+						string(tx.Torrent.LastSeenAt.ColumnName()): now,
+					}); err != nil {
+						return err
+					}
+					if _, err := tx.Torrent.WithContext(ctx).Where(
+						tx.Torrent.InfoHash.Eq(s.infoHash),
+					).UpdateSimple(tx.Torrent.ObservationCount.Add(1)); err != nil {
+						return err
+					}
+
+				}
+internal/dhtcrawler/persist.go:290:5: unnecessary trailing newline (whitespace)
+				}
+				^
+internal/dhtcrawler/persist.go:284:6: if statements should only be cuddled with assignments (wsl)
+					if _, err := tx.Torrent.WithContext(ctx).Where(
+					^
+internal/dhtcrawler/persist.go:291:5: return statements should not be cuddled if block has more than two lines (wsl)
+				return nil
+				^
+internal/dhtcrawler/persist.go:317:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, l := range links {
+	^
+internal/dhtcrawler/persist.go:326:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for name, group := range dict {
+	^
+internal/enrich/enrich.go:79:2: assignments should only be cuddled with other assignments (wsl)
+	i := strings.LastIndex(base, ".")
+	^
+internal/enrich/enrich.go:80:2: only one cuddle assignment allowed before if statement (wsl)
+	if i < 0 || i == len(base)-1 {
+	^
+internal/enrich/enrich.go:100:2: if statements should only be cuddled with assignments (wsl)
+	if c, ok := nonAdultTypeCategory[nonAdultType]; ok {
+	^
+internal/enrich/enrich.go:103:2: if statements should only be cuddled with assignments (wsl)
+	if c, ok := mediumCategory[medium]; ok {
+	^
+internal/enrich/enrich.go:106:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return CategoryOther
+	^
+internal/enrich/enrich.go:124:3: ranges should only be cuddled with assignments used in the iteration (wsl)
+		for _, p := range filePaths {
+		^
+internal/enrich/enrich.go:175:2: expressions should not be cuddled with blocks (wsl)
+	sort.Strings(out)
+	^
+internal/enrich/enrich.go:176:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return out
+	^
+internal/enrich/enrich_test.go:19:2: assignments should only be cuddled with other assignments (wsl)
+	tags := Tags("Some.Movie.2019.1080p.BluRay.x264-GRP.mkv", "mkv", 3, 1, 1)
+	^
+internal/enrich/enrich_test.go:24:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, tag := range tags {
+	^
+internal/enrich/enrich_test.go:44:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, locale := range Locales {
+	^
+internal/enrich/i18n.go:1115:3: assignments should only be cuddled with other assignments (wsl)
+		words[i] = strings.ToUpper(word[:1]) + word[1:]
+		^
+internal/model/insert_sql_test.go:22:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:32:2: only one cuddle assignment allowed before if statement (wsl)
+	if tx.Error != nil {
+	^
+internal/model/insert_sql_test.go:42:2: expressions should not be cuddled with blocks (wsl)
+	t.Log(sql[:200])
+	^
+24 issues:
+* nolintlint: 3
+* revive: 1
+* whitespace: 1
+* wsl: 19
