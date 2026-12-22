@@ -24,10 +24,9 @@ type TorrentsTorrentSource struct {
 	// ObservationCount counts how many times the crawler has observed this torrent via this source.
 	ObservationCount uint `gorm:"column:observation_count;not null" json:"observationCount"`
 	// LastSeenAt is the time of the most recent observation via this source.
-	LastSeenAt    sql.NullTime  `gorm:"column:last_seen_at" json:"lastSeenAt"`
-	CreatedAt     time.Time     `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
-	UpdatedAt     time.Time     `gorm:"column:updated_at;not null" json:"updatedAt"`
-	TorrentSource TorrentSource `gorm:"foreignKey:Source" json:"torrent_source"`
+	LastSeenAt sql.NullTime `gorm:"column:last_seen_at" json:"lastSeenAt"`
+	CreatedAt  time.Time    `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+	UpdatedAt  time.Time    `gorm:"column:updated_at;not null" json:"updatedAt"`
 }
 
 // TableName TorrentsTorrentSource's table name

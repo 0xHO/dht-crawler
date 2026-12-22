@@ -46,8 +46,6 @@ type Torrent struct {
 	SourcePublishedAt sql.NullTime `gorm:"column:published_at" json:"publishedAt"`
 	// ObservationCount counts how many scrapes saw this torrent.
 	ObservationCount uint                    `gorm:"column:observation_count;not null" json:"observationCount"`
-	Hint             TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
-	Contents         []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
 	Sources          []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`
 	Files            []TorrentFile           `gorm:"foreignKey:InfoHash" json:"files"`
 	Pieces           TorrentPieces           `gorm:"foreignKey:InfoHash" json:"-"`

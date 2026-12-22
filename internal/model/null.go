@@ -57,12 +57,16 @@ func NewNullString(s string) NullString {
 }
 
 func (n *NullString) Scan(value interface{}) error {
-	v, ok := value.(string)
-	if !ok {
-		n.Valid = false
-	} else {
+	switch v := value.(type) {
+	case string:
 		n.String = v
 		n.Valid = true
+	case []byte:
+		// go-sql-driver/mysql delivers TEXT/VARCHAR as []byte.
+		n.String = string(v)
+		n.Valid = true
+	default:
+		n.Valid = false
 	}
 
 	return nil

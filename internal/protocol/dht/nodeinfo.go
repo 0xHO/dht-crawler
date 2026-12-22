@@ -1,9 +1,7 @@
 package dht
 
 import (
-	"bytes"
 	"encoding"
-	"encoding/binary"
 	"fmt"
 	"math"
 	"math/rand"
@@ -42,15 +40,12 @@ var _ interface {
 } = (*NodeInfo)(nil)
 
 func (ni NodeInfo) MarshalBinary() ([]byte, error) {
-	var w bytes.Buffer
-	_, _ = w.Write(ni.ID[:])
-	_, _ = w.Write(ni.Addr.IP)
+	b := make([]byte, 0, len(ni.ID)+len(ni.Addr.IP)+2)
+	b = append(b, ni.ID[:]...)
+	b = append(b, ni.Addr.IP...)
+	b = append(b, byte(uint16(ni.Addr.Port)>>8), byte(uint16(ni.Addr.Port)))
 
-	if err := binary.Write(&w, binary.BigEndian, uint16(ni.Addr.Port)); err != nil {
-		return nil, err
-	}
-
-	return w.Bytes(), nil
+	return b, nil
 }
 
 func (ni *NodeInfo) UnmarshalBinary(b []byte) error {
@@ -143,6 +138,7 @@ func marshalBinarySlice(slice elemSizer) (ret []byte, err error) {
 	var elems []encoding.BinaryMarshaler
 
 	makeInto(&elems, slice)
+	ret = make([]byte, 0, len(elems)*slice.ElemSize())
 
 	for _, e := range elems {
 		var b []byte

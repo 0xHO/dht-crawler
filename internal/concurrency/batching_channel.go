@@ -40,17 +40,18 @@ func (ch *batchingChannel[T]) Out() <-chan []T {
 }
 
 func (ch *batchingChannel[T]) batch() {
-	var next T
-
-	var ok bool
-
 	defer close(ch.output)
+	defer ch.ticker.Stop()
 
 	for {
 		select {
-		case next, ok = <-ch.input:
+		case next, ok := <-ch.input:
 			if !ok {
-				break
+				if len(ch.buffer) > 0 {
+					ch.flush()
+				}
+
+				return
 			}
 
 			ch.buffer = append(ch.buffer, next)

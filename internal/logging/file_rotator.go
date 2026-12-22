@@ -77,7 +77,8 @@ func (r *fileRotator) Sync() error {
 		return nil
 	}
 
-	return r.file.Close()
+	// Sync flushes; it must not close the file, or the next Write would fail.
+	return r.file.Flush()
 }
 
 func (r *fileRotator) Close() error {
@@ -89,7 +90,10 @@ func (r *fileRotator) Close() error {
 		return nil
 	}
 
-	return r.file.Close()
+	err := r.file.Close()
+	r.file = nil
+
+	return err
 }
 
 func (r *fileRotator) checkRotate(n int) error {

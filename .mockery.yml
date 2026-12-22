@@ -7,6 +7,3 @@ packages:
   github.com/0xHO/dhtcrawler/internal/protocol/dht/ktable:
     interfaces:
       Table:
-  github.com/0xHO/dhtcrawler/internal/protocol/dht/responder:
-    interfaces:
-      Limiter:

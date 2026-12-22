@@ -51,7 +51,7 @@ func (n *rootNode) Put(id NodeID) PutResult {
 	// first check if we have a "bucket" with capacity
 	if n.getBucketCount(xor) >= n.k {
 		// then if "splitting" is enabled, check if we have fewer than k nodes closer to the origin
-		if !n.splittingEnabled || n.node.countCloserThanSubpath(xor.Bits()) >= n.k {
+		if !n.splittingEnabled || n.node.countCloserThanSubpath(xor, 0) >= n.k {
 			return PutRejected
 		}
 	}
@@ -66,7 +66,7 @@ func (n *rootNode) Put(id NodeID) PutResult {
 }
 
 func (n *rootNode) putBucketCount(xor NodeID) {
-	bucket := xor.Bits().LeadingZeros()
+	bucket := xor.LeadingZeros()
 	if _, ok := n.bucketCounts[bucket]; !ok {
 		n.bucketCounts[bucket] = 0
 	}
@@ -75,12 +75,12 @@ func (n *rootNode) putBucketCount(xor NodeID) {
 }
 
 func (n *rootNode) dropBucketCount(xor NodeID) {
-	bucket := xor.Bits().LeadingZeros()
+	bucket := xor.LeadingZeros()
 	n.bucketCounts[bucket]--
 }
 
 func (n *rootNode) getBucketCount(xor NodeID) int {
-	bucket := xor.Bits().LeadingZeros()
+	bucket := xor.LeadingZeros()
 	return n.bucketCounts[bucket]
 }
 
@@ -114,11 +114,11 @@ func (n *rootNode) Count() int {
 }
 
 func (n *rootNode) countCloserThan(id NodeID) int {
-	return n.node.countCloserThanSubpath(id.Bits())
+	return n.node.countCloserThanSubpath(id, 0)
 }
 
 func (n *rootNode) Closest(id NodeID, count int) []NodeID {
-	xors := n.node.xorsClosestToSubpath(id.MustXor(n.origin).Bits(), count)
+	xors := n.node.xorsClosestToSubpath(id.MustXor(n.origin), 0, count)
 	ids := make([]NodeID, len(xors))
 
 	for i, xor := range xors {
@@ -136,9 +136,9 @@ type iNode interface {
 	allXors() []NodeID
 	any() bool
 	count() int
-	countCloserThanSubpath(Bits) int
-	countAtSubpath(Bits) int
-	xorsClosestToSubpath(Bits, int) []NodeID
+	countCloserThanSubpath(NodeID, int) int
+	countAtSubpath(NodeID, int) int
+	xorsClosestToSubpath(NodeID, int, int) []NodeID
 }
 
 type emptyNode struct {
@@ -176,15 +176,15 @@ func (emptyNode) count() int {
 	return 0
 }
 
-func (emptyNode) countCloserThanSubpath(Bits) int {
+func (emptyNode) countCloserThanSubpath(NodeID, int) int {
 	return 0
 }
 
-func (emptyNode) countAtSubpath(Bits) int {
+func (emptyNode) countAtSubpath(NodeID, int) int {
 	return 0
 }
 
-func (emptyNode) xorsClosestToSubpath(Bits, int) []NodeID {
+func (emptyNode) xorsClosestToSubpath(NodeID, int, int) []NodeID {
 	return nil
 }
 
@@ -261,9 +261,9 @@ func (leafNode) count() int {
 	return 1
 }
 
-func (n leafNode) countCloserThanSubpath(path Bits) int {
-	for i, bit := range path {
-		if bit && !n.xor.GetBit(i+len(n.path)) {
+func (n leafNode) countCloserThanSubpath(id NodeID, depth int) int {
+	for i := depth; i < len(id)*8; i++ {
+		if id.GetBit(i) && !n.xor.GetBit(i-depth+len(n.path)) {
 			return 0
 		}
 	}
@@ -271,9 +271,9 @@ func (n leafNode) countCloserThanSubpath(path Bits) int {
 	return 1
 }
 
-func (n leafNode) countAtSubpath(path Bits) int {
-	for i, bit := range path {
-		if n.xor.GetBit(i+len(n.path)) != bit {
+func (n leafNode) countAtSubpath(id NodeID, depth int) int {
+	for i := depth; i < len(id)*8; i++ {
+		if n.xor.GetBit(i-depth+len(n.path)) != id.GetBit(i) {
 			return 0
 		}
 	}
@@ -281,7 +281,7 @@ func (n leafNode) countAtSubpath(path Bits) int {
 	return 1
 }
 
-func (n leafNode) xorsClosestToSubpath(_ Bits, count int) []NodeID {
+func (n leafNode) xorsClosestToSubpath(_ NodeID, _ int, count int) []NodeID {
 	if count < 1 {
 		return nil
 	}
@@ -369,43 +369,46 @@ func (n branchNode) count() int {
 	return n.counts[Bit0] + n.counts[Bit1]
 }
 
-func (n branchNode) countCloserThanSubpath(path Bits) int {
-	if len(path) == 0 {
+func (n branchNode) countCloserThanSubpath(id NodeID, depth int) int {
+	if depth >= len(id)*8 {
 		return 0
 	}
 
-	if len(path) == 1 {
-		switch path[0] {
-		case Bit0:
+	if depth == len(id)*8-1 {
+		if !id.GetBit(depth) {
 			return n.counts[Bit0]
-		case Bit1:
-			return n.counts[Bit0] + n.counts[Bit1]
 		}
+
+		return n.counts[Bit0] + n.counts[Bit1]
 	}
 
-	if path[0] == Bit0 {
-		return n.branches[Bit0].countCloserThanSubpath(path[1:])
+	if !id.GetBit(depth) {
+		return n.branches[Bit0].countCloserThanSubpath(id, depth+1)
 	}
 
-	return n.counts[Bit0] + n.branches[Bit1].countCloserThanSubpath(path[1:])
+	return n.counts[Bit0] + n.branches[Bit1].countCloserThanSubpath(id, depth+1)
 }
 
-func (n branchNode) countAtSubpath(path Bits) int {
-	if len(path) == 0 {
+func (n branchNode) countAtSubpath(id NodeID, depth int) int {
+	if depth >= len(id)*8 {
 		return n.count()
 	}
 
-	return n.branches[path[0]].countAtSubpath(path[1:])
+	return n.branches[id.GetBit(depth)].countAtSubpath(id, depth+1)
 }
 
-func (n branchNode) xorsClosestToSubpath(path Bits, count int) []NodeID {
-	if len(path) == 0 {
-		path = appendToPath(path, Bit0)
+func (n branchNode) xorsClosestToSubpath(id NodeID, depth int, count int) []NodeID {
+	bit := Bit0
+	if depth < len(id)*8 {
+		bit = id.GetBit(depth)
 	}
 
-	closest := n.branches[path[0]].xorsClosestToSubpath(path[1:], count)
+	closest := n.branches[bit].xorsClosestToSubpath(id, depth+1, count)
 	if len(closest) < count {
-		closest = append(closest, n.branches[!path[0]].xorsClosestToSubpath(nil, count-len(closest))...)
+		// Even in the less-preferred branch the remaining target bits still
+		// decide which node is nearer, so keep passing the path instead of
+		// assuming all-zero bits.
+		closest = append(closest, n.branches[!bit].xorsClosestToSubpath(id, depth+1, count-len(closest))...)
 	}
 
 	return closest

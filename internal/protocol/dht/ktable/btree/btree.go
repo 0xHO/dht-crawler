@@ -3,6 +3,7 @@ package btree
 import (
 	"encoding/hex"
 	"errors"
+	"math/bits"
 )
 
 // Btree is the binary tree implementation used by the Kademlia routing table.
@@ -51,7 +52,9 @@ func (b Bits) Cmp(other Bits) int {
 		return -1
 	}
 
-	if thisPos == len(b) {
+	// thisPos can be len(b)+1 when both sequences are all zeros; that is the
+	// equal case, not an out-of-range slice.
+	if thisPos >= len(b) {
 		return 0
 	}
 
@@ -101,6 +104,18 @@ func MustParseBinaryNodeID(str string) NodeID {
 
 func (id NodeID) GetBit(n int) Bit {
 	return id[n/8]>>(7-uint(n%8))&1 == 1
+}
+
+// LeadingZeros is the position of the first set bit, or the full bit length
+// when every bit is zero. It is the bucket index of an XOR distance.
+func (id NodeID) LeadingZeros() int {
+	for i, b := range id {
+		if b != 0 {
+			return i*8 + bits.LeadingZeros8(b)
+		}
+	}
+
+	return len(id) * 8
 }
 
 func (id NodeID) Xor(other NodeID) (NodeID, error) {

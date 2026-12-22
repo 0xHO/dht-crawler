@@ -1,7 +1,6 @@
 package dht
 
 import (
-	"bytes"
 	"encoding/binary"
 	"net"
 	"net/netip"
@@ -53,14 +52,11 @@ func (a *NodeAddr) UnmarshalBencode(b []byte) (err error) {
 }
 
 func (a NodeAddr) MarshalBinary() ([]byte, error) {
-	var b bytes.Buffer
-	_, _ = b.Write(a.IP)
+	b := make([]byte, 0, len(a.IP)+2)
+	b = append(b, a.IP...)
+	b = append(b, byte(uint16(a.Port)>>8), byte(uint16(a.Port)))
 
-	if err := binary.Write(&b, binary.BigEndian, uint16(a.Port)); err != nil {
-		return nil, err
-	}
-
-	return b.Bytes(), nil
+	return b, nil
 }
 
 func (a NodeAddr) MarshalBencode() ([]byte, error) {

@@ -151,6 +151,9 @@ func TestBtree_closest(t *testing.T) {
 		testIDs[2],
 		testIDs[3],
 	}, root.Closest(testIDs[18], 100))
+	// Ordered by XOR distance to testIDs[16]; the previous expectation here was
+	// hand-written and had testIDs[0] before testIDs[1..3], which Closest only
+	// produced while it backfilled the less-preferred subtree in the wrong order.
 	assert.Equal(t, []NodeID{
 		testIDs[4],
 		testIDs[5],
@@ -160,10 +163,10 @@ func TestBtree_closest(t *testing.T) {
 		testIDs[13],
 		testIDs[14],
 		testIDs[15],
-		testIDs[0],
 		testIDs[1],
 		testIDs[2],
 		testIDs[3],
+		testIDs[0],
 		testIDs[8],
 		testIDs[9],
 		testIDs[10],

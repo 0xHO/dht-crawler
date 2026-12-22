@@ -48,18 +48,6 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
 	_torrent.Leechers = field.NewInt(tableName, "leechers")
 	_torrent.PublishedAt = field.NewField(tableName, "published_at")
 	_torrent.ObservationCount = field.NewUint(tableName, "observation_count")
-	_torrent.Hint = torrentHasOneHint{
-		db: db.Session(&gorm.Session{}),
-
-		RelationField: field.NewRelation("Hint", "model.TorrentHint"),
-	}
-
-	_torrent.Contents = torrentHasManyContents{
-		db: db.Session(&gorm.Session{}),
-
-		RelationField: field.NewRelation("Contents", "model.TorrentContent"),
-	}
-
 	_torrent.Sources = torrentHasManySources{
 		db: db.Session(&gorm.Session{}),
 
@@ -81,12 +69,6 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
 		db: db.Session(&gorm.Session{}),
 
 		RelationField: field.NewRelation("Pieces", "model.TorrentPieces"),
-	}
-
-	_torrent.Tags = torrentHasManyTags{
-		db: db.Session(&gorm.Session{}),
-
-		RelationField: field.NewRelation("Tags", "model.TorrentTag"),
 	}
 
 	_torrent.fillFieldMap()
@@ -119,17 +101,11 @@ type torrent struct {
 	Leechers         field.Int
 	PublishedAt      field.Field
 	ObservationCount field.Uint
-	Hint             torrentHasOneHint
-
-	Contents torrentHasManyContents
-
-	Sources torrentHasManySources
+	Sources          torrentHasManySources
 
 	Files torrentHasManyFiles
 
 	Pieces torrentHasOnePieces
-
-	Tags torrentHasManyTags
 
 	fieldMap map[string]field.Expr
 }
@@ -138,12 +114,10 @@ func (t torrent) Table(newTableName string) *torrent {
 	t.torrentDo.UseTable(newTableName)
 	return t.updateTableName(newTableName)
 }
-
 func (t torrent) As(alias string) *torrent {
 	t.torrentDo.DO = *(t.torrentDo.As(alias).(*gen.DO))
 	return t.updateTableName(alias)
 }
-
 func (t *torrent) updateTableName(table string) *torrent {
 	t.ALL = field.NewAsterisk(table)
 	t.InfoHash = field.NewField(table, "info_hash")
@@ -172,7 +146,6 @@ func (t *torrent) updateTableName(table string) *torrent {
 
 	return t
 }
-
 func (t *torrent) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 	_f, ok := t.fieldMap[fieldName]
 	if !ok || _f == nil {
@@ -181,7 +154,6 @@ func (t *torrent) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 	_oe, ok := _f.(field.OrderExpr)
 	return _oe, ok
 }
-
 func (t *torrent) fillFieldMap() {
 	t.fieldMap = make(map[string]field.Expr, 18)
 	t.fieldMap["info_hash"] = t.InfoHash
@@ -207,157 +179,13 @@ func (t *torrent) fillFieldMap() {
 	t.fieldMap["observation_count"] = t.ObservationCount
 
 }
-
 func (t torrent) clone(db *gorm.DB) torrent {
 	t.torrentDo.ReplaceConnPool(db.Statement.ConnPool)
 	return t
 }
-
 func (t torrent) replaceDB(db *gorm.DB) torrent {
 	t.torrentDo.ReplaceDB(db)
 	return t
-}
-
-type torrentHasOneHint struct {
-	db *gorm.DB
-
-	field.RelationField
-}
-
-func (a torrentHasOneHint) Where(conds ...field.Expr) *torrentHasOneHint {
-	if len(conds) == 0 {
-		return &a
-	}
-
-	exprs := make([]clause.Expression, 0, len(conds))
-	for _, cond := range conds {
-		exprs = append(exprs, cond.BeCond().(clause.Expression))
-	}
-	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
-	return &a
-}
-
-func (a torrentHasOneHint) WithContext(ctx context.Context) *torrentHasOneHint {
-	a.db = a.db.WithContext(ctx)
-	return &a
-}
-
-func (a torrentHasOneHint) Session(session *gorm.Session) *torrentHasOneHint {
-	a.db = a.db.Session(session)
-	return &a
-}
-
-func (a torrentHasOneHint) Model(m *model.Torrent) *torrentHasOneHintTx {
-	return &torrentHasOneHintTx{a.db.Model(m).Association(a.Name())}
-}
-
-type torrentHasOneHintTx struct{ tx *gorm.Association }
-
-func (a torrentHasOneHintTx) Find() (result *model.TorrentHint, err error) {
-	return result, a.tx.Find(&result)
-}
-
-func (a torrentHasOneHintTx) Append(values ...*model.TorrentHint) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Append(targetValues...)
-}
-
-func (a torrentHasOneHintTx) Replace(values ...*model.TorrentHint) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Replace(targetValues...)
-}
-
-func (a torrentHasOneHintTx) Delete(values ...*model.TorrentHint) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Delete(targetValues...)
-}
-
-func (a torrentHasOneHintTx) Clear() error {
-	return a.tx.Clear()
-}
-
-func (a torrentHasOneHintTx) Count() int64 {
-	return a.tx.Count()
-}
-
-type torrentHasManyContents struct {
-	db *gorm.DB
-
-	field.RelationField
-}
-
-func (a torrentHasManyContents) Where(conds ...field.Expr) *torrentHasManyContents {
-	if len(conds) == 0 {
-		return &a
-	}
-
-	exprs := make([]clause.Expression, 0, len(conds))
-	for _, cond := range conds {
-		exprs = append(exprs, cond.BeCond().(clause.Expression))
-	}
-	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
-	return &a
-}
-
-func (a torrentHasManyContents) WithContext(ctx context.Context) *torrentHasManyContents {
-	a.db = a.db.WithContext(ctx)
-	return &a
-}
-
-func (a torrentHasManyContents) Session(session *gorm.Session) *torrentHasManyContents {
-	a.db = a.db.Session(session)
-	return &a
-}
-
-func (a torrentHasManyContents) Model(m *model.Torrent) *torrentHasManyContentsTx {
-	return &torrentHasManyContentsTx{a.db.Model(m).Association(a.Name())}
-}
-
-type torrentHasManyContentsTx struct{ tx *gorm.Association }
-
-func (a torrentHasManyContentsTx) Find() (result []*model.TorrentContent, err error) {
-	return result, a.tx.Find(&result)
-}
-
-func (a torrentHasManyContentsTx) Append(values ...*model.TorrentContent) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Append(targetValues...)
-}
-
-func (a torrentHasManyContentsTx) Replace(values ...*model.TorrentContent) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Replace(targetValues...)
-}
-
-func (a torrentHasManyContentsTx) Delete(values ...*model.TorrentContent) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Delete(targetValues...)
-}
-
-func (a torrentHasManyContentsTx) Clear() error {
-	return a.tx.Clear()
-}
-
-func (a torrentHasManyContentsTx) Count() int64 {
-	return a.tx.Count()
 }
 
 type torrentHasManySources struct {
@@ -382,17 +210,14 @@ func (a torrentHasManySources) Where(conds ...field.Expr) *torrentHasManySources
 	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
 	return &a
 }
-
 func (a torrentHasManySources) WithContext(ctx context.Context) *torrentHasManySources {
 	a.db = a.db.WithContext(ctx)
 	return &a
 }
-
 func (a torrentHasManySources) Session(session *gorm.Session) *torrentHasManySources {
 	a.db = a.db.Session(session)
 	return &a
 }
-
 func (a torrentHasManySources) Model(m *model.Torrent) *torrentHasManySourcesTx {
 	return &torrentHasManySourcesTx{a.db.Model(m).Association(a.Name())}
 }
@@ -402,7 +227,6 @@ type torrentHasManySourcesTx struct{ tx *gorm.Association }
 func (a torrentHasManySourcesTx) Find() (result []*model.TorrentsTorrentSource, err error) {
 	return result, a.tx.Find(&result)
 }
-
 func (a torrentHasManySourcesTx) Append(values ...*model.TorrentsTorrentSource) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -410,7 +234,6 @@ func (a torrentHasManySourcesTx) Append(values ...*model.TorrentsTorrentSource) 
 	}
 	return a.tx.Append(targetValues...)
 }
-
 func (a torrentHasManySourcesTx) Replace(values ...*model.TorrentsTorrentSource) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -418,7 +241,6 @@ func (a torrentHasManySourcesTx) Replace(values ...*model.TorrentsTorrentSource)
 	}
 	return a.tx.Replace(targetValues...)
 }
-
 func (a torrentHasManySourcesTx) Delete(values ...*model.TorrentsTorrentSource) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -426,11 +248,9 @@ func (a torrentHasManySourcesTx) Delete(values ...*model.TorrentsTorrentSource) 
 	}
 	return a.tx.Delete(targetValues...)
 }
-
 func (a torrentHasManySourcesTx) Clear() error {
 	return a.tx.Clear()
 }
-
 func (a torrentHasManySourcesTx) Count() int64 {
 	return a.tx.Count()
 }
@@ -453,17 +273,14 @@ func (a torrentHasManyFiles) Where(conds ...field.Expr) *torrentHasManyFiles {
 	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
 	return &a
 }
-
 func (a torrentHasManyFiles) WithContext(ctx context.Context) *torrentHasManyFiles {
 	a.db = a.db.WithContext(ctx)
 	return &a
 }
-
 func (a torrentHasManyFiles) Session(session *gorm.Session) *torrentHasManyFiles {
 	a.db = a.db.Session(session)
 	return &a
 }
-
 func (a torrentHasManyFiles) Model(m *model.Torrent) *torrentHasManyFilesTx {
 	return &torrentHasManyFilesTx{a.db.Model(m).Association(a.Name())}
 }
@@ -473,7 +290,6 @@ type torrentHasManyFilesTx struct{ tx *gorm.Association }
 func (a torrentHasManyFilesTx) Find() (result []*model.TorrentFile, err error) {
 	return result, a.tx.Find(&result)
 }
-
 func (a torrentHasManyFilesTx) Append(values ...*model.TorrentFile) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -481,7 +297,6 @@ func (a torrentHasManyFilesTx) Append(values ...*model.TorrentFile) (err error) 
 	}
 	return a.tx.Append(targetValues...)
 }
-
 func (a torrentHasManyFilesTx) Replace(values ...*model.TorrentFile) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -489,7 +304,6 @@ func (a torrentHasManyFilesTx) Replace(values ...*model.TorrentFile) (err error)
 	}
 	return a.tx.Replace(targetValues...)
 }
-
 func (a torrentHasManyFilesTx) Delete(values ...*model.TorrentFile) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -497,11 +311,9 @@ func (a torrentHasManyFilesTx) Delete(values ...*model.TorrentFile) (err error) 
 	}
 	return a.tx.Delete(targetValues...)
 }
-
 func (a torrentHasManyFilesTx) Clear() error {
 	return a.tx.Clear()
 }
-
 func (a torrentHasManyFilesTx) Count() int64 {
 	return a.tx.Count()
 }
@@ -524,17 +336,14 @@ func (a torrentHasOnePieces) Where(conds ...field.Expr) *torrentHasOnePieces {
 	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
 	return &a
 }
-
 func (a torrentHasOnePieces) WithContext(ctx context.Context) *torrentHasOnePieces {
 	a.db = a.db.WithContext(ctx)
 	return &a
 }
-
 func (a torrentHasOnePieces) Session(session *gorm.Session) *torrentHasOnePieces {
 	a.db = a.db.Session(session)
 	return &a
 }
-
 func (a torrentHasOnePieces) Model(m *model.Torrent) *torrentHasOnePiecesTx {
 	return &torrentHasOnePiecesTx{a.db.Model(m).Association(a.Name())}
 }
@@ -544,7 +353,6 @@ type torrentHasOnePiecesTx struct{ tx *gorm.Association }
 func (a torrentHasOnePiecesTx) Find() (result *model.TorrentPieces, err error) {
 	return result, a.tx.Find(&result)
 }
-
 func (a torrentHasOnePiecesTx) Append(values ...*model.TorrentPieces) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -552,7 +360,6 @@ func (a torrentHasOnePiecesTx) Append(values ...*model.TorrentPieces) (err error
 	}
 	return a.tx.Append(targetValues...)
 }
-
 func (a torrentHasOnePiecesTx) Replace(values ...*model.TorrentPieces) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -560,7 +367,6 @@ func (a torrentHasOnePiecesTx) Replace(values ...*model.TorrentPieces) (err erro
 	}
 	return a.tx.Replace(targetValues...)
 }
-
 func (a torrentHasOnePiecesTx) Delete(values ...*model.TorrentPieces) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
@@ -568,83 +374,10 @@ func (a torrentHasOnePiecesTx) Delete(values ...*model.TorrentPieces) (err error
 	}
 	return a.tx.Delete(targetValues...)
 }
-
 func (a torrentHasOnePiecesTx) Clear() error {
 	return a.tx.Clear()
 }
-
 func (a torrentHasOnePiecesTx) Count() int64 {
-	return a.tx.Count()
-}
-
-type torrentHasManyTags struct {
-	db *gorm.DB
-
-	field.RelationField
-}
-
-func (a torrentHasManyTags) Where(conds ...field.Expr) *torrentHasManyTags {
-	if len(conds) == 0 {
-		return &a
-	}
-
-	exprs := make([]clause.Expression, 0, len(conds))
-	for _, cond := range conds {
-		exprs = append(exprs, cond.BeCond().(clause.Expression))
-	}
-	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
-	return &a
-}
-
-func (a torrentHasManyTags) WithContext(ctx context.Context) *torrentHasManyTags {
-	a.db = a.db.WithContext(ctx)
-	return &a
-}
-
-func (a torrentHasManyTags) Session(session *gorm.Session) *torrentHasManyTags {
-	a.db = a.db.Session(session)
-	return &a
-}
-
-func (a torrentHasManyTags) Model(m *model.Torrent) *torrentHasManyTagsTx {
-	return &torrentHasManyTagsTx{a.db.Model(m).Association(a.Name())}
-}
-
-type torrentHasManyTagsTx struct{ tx *gorm.Association }
-
-func (a torrentHasManyTagsTx) Find() (result []*model.TorrentTag, err error) {
-	return result, a.tx.Find(&result)
-}
-
-func (a torrentHasManyTagsTx) Append(values ...*model.TorrentTag) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Append(targetValues...)
-}
-
-func (a torrentHasManyTagsTx) Replace(values ...*model.TorrentTag) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Replace(targetValues...)
-}
-
-func (a torrentHasManyTagsTx) Delete(values ...*model.TorrentTag) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Delete(targetValues...)
-}
-
-func (a torrentHasManyTagsTx) Clear() error {
-	return a.tx.Clear()
-}
-
-func (a torrentHasManyTagsTx) Count() int64 {
 	return a.tx.Count()
 }
 
@@ -714,102 +447,78 @@ type ITorrentDo interface {
 func (t torrentDo) Debug() ITorrentDo {
 	return t.withDO(t.DO.Debug())
 }
-
 func (t torrentDo) WithContext(ctx context.Context) ITorrentDo {
 	return t.withDO(t.DO.WithContext(ctx))
 }
-
 func (t torrentDo) ReadDB() ITorrentDo {
 	return t.Clauses(dbresolver.Read)
 }
-
 func (t torrentDo) WriteDB() ITorrentDo {
 	return t.Clauses(dbresolver.Write)
 }
-
 func (t torrentDo) Session(config *gorm.Session) ITorrentDo {
 	return t.withDO(t.DO.Session(config))
 }
-
 func (t torrentDo) Clauses(conds ...clause.Expression) ITorrentDo {
 	return t.withDO(t.DO.Clauses(conds...))
 }
-
 func (t torrentDo) Returning(value interface{}, columns ...string) ITorrentDo {
 	return t.withDO(t.DO.Returning(value, columns...))
 }
-
 func (t torrentDo) Not(conds ...gen.Condition) ITorrentDo {
 	return t.withDO(t.DO.Not(conds...))
 }
-
 func (t torrentDo) Or(conds ...gen.Condition) ITorrentDo {
 	return t.withDO(t.DO.Or(conds...))
 }
-
 func (t torrentDo) Select(conds ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Select(conds...))
 }
-
 func (t torrentDo) Where(conds ...gen.Condition) ITorrentDo {
 	return t.withDO(t.DO.Where(conds...))
 }
-
 func (t torrentDo) Order(conds ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Order(conds...))
 }
-
 func (t torrentDo) Distinct(cols ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Distinct(cols...))
 }
-
 func (t torrentDo) Omit(cols ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Omit(cols...))
 }
-
 func (t torrentDo) Join(table schema.Tabler, on ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Join(table, on...))
 }
-
 func (t torrentDo) LeftJoin(table schema.Tabler, on ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.LeftJoin(table, on...))
 }
-
 func (t torrentDo) RightJoin(table schema.Tabler, on ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.RightJoin(table, on...))
 }
-
 func (t torrentDo) Group(cols ...field.Expr) ITorrentDo {
 	return t.withDO(t.DO.Group(cols...))
 }
-
 func (t torrentDo) Having(conds ...gen.Condition) ITorrentDo {
 	return t.withDO(t.DO.Having(conds...))
 }
-
 func (t torrentDo) Limit(limit int) ITorrentDo {
 	return t.withDO(t.DO.Limit(limit))
 }
-
 func (t torrentDo) Offset(offset int) ITorrentDo {
 	return t.withDO(t.DO.Offset(offset))
 }
-
 func (t torrentDo) Scopes(funcs ...func(gen.Dao) gen.Dao) ITorrentDo {
 	return t.withDO(t.DO.Scopes(funcs...))
 }
-
 func (t torrentDo) Unscoped() ITorrentDo {
 	return t.withDO(t.DO.Unscoped())
 }
-
 func (t torrentDo) Create(values ...*model.Torrent) error {
 	if len(values) == 0 {
 		return nil
 	}
 	return t.DO.Create(values)
 }
-
 func (t torrentDo) CreateInBatches(values []*model.Torrent, batchSize int) error {
 	return t.DO.CreateInBatches(values, batchSize)
 }
@@ -822,7 +531,6 @@ func (t torrentDo) Save(values ...*model.Torrent) error {
 	}
 	return t.DO.Save(values)
 }
-
 func (t torrentDo) First() (*model.Torrent, error) {
 	if result, err := t.DO.First(); err != nil {
 		return nil, err
@@ -830,7 +538,6 @@ func (t torrentDo) First() (*model.Torrent, error) {
 		return result.(*model.Torrent), nil
 	}
 }
-
 func (t torrentDo) Take() (*model.Torrent, error) {
 	if result, err := t.DO.Take(); err != nil {
 		return nil, err
@@ -838,7 +545,6 @@ func (t torrentDo) Take() (*model.Torrent, error) {
 		return result.(*model.Torrent), nil
 	}
 }
-
 func (t torrentDo) Last() (*model.Torrent, error) {
 	if result, err := t.DO.Last(); err != nil {
 		return nil, err
@@ -846,12 +552,10 @@ func (t torrentDo) Last() (*model.Torrent, error) {
 		return result.(*model.Torrent), nil
 	}
 }
-
 func (t torrentDo) Find() ([]*model.Torrent, error) {
 	result, err := t.DO.Find()
 	return result.([]*model.Torrent), err
 }
-
 func (t torrentDo) FindInBatch(batchSize int, fc func(tx gen.Dao, batch int) error) (results []*model.Torrent, err error) {
 	buf := make([]*model.Torrent, 0, batchSize)
 	err = t.DO.FindInBatches(&buf, batchSize, func(tx gen.Dao, batch int) error {
@@ -860,33 +564,27 @@ func (t torrentDo) FindInBatch(batchSize int, fc func(tx gen.Dao, batch int) err
 	})
 	return results, err
 }
-
 func (t torrentDo) FindInBatches(result *[]*model.Torrent, batchSize int, fc func(tx gen.Dao, batch int) error) error {
 	return t.DO.FindInBatches(result, batchSize, fc)
 }
-
 func (t torrentDo) Attrs(attrs ...field.AssignExpr) ITorrentDo {
 	return t.withDO(t.DO.Attrs(attrs...))
 }
-
 func (t torrentDo) Assign(attrs ...field.AssignExpr) ITorrentDo {
 	return t.withDO(t.DO.Assign(attrs...))
 }
-
 func (t torrentDo) Joins(fields ...field.RelationField) ITorrentDo {
 	for _, _f := range fields {
 		t = *t.withDO(t.DO.Joins(_f))
 	}
 	return &t
 }
-
 func (t torrentDo) Preload(fields ...field.RelationField) ITorrentDo {
 	for _, _f := range fields {
 		t = *t.withDO(t.DO.Preload(_f))
 	}
 	return &t
 }
-
 func (t torrentDo) FirstOrInit() (*model.Torrent, error) {
 	if result, err := t.DO.FirstOrInit(); err != nil {
 		return nil, err
@@ -894,7 +592,6 @@ func (t torrentDo) FirstOrInit() (*model.Torrent, error) {
 		return result.(*model.Torrent), nil
 	}
 }
-
 func (t torrentDo) FirstOrCreate() (*model.Torrent, error) {
 	if result, err := t.DO.FirstOrCreate(); err != nil {
 		return nil, err
@@ -902,7 +599,6 @@ func (t torrentDo) FirstOrCreate() (*model.Torrent, error) {
 		return result.(*model.Torrent), nil
 	}
 }
-
 func (t torrentDo) FindByPage(offset int, limit int) (result []*model.Torrent, count int64, err error) {
 	result, err = t.Offset(offset).Limit(limit).Find()
 	if err != nil {
@@ -917,7 +613,6 @@ func (t torrentDo) FindByPage(offset int, limit int) (result []*model.Torrent, c
 	count, err = t.Offset(-1).Limit(-1).Count()
 	return
 }
-
 func (t torrentDo) ScanByPage(result interface{}, offset int, limit int) (count int64, err error) {
 	count, err = t.Count()
 	if err != nil {
@@ -927,15 +622,12 @@ func (t torrentDo) ScanByPage(result interface{}, offset int, limit int) (count 
 	err = t.Offset(offset).Limit(limit).Scan(result)
 	return
 }
-
 func (t torrentDo) Scan(result interface{}) (err error) {
 	return t.DO.Scan(result)
 }
-
 func (t torrentDo) Delete(models ...*model.Torrent) (result gen.ResultInfo, err error) {
 	return t.DO.Delete(models)
 }
-
 func (t *torrentDo) withDO(do gen.Dao) *torrentDo {
 	t.DO = *do.(*gen.DO)
 	return t

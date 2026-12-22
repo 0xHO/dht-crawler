@@ -16,104 +16,54 @@ import (
 )
 
 var (
-	Q                        = new(Query)
-	Content                  *content
-	ContentAttribute         *contentAttribute
-	ContentCollection        *contentCollection
-	ContentCollectionContent *contentCollectionContent
-	KeyValue                 *keyValue
-	MetadataSource           *metadataSource
-	QueueJob                 *queueJob
-	Torrent                  *torrent
-	TorrentContent           *torrentContent
-	TorrentFile              *torrentFile
-	TorrentHint              *torrentHint
-	TorrentPieces            *torrentPieces
-	TorrentSource            *torrentSource
-	TorrentTag               *torrentTag
-	TorrentsTorrentSource    *torrentsTorrentSource
+	Q                     = new(Query)
+	Torrent               *torrent
+	TorrentTag            *torrentTag
+	TorrentFile           *torrentFile
+	TorrentPieces         *torrentPieces
+	TorrentsTorrentSource *torrentsTorrentSource
 )
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
-	Content = &Q.Content
-	ContentAttribute = &Q.ContentAttribute
-	ContentCollection = &Q.ContentCollection
-	ContentCollectionContent = &Q.ContentCollectionContent
-	KeyValue = &Q.KeyValue
-	MetadataSource = &Q.MetadataSource
-	QueueJob = &Q.QueueJob
 	Torrent = &Q.Torrent
-	TorrentContent = &Q.TorrentContent
-	TorrentFile = &Q.TorrentFile
-	TorrentHint = &Q.TorrentHint
-	TorrentPieces = &Q.TorrentPieces
-	TorrentSource = &Q.TorrentSource
 	TorrentTag = &Q.TorrentTag
+	TorrentFile = &Q.TorrentFile
+	TorrentPieces = &Q.TorrentPieces
 	TorrentsTorrentSource = &Q.TorrentsTorrentSource
 }
 
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
-		db:                       db,
-		Content:                  newContent(db, opts...),
-		ContentAttribute:         newContentAttribute(db, opts...),
-		ContentCollection:        newContentCollection(db, opts...),
-		ContentCollectionContent: newContentCollectionContent(db, opts...),
-		KeyValue:                 newKeyValue(db, opts...),
-		MetadataSource:           newMetadataSource(db, opts...),
-		QueueJob:                 newQueueJob(db, opts...),
-		Torrent:                  newTorrent(db, opts...),
-		TorrentContent:           newTorrentContent(db, opts...),
-		TorrentFile:              newTorrentFile(db, opts...),
-		TorrentHint:              newTorrentHint(db, opts...),
-		TorrentPieces:            newTorrentPieces(db, opts...),
-		TorrentSource:            newTorrentSource(db, opts...),
-		TorrentTag:               newTorrentTag(db, opts...),
-		TorrentsTorrentSource:    newTorrentsTorrentSource(db, opts...),
+		db:                    db,
+		Torrent:               newTorrent(db, opts...),
+		TorrentTag:            newTorrentTag(db, opts...),
+		TorrentFile:           newTorrentFile(db, opts...),
+		TorrentPieces:         newTorrentPieces(db, opts...),
+		TorrentsTorrentSource: newTorrentsTorrentSource(db, opts...),
 	}
 }
 
 type Query struct {
 	db *gorm.DB
 
-	Content                  content
-	ContentAttribute         contentAttribute
-	ContentCollection        contentCollection
-	ContentCollectionContent contentCollectionContent
-	KeyValue                 keyValue
-	MetadataSource           metadataSource
-	QueueJob                 queueJob
-	Torrent                  torrent
-	TorrentContent           torrentContent
-	TorrentFile              torrentFile
-	TorrentHint              torrentHint
-	TorrentPieces            torrentPieces
-	TorrentSource            torrentSource
-	TorrentTag               torrentTag
-	TorrentsTorrentSource    torrentsTorrentSource
+	Torrent               torrent
+	TorrentTag            torrentTag
+	TorrentFile           torrentFile
+	TorrentPieces         torrentPieces
+	TorrentsTorrentSource torrentsTorrentSource
 }
 
 func (q *Query) Available() bool { return q.db != nil }
 
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
-		db:                       db,
-		Content:                  q.Content.clone(db),
-		ContentAttribute:         q.ContentAttribute.clone(db),
-		ContentCollection:        q.ContentCollection.clone(db),
-		ContentCollectionContent: q.ContentCollectionContent.clone(db),
-		KeyValue:                 q.KeyValue.clone(db),
-		MetadataSource:           q.MetadataSource.clone(db),
-		QueueJob:                 q.QueueJob.clone(db),
-		Torrent:                  q.Torrent.clone(db),
-		TorrentContent:           q.TorrentContent.clone(db),
-		TorrentFile:              q.TorrentFile.clone(db),
-		TorrentHint:              q.TorrentHint.clone(db),
-		TorrentPieces:            q.TorrentPieces.clone(db),
-		TorrentSource:            q.TorrentSource.clone(db),
-		TorrentTag:               q.TorrentTag.clone(db),
-		TorrentsTorrentSource:    q.TorrentsTorrentSource.clone(db),
+		db:                    db,
+		Torrent:               q.Torrent.clone(db),
+		TorrentTag:            q.TorrentTag.clone(db),
+		TorrentFile:           q.TorrentFile.clone(db),
+		TorrentPieces:         q.TorrentPieces.clone(db),
+		TorrentsTorrentSource: q.TorrentsTorrentSource.clone(db),
 	}
 }
 
@@ -127,60 +77,27 @@ func (q *Query) WriteDB() *Query {
 
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
-		db:                       db,
-		Content:                  q.Content.replaceDB(db),
-		ContentAttribute:         q.ContentAttribute.replaceDB(db),
-		ContentCollection:        q.ContentCollection.replaceDB(db),
-		ContentCollectionContent: q.ContentCollectionContent.replaceDB(db),
-		KeyValue:                 q.KeyValue.replaceDB(db),
-		MetadataSource:           q.MetadataSource.replaceDB(db),
-		QueueJob:                 q.QueueJob.replaceDB(db),
-		Torrent:                  q.Torrent.replaceDB(db),
-		TorrentContent:           q.TorrentContent.replaceDB(db),
-		TorrentFile:              q.TorrentFile.replaceDB(db),
-		TorrentHint:              q.TorrentHint.replaceDB(db),
-		TorrentPieces:            q.TorrentPieces.replaceDB(db),
-		TorrentSource:            q.TorrentSource.replaceDB(db),
-		TorrentTag:               q.TorrentTag.replaceDB(db),
-		TorrentsTorrentSource:    q.TorrentsTorrentSource.replaceDB(db),
+		db:                    db,
+		Torrent:               q.Torrent.replaceDB(db),
+		TorrentFile:           q.TorrentFile.replaceDB(db),
+		TorrentPieces:         q.TorrentPieces.replaceDB(db),
+		TorrentsTorrentSource: q.TorrentsTorrentSource.replaceDB(db),
 	}
 }
 
 type queryCtx struct {
-	Content                  IContentDo
-	ContentAttribute         IContentAttributeDo
-	ContentCollection        IContentCollectionDo
-	ContentCollectionContent IContentCollectionContentDo
-	KeyValue                 IKeyValueDo
-	MetadataSource           IMetadataSourceDo
-	QueueJob                 IQueueJobDo
-	Torrent                  ITorrentDo
-	TorrentContent           ITorrentContentDo
-	TorrentFile              ITorrentFileDo
-	TorrentHint              ITorrentHintDo
-	TorrentPieces            ITorrentPiecesDo
-	TorrentSource            ITorrentSourceDo
-	TorrentTag               ITorrentTagDo
-	TorrentsTorrentSource    ITorrentsTorrentSourceDo
+	Torrent               ITorrentDo
+	TorrentFile           ITorrentFileDo
+	TorrentPieces         ITorrentPiecesDo
+	TorrentsTorrentSource ITorrentsTorrentSourceDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		Content:                  q.Content.WithContext(ctx),
-		ContentAttribute:         q.ContentAttribute.WithContext(ctx),
-		ContentCollection:        q.ContentCollection.WithContext(ctx),
-		ContentCollectionContent: q.ContentCollectionContent.WithContext(ctx),
-		KeyValue:                 q.KeyValue.WithContext(ctx),
-		MetadataSource:           q.MetadataSource.WithContext(ctx),
-		QueueJob:                 q.QueueJob.WithContext(ctx),
-		Torrent:                  q.Torrent.WithContext(ctx),
-		TorrentContent:           q.TorrentContent.WithContext(ctx),
-		TorrentFile:              q.TorrentFile.WithContext(ctx),
-		TorrentHint:              q.TorrentHint.WithContext(ctx),
-		TorrentPieces:            q.TorrentPieces.WithContext(ctx),
-		TorrentSource:            q.TorrentSource.WithContext(ctx),
-		TorrentTag:               q.TorrentTag.WithContext(ctx),
-		TorrentsTorrentSource:    q.TorrentsTorrentSource.WithContext(ctx),
+		Torrent:               q.Torrent.WithContext(ctx),
+		TorrentFile:           q.TorrentFile.WithContext(ctx),
+		TorrentPieces:         q.TorrentPieces.WithContext(ctx),
+		TorrentsTorrentSource: q.TorrentsTorrentSource.WithContext(ctx),
 	}
 }
 

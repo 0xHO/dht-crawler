@@ -4,10 +4,8 @@ import (
 	"net/url"
 	"sort"
 	"strconv"
-	"strings"
 	"time"
 
-	"github.com/0xHO/dhtcrawler/internal/lexer"
 	"github.com/facette/natsort"
 	"gorm.io/gorm"
 )
@@ -164,62 +162,4 @@ func (t Torrent) TagNames() []string {
 	}
 
 	return tagNames
-}
-
-// fileSearchStrings returns a list of strings extracted from file paths, for inclusion in the text search vector.
-// To reduce duplication, common prefixes and suffixes are deduplicated.
-func (t Torrent) fileSearchStrings() []string {
-	firstPass := make([]string, 0, len(t.Files))
-
-	var prevPath string
-outer:
-	for _, f := range t.Files {
-		i := 0
-		for {
-			if i >= len(f.Path) {
-				continue outer
-			}
-			if i >= len(prevPath) || prevPath[i] != f.Path[i] {
-				break
-			}
-			i++
-		}
-		for i != 0 && lexer.IsWordChar(rune(f.Path[i])) {
-			i--
-		}
-		firstPass = append(firstPass, f.Path[i:])
-		prevPath = f.Path
-	}
-
-	searchStrings := make([]string, 0, len(firstPass))
-
-	for i := range firstPass {
-		longestSuffixLength := 0
-
-		for j := range i {
-			l := 0
-
-			for l < len(firstPass[i]) &&
-				l < len(firstPass[j]) &&
-				firstPass[i][len(firstPass[i])-l-1] == firstPass[j][len(firstPass[j])-l-1] {
-				l++
-			}
-
-			if l > longestSuffixLength {
-				longestSuffixLength = l
-			}
-		}
-
-		for longestSuffixLength != 0 &&
-			lexer.IsWordChar(rune(firstPass[i][len(firstPass[i])-longestSuffixLength])) {
-			longestSuffixLength--
-		}
-
-		str := strings.TrimSpace(firstPass[i][:len(firstPass[i])-longestSuffixLength])
-		if str != "" {
-			searchStrings = append(searchStrings, str)
-		}
-	}
-
-	return searchStrings
 }
