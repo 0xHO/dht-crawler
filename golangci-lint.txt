@@ -1,0 +1,65 @@
+internal/protocol/dht/ktable/btree/cmp_property_test.go:42:13: dupArg: suspicious method call with the same argument and receiver (gocritic)
+		if got := bits.Cmp(bits); got != 0 {
+		          ^
+internal/model/null_property_test.go:180:1: File is not properly formatted (gofumpt)
+		struct{}{}, []int{1},
+^
+internal/concurrency/batching_channel_test.go:53:1: File is not properly formatted (golines)
+			t.Fatalf("round %d (n=%d, maxBatch=%d): output did not close after input close", round, n, maxBatch)
+^
+internal/protocol/dht/ktable/btree/property_test.go:119:1: File is not properly formatted (golines)
+							t.Fatalf("step %d: Closest returned a duplicate %x", step, got[i])
+^
+internal/database/fts/tsquery_property_test.go:154:18: string literal contains rune in Han script (gosmopolitan)
+		"foo", "Bar", "日本語", "&eacute;", "café", "&", "|", ".", "!", "*",
+		               ^
+internal/concurrency/batching_channel_test.go:73: line-length-limit: line is 146 characters, out of limit 120 (revive)
+			t.Fatalf("round %d (n=%d, maxBatch=%d): delivered %d items, sent %d (or wrong order/values)", round, n, maxBatch, len(got), len(sent))
+internal/database/fts/tsquery_property_test.go:152:7: unused-receiver: method receiver 'q' is not referenced in method's body, consider removing or renaming it as _ (revive)
+func (q appQuery) Generate(r *rand.Rand, _ int) reflect.Value {
+      ^
+internal/protocol/dht/ktable/btree/property_test.go:109: line-length-limit: line is 129 characters, out of limit 120 (revive)
+						t.Fatalf("step %d: Closest(%x, %d) returned %d nodes, want %d", step, target, count, len(got), len(want))
+internal/protocol/dht/ktable/btree/property_test.go:115: line-length-limit: line is 123 characters, out of limit 120 (revive)
+							t.Fatalf("step %d: Closest(%x, %d)[%d] = %x, want %x", step, target, count, i, got[i], want[i])
+internal/protocol/dht/server/socket_unix_property_test.go:17:7: unused-receiver: method receiver 'a' is not referenced in method's body, consider removing or renaming it as _ (revive)
+func (a addrPortGen) Generate(r *rand.Rand, _ int) reflect.Value {
+      ^
+internal/model/enums.go:9:6: func removeEnumPrefixes is unused (unused)
+func removeEnumPrefixes(names ...string) []string {
+     ^
+internal/bloom/property_test.go:19:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for range 200 {
+	^
+internal/bloom/property_test.go:43:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for round := range 200 {
+	^
+internal/bloom/property_test.go:52:3: only one cuddle assignment allowed before if statement (wsl)
+		if diff := math.Abs(got - want); diff > 1+0.01*want {
+		^
+internal/bloom/property_test.go:64:2: declarations should never be cuddled (wsl)
+	var s dht.ScrapeBloomFilter
+	^
+internal/bloom/property_test.go:67:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for step := range 500 {
+	^
+internal/bloom/property_test.go:93:3: only cuddled expressions if assigning variable or using from line above (wsl)
+		f.Add(item)
+		^
+internal/database/fts/tsquery_property_test.go:98:4: if statements should only be cuddled with assignments used in the if statement itself (wsl)
+			if err := parseExpr(); err != nil {
+			^
+internal/database/fts/tsquery_property_test.go:162:3: if statements should only be cuddled with assignments (wsl)
+		if r.Intn(3) > 0 {
+		^
+internal/protocol/dht/ktable/btree/cmp_property_test.go:23:3: only one cuddle assignment allowed before if statement (wsl)
+		if want != got {
+		^
+20 issues:
+* gocritic: 1
+* gofumpt: 1
+* golines: 2
+* gosmopolitan: 1
+* revive: 5
+* unused: 1
+* wsl: 9
