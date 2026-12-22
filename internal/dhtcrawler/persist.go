@@ -68,7 +68,11 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 					}
 
 					for _, tag := range enrich.Tags(t.Name, extensionOf(t.Name), 0, 0, 0) {
-						tagLinks = append(tagLinks, tagLink{hash: i.infoHash.String(), name: tag, group: enrich.TagGroup(tag)})
+						tagLinks = append(tagLinks, tagLink{
+							hash:  i.infoHash.String(),
+							name:  tag,
+							group: enrich.TagGroup(tag),
+						})
 					}
 
 					torrentsToPersist = append(torrentsToPersist, &t)
@@ -100,7 +104,10 @@ func (c *crawler) runPersistTorrents(ctx context.Context) {
 					}
 					if _, err := tx.Torrent.WithContext(ctx).
 						Where(tx.Torrent.InfoHash.In(hashes...)).
-						UpdateSimple(tx.Torrent.DiscoveryCount.Add(1), tx.Torrent.LastSeenAt.Value(sql.NullTime{Time: time.Now(), Valid: true})); err != nil {
+						UpdateSimple(
+							tx.Torrent.DiscoveryCount.Add(1),
+							tx.Torrent.LastSeenAt.Value(sql.NullTime{Time: time.Now(), Valid: true}),
+						); err != nil {
 						return err
 					}
 				}
@@ -194,7 +201,10 @@ func createTorrentModel(
 	// already categorised and scored.
 	now := time.Now()
 	category := enrich.Category(name, "", paths, 0, 0)
-	qualityFlags, _ := json.Marshal(enrich.QualityFlags(int(filesCount.Uint), paths))
+	qualityFlags, flagErr := json.Marshal(enrich.QualityFlags(int(filesCount.Uint), paths))
+	if flagErr != nil {
+		qualityFlags = []byte("[]")
+	}
 
 	if len(paths) > 0 {
 		packed := model.PackTorrentFileList(hash, paths, sizes)
@@ -322,9 +332,11 @@ func persistTags(ctx context.Context, tx *dao.Query, links []tagLink) error {
 		}
 	}
 
-	sql := "INSERT IGNORE INTO tags (name, slug, display_name, tag_group, status, tag_count, created_at, updated_at) VALUES " +
+	sql := "INSERT IGNORE INTO tags " +
+		"(name, slug, display_name, tag_group, status, tag_count, created_at, updated_at) VALUES " +
 		strings.Join(dictValues, ",") + ";" +
-		"INSERT INTO torrent_tags (info_hash, tag_name, source, confidence, created_at, updated_at) VALUES " +
+		"INSERT INTO torrent_tags " +
+		"(info_hash, tag_name, source, confidence, created_at, updated_at) VALUES " +
 		strings.Join(linkValues, ",") +
 		" ON DUPLICATE KEY UPDATE updated_at = VALUES(updated_at);"
 	if len(localizedValues) > 0 {

@@ -224,6 +224,7 @@ var nameRules = []nameRule{
 	{regexp.MustCompile(`\bmulti\b|\bdual\b`), "multi_audio"},
 	{regexp.MustCompile(`\blossless\b|\bflac\b|\bdts-?hd\b|\bape\b`), "lossless_audio"},
 	{regexp.MustCompile(`\bsubbed\b|\bsub\b|\bdual-?audio\b`), "subtitled"},
+	//nolint:gosmopolitan // the CJK words are the Chinese subtitle markers we match
 	{regexp.MustCompile(`\b(chs|cht|zh-sub|中字|简中|繁中)\b`), "chinese_subtitles"},
 	{regexp.MustCompile(`\b(eng? ?sub(s|titles)?)\b`), "english_subtitles"},
 	{regexp.MustCompile(`\b(19|20)\d{2}\b`), "has_year"},

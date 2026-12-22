@@ -17,7 +17,8 @@ func TestTorrentInsertIncludesSiteColumns(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	db, err := gorm.Open(mysql.New(mysql.Config{Conn: sqlDB, SkipInitializeWithVersion: true}), &gorm.Config{DryRun: true, SkipDefaultTransaction: true})
+	cfg := mysql.Config{Conn: sqlDB, SkipInitializeWithVersion: true}
+	db, err := gorm.Open(mysql.New(cfg), &gorm.Config{DryRun: true, SkipDefaultTransaction: true})
 	if err != nil {
 		t.Fatal(err)
 	}

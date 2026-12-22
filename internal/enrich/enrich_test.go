@@ -17,7 +17,10 @@ func TestCategoryAndFlags(t *testing.T) {
 		t.Fatalf("flags = %v", got)
 	}
 	tags := Tags("Some.Movie.2019.1080p.BluRay.x264-GRP.mkv", "mkv", 3, 1, 1)
-	want := map[string]bool{"movie": true, "english": true, "video": true, "mkv": true, "1080p": true, "bluray": true, "h264": true, "has_year": true}
+	want := map[string]bool{
+		"movie": true, "english": true, "video": true, "mkv": true,
+		"1080p": true, "bluray": true, "h264": true, "has_year": true,
+	}
 	for _, tag := range tags {
 		delete(want, tag)
 	}
