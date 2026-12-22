@@ -51,18 +51,18 @@ func newTorrentsTorrentSource(db *gorm.DB, opts ...gen.DOOption) torrentsTorrent
 type torrentsTorrentSource struct {
 	torrentsTorrentSourceDo
 
-	ALL           field.Asterisk
-	Source        field.String
-	InfoHash      field.Field
-	ImportID      field.Field
-	Seeders       field.Field
-	Leechers      field.Field
-	PublishedAt   field.Field
+	ALL              field.Asterisk
+	Source           field.String
+	InfoHash         field.Field
+	ImportID         field.Field
+	Seeders          field.Field
+	Leechers         field.Field
+	PublishedAt      field.Field
 	ObservationCount field.Uint
-	LastSeenAt field.Field
-	CreatedAt     field.Time
-	UpdatedAt     field.Time
-	TorrentSource torrentsTorrentSourceHasOneTorrentSource
+	LastSeenAt       field.Field
+	CreatedAt        field.Time
+	UpdatedAt        field.Time
+	TorrentSource    torrentsTorrentSourceHasOneTorrentSource
 
 	fieldMap map[string]field.Expr
 }

@@ -15,23 +15,23 @@ const TableNameTorrent = "torrents"
 
 // Torrent mapped from table <torrents>
 type Torrent struct {
-	InfoHash    protocol.ID             `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
-	Name        string                  `gorm:"column:name;not null" json:"name"`
-	Size        uint                    `gorm:"column:size;not null" json:"size"`
-	Private     bool                    `gorm:"column:is_private;not null" json:"private"`
-	CreatedAt   time.Time               `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
-	UpdatedAt   time.Time               `gorm:"column:updated_at;not null" json:"updatedAt"`
-	FilesStatus FilesStatus             `gorm:"column:files_status;not null" json:"filesStatus"`
-	Extension   NullString              `gorm:"column:extension;<-:false" json:"extension"`
-	FilesCount  NullUint                `gorm:"column:files_count" json:"filesCount"`
+	InfoHash    protocol.ID `gorm:"column:info_hash;primaryKey;<-:create" json:"infoHash"`
+	Name        string      `gorm:"column:name;not null" json:"name"`
+	Size        uint        `gorm:"column:size;not null" json:"size"`
+	Private     bool        `gorm:"column:is_private;not null" json:"private"`
+	CreatedAt   time.Time   `gorm:"column:created_at;not null;<-:create" json:"createdAt"`
+	UpdatedAt   time.Time   `gorm:"column:updated_at;not null" json:"updatedAt"`
+	FilesStatus FilesStatus `gorm:"column:files_status;not null" json:"filesStatus"`
+	Extension   NullString  `gorm:"column:extension;<-:false" json:"extension"`
+	FilesCount  NullUint    `gorm:"column:files_count" json:"filesCount"`
 	// DiscoveryCount counts how many times the crawler has discovered this torrent.
-	DiscoveryCount uint       `gorm:"column:discovery_count;not null" json:"discoveryCount"`
+	DiscoveryCount uint `gorm:"column:discovery_count;not null" json:"discoveryCount"`
 	// LastSeenAt is the time of the most recent crawler observation.
 	LastSeenAt sql.NullTime `gorm:"column:last_seen_at" json:"lastSeenAt"`
 	// IsRemoved marks a torrent as withdrawn (complaint or DMCA).
-	IsRemoved bool        `gorm:"column:is_removed;not null" json:"isRemoved"`
-	RemovedAt sql.NullTime `gorm:"column:removed_at" json:"removedAt"`
-	RemovedReason NullString `gorm:"column:removed_reason" json:"removedReason"`
+	IsRemoved     bool         `gorm:"column:is_removed;not null" json:"isRemoved"`
+	RemovedAt     sql.NullTime `gorm:"column:removed_at" json:"removedAt"`
+	RemovedReason NullString   `gorm:"column:removed_reason" json:"removedReason"`
 	// Category is the site-facing type badge (Video/Audio/Document/...).
 	Category NullString `gorm:"column:category" json:"category"`
 	// Heat is the internal popularity score used for the hot listings.
@@ -40,18 +40,18 @@ type Torrent struct {
 	QualityFlags NullString `gorm:"column:quality_flags" json:"qualityFlags"`
 	// SeederCount/LeecherCount are the last numbers reported by the DHT scrape.
 	// (The Seeders()/Leechers() accessors live in torrents.go.)
-	SeederCount NullUint `gorm:"column:seeders" json:"seeders"`
+	SeederCount  NullUint `gorm:"column:seeders" json:"seeders"`
 	LeecherCount NullUint `gorm:"column:leechers" json:"leechers"`
 	// SourcePublishedAt is the release time reported by the source, if any.
 	SourcePublishedAt sql.NullTime `gorm:"column:published_at" json:"publishedAt"`
 	// ObservationCount counts how many scrapes saw this torrent.
-	ObservationCount uint `gorm:"column:observation_count;not null" json:"observationCount"`
-	Hint        TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
-	Contents    []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
-	Sources     []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`
-	Files       []TorrentFile           `gorm:"foreignKey:InfoHash" json:"files"`
-	Pieces      TorrentPieces           `gorm:"foreignKey:InfoHash" json:"-"`
-	Tags        []TorrentTag            `gorm:"foreignKey:InfoHash" json:"tags"`
+	ObservationCount uint                    `gorm:"column:observation_count;not null" json:"observationCount"`
+	Hint             TorrentHint             `gorm:"foreignKey:InfoHash" json:"hint"`
+	Contents         []TorrentContent        `gorm:"foreignKey:InfoHash" json:"contents"`
+	Sources          []TorrentsTorrentSource `gorm:"foreignKey:InfoHash" json:"sources"`
+	Files            []TorrentFile           `gorm:"foreignKey:InfoHash" json:"files"`
+	Pieces           TorrentPieces           `gorm:"foreignKey:InfoHash" json:"-"`
+	Tags             []TorrentTag            `gorm:"foreignKey:InfoHash" json:"tags"`
 }
 
 // TableName Torrent's table name

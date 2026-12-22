@@ -97,29 +97,29 @@ func newTorrent(db *gorm.DB, opts ...gen.DOOption) torrent {
 type torrent struct {
 	torrentDo
 
-	ALL         field.Asterisk
-	InfoHash    field.Field
-	Name        field.String
-	Size        field.Uint
-	Private     field.Bool
-	CreatedAt   field.Time
-	UpdatedAt   field.Time
-	FilesStatus field.Field
-	Extension   field.String
-	FilesCount  field.Field
-	DiscoveryCount field.Uint
-	LastSeenAt field.Field
-	IsRemoved field.Bool
-	RemovedAt field.Field
-	RemovedReason field.String
-	Category field.String
-	Heat field.Uint
-	QualityFlags field.String
-	Seeders field.Int
-	Leechers field.Int
-	PublishedAt field.Field
+	ALL              field.Asterisk
+	InfoHash         field.Field
+	Name             field.String
+	Size             field.Uint
+	Private          field.Bool
+	CreatedAt        field.Time
+	UpdatedAt        field.Time
+	FilesStatus      field.Field
+	Extension        field.String
+	FilesCount       field.Field
+	DiscoveryCount   field.Uint
+	LastSeenAt       field.Field
+	IsRemoved        field.Bool
+	RemovedAt        field.Field
+	RemovedReason    field.String
+	Category         field.String
+	Heat             field.Uint
+	QualityFlags     field.String
+	Seeders          field.Int
+	Leechers         field.Int
+	PublishedAt      field.Field
 	ObservationCount field.Uint
-	Hint        torrentHasOneHint
+	Hint             torrentHasOneHint
 
 	Contents torrentHasManyContents
 

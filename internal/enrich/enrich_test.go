@@ -3,6 +3,7 @@ package enrich
 import "testing"
 
 func TestCategoryAndFlags(t *testing.T) {
+	t.Parallel()
 	if got := Category("Movie.2020.1080p.mkv", "", nil, 0, 0); got != CategoryVideo {
 		t.Fatalf("category = %s", got)
 	}
@@ -26,6 +27,7 @@ func TestCategoryAndFlags(t *testing.T) {
 }
 
 func TestTranslationsAndGroups(t *testing.T) {
+	t.Parallel()
 	if got := TagGroup("movie"); got != "content" {
 		t.Fatalf("group = %s", got)
 	}

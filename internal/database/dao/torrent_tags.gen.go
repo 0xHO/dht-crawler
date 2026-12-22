@@ -42,13 +42,13 @@ func newTorrentTag(db *gorm.DB, opts ...gen.DOOption) torrentTag {
 type torrentTag struct {
 	torrentTagDo
 
-	ALL       field.Asterisk
-	InfoHash  field.Field
+	ALL        field.Asterisk
+	InfoHash   field.Field
 	TagName    field.String
 	Source     field.String
 	Confidence field.Uint8
-	CreatedAt field.Time
-	UpdatedAt field.Time
+	CreatedAt  field.Time
+	UpdatedAt  field.Time
 
 	fieldMap map[string]field.Expr
 }

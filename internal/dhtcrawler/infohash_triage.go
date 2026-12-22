@@ -79,6 +79,7 @@ func (c *crawler) runInfoHashTriage(ctx context.Context) {
 
 			for h := range filteredHashMap {
 				r := reqMap[h]
+
 				// Withdrawn torrents (complaint / DMCA) are not crawled again.
 				if t, ok := foundTorrents[r.infoHash]; ok && t.IsRemoved {
 					continue

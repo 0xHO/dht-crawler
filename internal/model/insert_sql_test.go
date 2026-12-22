@@ -12,6 +12,7 @@ import (
 // TestTorrentInsertIncludesSiteColumns guards the ingest path: the columns
 // filled by internal/enrich must be part of the INSERT statement.
 func TestTorrentInsertIncludesSiteColumns(t *testing.T) {
+	t.Parallel()
 	sqlDB, _, err := sqlmock.New()
 	if err != nil {
 		t.Fatal(err)

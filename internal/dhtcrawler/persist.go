@@ -240,12 +240,14 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 			hashSet := make(map[protocol.ID]struct{}, len(scrapes))
 
 			seen := make([]infoHashWithScrape, 0, len(scrapes))
+
 			for _, s := range scrapes {
 				if _, ok := hashSet[s.infoHash]; ok {
 					continue
 				}
 
 				hashSet[s.infoHash] = struct{}{}
+
 				seen = append(seen, s)
 			}
 
@@ -257,6 +259,7 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 					seeders := uint(s.bfsd.ApproximatedSize())
 					leechers := uint(s.bfpe.ApproximatedSize())
 					now := time.Now()
+
 					if _, err := tx.Torrent.WithContext(ctx).Where(
 						tx.Torrent.InfoHash.Eq(s.infoHash),
 					).Updates(map[string]interface{}{
