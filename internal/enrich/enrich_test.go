@@ -16,6 +16,7 @@ func TestCategoryAndFlags(t *testing.T) {
 	if got := QualityFlags(80, nil); len(got) != 1 || got[0] != "large-manifest" {
 		t.Fatalf("flags = %v", got)
 	}
+
 	tags := Tags("Some.Movie.2019.1080p.BluRay.x264-GRP.mkv", "mkv", 3, 1, 1)
 	want := map[string]bool{
 		"movie": true, "english": true, "video": true, "mkv": true,

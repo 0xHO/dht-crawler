@@ -7,7 +7,8 @@ import "strings"
 // prettified slug (design plan L102/L274).
 //
 // The table is generated from the tag_localizations rows so the ingest path
-// translates every tag the crawler can produce today.
+// translates every tag the crawler can produce today.  Non-ASCII names are
+// written as \u escapes to keep the source ASCII.
 var tagI18n = map[string]map[string]string{
 	"1080p": {
 		"en":    "1080p",
@@ -1102,6 +1103,7 @@ func DisplayName(tag string) string {
 			return name
 		}
 	}
+
 	return prettify(tag)
 }
 
@@ -1112,8 +1114,10 @@ func prettify(tag string) string {
 		if word == "" {
 			continue
 		}
+
 		words[i] = strings.ToUpper(word[:1]) + word[1:]
 	}
+
 	return strings.Join(words, " ")
 }
 
@@ -1127,6 +1131,7 @@ func TagGroup(tag string) string {
 	if group, ok := tagGroups[tag]; ok {
 		return group
 	}
+
 	return "general"
 }
 

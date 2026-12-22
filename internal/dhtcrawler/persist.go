@@ -285,6 +285,7 @@ func (c *crawler) runPersistSources(ctx context.Context) {
 						return err
 					}
 				}
+
 				return nil
 			})
 			if persistErr != nil {
@@ -311,6 +312,7 @@ func persistTags(ctx context.Context, tx *dao.Query, links []tagLink) error {
 
 	dict := make(map[string]string, len(links))
 	linkValues := make([]string, 0, len(links))
+
 	for _, l := range links {
 		dict[l.name] = l.group
 		linkValues = append(linkValues,
