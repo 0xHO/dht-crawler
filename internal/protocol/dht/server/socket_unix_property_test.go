@@ -14,7 +14,7 @@ import (
 
 type addrPortGen netip.AddrPort
 
-func (a addrPortGen) Generate(r *rand.Rand, _ int) reflect.Value {
+func (addrPortGen) Generate(r *rand.Rand, _ int) reflect.Value {
 	var b [16]byte
 	_, _ = r.Read(b[:])
 

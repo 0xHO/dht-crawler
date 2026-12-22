@@ -39,7 +39,8 @@ func TestBitsCmpEqual(t *testing.T) {
 		{false, true},
 		{true, false, true, false},
 	} {
-		if got := bits.Cmp(bits); got != 0 {
+		equal := append(Bits{}, bits...)
+		if got := bits.Cmp(equal); got != 0 {
 			t.Fatalf("%v.Cmp(%v) = %d, want 0", bits, bits, got)
 		}
 	}

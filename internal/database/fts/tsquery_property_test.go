@@ -95,6 +95,7 @@ func validateTsquery(s string) error {
 			return parseTerm()
 		case token == "(":
 			pos++
+
 			if err := parseExpr(); err != nil {
 				return err
 			}
@@ -147,20 +148,22 @@ func validateTsquery(s string) error {
 	return nil
 }
 
+const testWord = "foo"
+
 type appQuery string
 
-func (q appQuery) Generate(r *rand.Rand, _ int) reflect.Value {
+func (appQuery) Generate(r *rand.Rand, _ int) reflect.Value {
 	pieces := []string{
-		"foo", "Bar", "日本語", "&eacute;", "café", "&", "|", ".", "!", "*",
+		testWord, "Bar", "\u65e5\u672c\u8a9e", "&eacute;", "café", "&", "|", ".", "!", "*",
 		"(", ")", "\"make me a\"", "x", "-", "+", "  ", "'",
 	}
 
 	var b strings.Builder
 
 	for range r.Intn(12) {
-		b.WriteString(pieces[r.Intn(len(pieces))])
+		_, _ = b.WriteString(pieces[r.Intn(len(pieces))])
 		if r.Intn(3) > 0 {
-			b.WriteString(" ")
+			_, _ = b.WriteString(" ")
 		}
 	}
 

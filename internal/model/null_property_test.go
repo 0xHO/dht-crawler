@@ -177,7 +177,8 @@ func TestNullScannersNeverPanic(t *testing.T) {
 	values := []interface{}{
 		nil, int64(-1), int64(math.MaxInt64), uint64(math.MaxUint64), uint32(7), int(7),
 		[]byte("18446744073709551615"), []byte("not a number"), "text", 1.5, float32(1.5), true,
-		struct{}{}, []int{1},
+		struct{}{},
+		[]int{1},
 	}
 
 	for name, scanner := range scanners {

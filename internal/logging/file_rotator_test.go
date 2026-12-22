@@ -57,6 +57,7 @@ func TestFileRotatorEventSequences(t *testing.T) {
 	t.Parallel()
 
 	seed := rand.New(rand.NewSource(1))
+
 	for round := range 50 {
 		dir := filepath.Join(t.TempDir(), "logs")
 		r := newTestRotator(t, dir)

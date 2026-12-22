@@ -31,7 +31,6 @@ func TestBatchingChannelDeliversEverything(t *testing.T) {
 
 		type result struct {
 			batches [][]int
-			closed  bool
 		}
 
 		done := make(chan result, 1)
@@ -42,7 +41,7 @@ func TestBatchingChannelDeliversEverything(t *testing.T) {
 				batches = append(batches, batch)
 			}
 
-			done <- result{batches: batches, closed: true}
+			done <- result{batches: batches}
 		}()
 
 		var res result
@@ -50,10 +49,13 @@ func TestBatchingChannelDeliversEverything(t *testing.T) {
 		select {
 		case res = <-done:
 		case <-time.After(5 * time.Second):
-			t.Fatalf("round %d (n=%d, maxBatch=%d): output did not close after input close", round, n, maxBatch)
+			t.Fatalf(
+				"round %d (n=%d, maxBatch=%d): output did not close after input close",
+				round,
+				n,
+				maxBatch,
+			)
 		}
-
-		_ = res.closed
 
 		var got []int
 
@@ -70,7 +72,8 @@ func TestBatchingChannelDeliversEverything(t *testing.T) {
 		}
 
 		if fmt.Sprint(got) != fmt.Sprint(sent) {
-			t.Fatalf("round %d (n=%d, maxBatch=%d): delivered %d items, sent %d (or wrong order/values)", round, n, maxBatch, len(got), len(sent))
+			t.Fatalf("round %d (n=%d, maxBatch=%d): delivered %d items, sent %d (wrong order or values)",
+				round, n, maxBatch, len(got), len(sent))
 		}
 	}
 }

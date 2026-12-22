@@ -75,17 +75,29 @@ func TestBtreeModel(t *testing.T) {
 						switch result := root.Put(id); result {
 						case PutAccepted:
 							if present {
-								t.Fatalf("step %d: Put(%x) accepted a duplicate", step, id)
+								t.Fatalf(
+									"step %d: Put(%x) accepted a duplicate",
+									step,
+									id,
+								)
 							}
 
 							reference[key] = id
 						case PutAlreadyExists:
 							if !present {
-								t.Fatalf("step %d: Put(%x) reported an existing entry that is absent", step, id)
+								t.Fatalf(
+									"step %d: Put(%x) reported an existing entry that is absent",
+									step,
+									id,
+								)
 							}
 						case PutRejected:
 							if present {
-								t.Fatalf("step %d: Put(%x) rejected an existing entry", step, id)
+								t.Fatalf(
+									"step %d: Put(%x) rejected an existing entry",
+									step,
+									id,
+								)
 							}
 						}
 					}
@@ -106,17 +118,36 @@ func TestBtreeModel(t *testing.T) {
 					want := bruteClosest(reference, target, count)
 
 					if len(got) != len(want) {
-						t.Fatalf("step %d: Closest(%x, %d) returned %d nodes, want %d", step, target, count, len(got), len(want))
+						t.Fatalf(
+							"step %d: Closest(%x, %d) returned %d nodes, want %d",
+							step,
+							target,
+							count,
+							len(got),
+							len(want),
+						)
 					}
 
 					seen := make(map[string]struct{}, len(got))
 					for i := range got {
 						if !bytes.Equal(got[i], want[i]) {
-							t.Fatalf("step %d: Closest(%x, %d)[%d] = %x, want %x", step, target, count, i, got[i], want[i])
+							t.Fatalf(
+								"step %d: Closest(%x, %d)[%d] = %x, want %x",
+								step,
+								target,
+								count,
+								i,
+								got[i],
+								want[i],
+							)
 						}
 
 						if _, dup := seen[string(got[i])]; dup {
-							t.Fatalf("step %d: Closest returned a duplicate %x", step, got[i])
+							t.Fatalf(
+								"step %d: Closest returned a duplicate %x",
+								step,
+								got[i],
+							)
 						}
 
 						seen[string(got[i])] = struct{}{}

@@ -16,6 +16,7 @@ func TestConvertBytesIsBigEndian(t *testing.T) {
 	t.Parallel()
 
 	r := rand.New(rand.NewSource(1))
+
 	for range 200 {
 		var raw [byteSize]byte
 		_, _ = r.Read(raw[:])
@@ -40,6 +41,7 @@ func TestFromScrapePreservesEstimate(t *testing.T) {
 	t.Parallel()
 
 	r := rand.New(rand.NewSource(2))
+
 	for round := range 200 {
 		var s dht.ScrapeBloomFilter
 		for range r.Intn(40) {
@@ -49,6 +51,7 @@ func TestFromScrapePreservesEstimate(t *testing.T) {
 		converted := FromScrape(s)
 		got := float64(converted.ApproximatedSize())
 		want := s.EstimateCount()
+
 		if diff := math.Abs(got - want); diff > 1+0.01*want {
 			t.Fatalf("round %d: approximated size %f, estimate %f", round, got, want)
 		}
@@ -61,9 +64,11 @@ func TestScrapeEstimateIsMonotone(t *testing.T) {
 	t.Parallel()
 
 	r := rand.New(rand.NewSource(3))
+
 	var s dht.ScrapeBloomFilter
 
 	previous := s.EstimateCount()
+
 	for step := range 500 {
 		s.AddIP(net.IPv4(10, 0, byte(r.Intn(256)), byte(r.Intn(256))))
 
@@ -90,6 +95,7 @@ func TestBloomHasNoFalseNegatives(t *testing.T) {
 		_, _ = r.Read(item)
 
 		added[string(item)] = struct{}{}
+
 		f.Add(item)
 	}
 
