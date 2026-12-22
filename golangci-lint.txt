@@ -1,0 +1,139 @@
+internal/dhtcrawler/persist.go:197:21: Error return value of `encoding/json.Marshal` is not checked (errchkjson)
+	qualityFlags, _ := json.Marshal(enrich.QualityFlags(int(filesCount.Uint), paths))
+	                   ^
+internal/dhtcrawler/persist.go:326:1: File is not properly formatted (golines)
+		strings.Join(dictValues, ",") + ";" +
+^
+internal/enrich/enrich.go:227:41: string literal contains rune in Han script (gosmopolitan)
+	{regexp.MustCompile(`\b(chs|cht|zh-sub|中字|简中|繁中)\b`), "chinese_subtitles"},
+	                                       ^
+internal/dhtcrawler/persist.go:71: line-length-limit: line is 127 characters, out of limit 120 (revive)
+						tagLinks = append(tagLinks, tagLink{hash: i.infoHash.String(), name: tag, group: enrich.TagGroup(tag)})
+internal/dhtcrawler/persist.go:103: line-length-limit: line is 158 characters, out of limit 120 (revive)
+						UpdateSimple(tx.Torrent.DiscoveryCount.Add(1), tx.Torrent.LastSeenAt.Value(sql.NullTime{Time: time.Now(), Valid: true})); err != nil {
+internal/dhtcrawler/persist.go:325: line-length-limit: line is 127 characters, out of limit 120 (revive)
+	sql := "INSERT IGNORE INTO tags (name, slug, display_name, tag_group, status, tag_count, created_at, updated_at) VALUES " +
+internal/enrich/enrich_test.go:20: line-length-limit: line is 150 characters, out of limit 120 (revive)
+	want := map[string]bool{"movie": true, "english": true, "video": true, "mkv": true, "1080p": true, "bluray": true, "h264": true, "has_year": true}
+internal/enrich/i18n.go:7: line-length-limit: line is 134 characters, out of limit 120 (revive)
+	"1080p":             {"de": "1080p", "en": "1080p", "fr": "1080p", "ja": "1080p", "ko": "1080p", "ru": "1080p", "zh-CN": "1080P"},
+internal/enrich/i18n.go:9: line-length-limit: line is 127 characters, out of limit 120 (revive)
+	"720p":              {"de": "720p", "en": "720p", "fr": "720p", "ja": "720p", "ko": "720p", "ru": "720p", "zh-CN": "720P"},
+internal/enrich/i18n.go:10: line-length-limit: line is 129 characters, out of limit 120 (revive)
+	"anime":             {"de": "Anime", "en": "Anime", "fr": "Anime", "ja": "アニメ", "ko": "애니메이션", "ru": "Аниме", "zh-CN": "动画"},
+internal/enrich/i18n.go:11: line-length-limit: line is 151 characters, out of limit 120 (revive)
+	"audiobook":         {"de": "Hörbuch", "en": "Audiobook", "fr": "Livre audio", "ja": "オーディオブック", "ko": "오디오북", "ru": "Аудиокнига", "zh-CN": "有声书"},
+internal/enrich/i18n.go:12: line-length-limit: line is 138 characters, out of limit 120 (revive)
+	"bluray":            {"de": "Blu-ray", "en": "Blu-ray", "fr": "Blu-ray", "ja": "ブルーレイ", "ko": "블루레이", "ru": "Blu-ray", "zh-CN": "蓝光"},
+internal/enrich/i18n.go:13: line-length-limit: line is 140 characters, out of limit 120 (revive)
+	"chinese":           {"de": "Chinesisch", "en": "Chinese", "fr": "Chinois", "ja": "中国語", "ko": "중국어", "ru": "Китайский", "zh-CN": "中文"},
+internal/enrich/i18n.go:14: line-length-limit: line is 190 characters, out of limit 120 (revive)
+	"chinese_subtitles": {"de": "Chinesische Untertitel", "en": "Chinese subtitles", "fr": "Sous-titres chinois", "ja": "中国語字幕", "ko": "중국어 자막", "ru": "Китайские субтитры", "zh-CN": "中文字幕"},
+internal/enrich/i18n.go:15: line-length-limit: line is 125 characters, out of limit 120 (revive)
+	"comic":             {"de": "Comic", "en": "Comic", "fr": "BD", "ja": "コミック", "ko": "만화", "ru": "Комикс", "zh-CN": "漫画"},
+internal/enrich/i18n.go:16: line-length-limit: line is 129 characters, out of limit 120 (revive)
+	"data":              {"de": "Daten", "en": "Data", "fr": "Données", "ja": "データ", "ko": "데이터", "ru": "Данные", "zh-CN": "数据"},
+internal/enrich/i18n.go:17: line-length-limit: line is 152 characters, out of limit 120 (revive)
+	"ebook":             {"de": "E-Book", "en": "E-book", "fr": "Livre numérique", "ja": "電子書", "ko": "전자책", "ru": "Электронная книга", "zh-CN": "电子书"},
+internal/enrich/i18n.go:18: line-length-limit: line is 137 characters, out of limit 120 (revive)
+	"english":           {"de": "Englisch", "en": "English", "fr": "Anglais", "ja": "英語", "ko": "영어", "ru": "Английский", "zh-CN": "英语"},
+internal/enrich/i18n.go:19: line-length-limit: line is 187 characters, out of limit 120 (revive)
+	"english_subtitles": {"de": "Englische Untertitel", "en": "English subtitles", "fr": "Sous-titres anglais", "ja": "英語字幕", "ko": "영어 자막", "ru": "Английские субтитры", "zh-CN": "英文字幕"},
+internal/enrich/i18n.go:20: line-length-limit: line is 122 characters, out of limit 120 (revive)
+	"game":              {"de": "Spiel", "en": "Game", "fr": "Jeu", "ja": "ゲーム", "ko": "게임", "ru": "Игра", "zh-CN": "游戏"},
+internal/enrich/i18n.go:21: line-length-limit: line is 134 characters, out of limit 120 (revive)
+	"h264":              {"de": "H.264", "en": "H.264", "fr": "H.264", "ja": "H.264", "ko": "H.264", "ru": "H.264", "zh-CN": "H.264"},
+internal/enrich/i18n.go:22: line-length-limit: line is 134 characters, out of limit 120 (revive)
+	"h265":              {"de": "H.265", "en": "H.265", "fr": "H.265", "ja": "H.265", "ko": "H.265", "ru": "H.265", "zh-CN": "H.265"},
+internal/enrich/i18n.go:23: line-length-limit: line is 135 characters, out of limit 120 (revive)
+	"images":            {"de": "Bilder", "en": "Images", "fr": "Images", "ja": "画像", "ko": "이미지", "ru": "Изображения", "zh-CN": "图片"},
+internal/enrich/i18n.go:24: line-length-limit: line is 140 characters, out of limit 120 (revive)
+	"japanese":          {"de": "Japanisch", "en": "Japanese", "fr": "Japonais", "ja": "日本語", "ko": "일본어", "ru": "Японский", "zh-CN": "日语"},
+internal/enrich/i18n.go:25: line-length-limit: line is 138 characters, out of limit 120 (revive)
+	"korean":            {"de": "Koreanisch", "en": "Korean", "fr": "Coréen", "ja": "韓国語", "ko": "한국어", "ru": "Корейский", "zh-CN": "韩语"},
+internal/enrich/i18n.go:26: line-length-limit: line is 179 characters, out of limit 120 (revive)
+	"lossless_audio":    {"de": "Verlustfreies Audio", "en": "Lossless audio", "fr": "Audio sans perte", "ja": "ロスレス音声", "ko": "무손실 오디오", "ru": "Lossless-аудио", "zh-CN": "无损音频"},
+internal/enrich/i18n.go:28: line-length-limit: line is 123 characters, out of limit 120 (revive)
+	"movie":             {"de": "Film", "en": "Movie", "fr": "Film", "ja": "映画", "ko": "영화", "ru": "Фильм", "zh-CN": "电影"},
+internal/enrich/i18n.go:30: line-length-limit: line is 173 characters, out of limit 120 (revive)
+	"multi_audio":       {"de": "Mehrsprachige Tonspur", "en": "Multi-audio", "fr": "Multi-audio", "ja": "マルチ音声", "ko": "다중 오디오", "ru": "Несколько дорожек", "zh-CN": "多音轨"},
+internal/enrich/i18n.go:31: line-length-limit: line is 128 characters, out of limit 120 (revive)
+	"music":             {"de": "Musik", "en": "Music", "fr": "Musique", "ja": "音楽", "ko": "음악", "ru": "Музыка", "zh-CN": "音乐"},
+internal/enrich/i18n.go:32: line-length-limit: line is 128 characters, out of limit 120 (revive)
+	"other":             {"de": "Andere", "en": "Other", "fr": "Autre", "ja": "その他", "ko": "기타", "ru": "Другое", "zh-CN": "其他"},
+internal/enrich/i18n.go:34: line-length-limit: line is 136 characters, out of limit 120 (revive)
+	"russian":           {"de": "Russisch", "en": "Russian", "fr": "Russe", "ja": "ロシア語", "ko": "러시아어", "ru": "Русский", "zh-CN": "俄语"},
+internal/enrich/i18n.go:35: line-length-limit: line is 145 characters, out of limit 120 (revive)
+	"software":          {"de": "Software", "en": "Software", "fr": "Logiciel", "ja": "ソフトウェア", "ko": "소프트웨어", "ru": "Программа", "zh-CN": "软件"},
+internal/enrich/i18n.go:36: line-length-limit: line is 168 characters, out of limit 120 (revive)
+	"tv_series_pack":    {"de": "Serienpaket", "en": "TV Series Pack", "fr": "Pack série TV", "ja": "シリーズ一括", "ko": "시리즈 모음", "ru": "Сборник сериала", "zh-CN": "剧集打包"},
+internal/enrich/i18n.go:37: line-length-limit: line is 147 characters, out of limit 120 (revive)
+	"tv_show":           {"de": "Fernsehserie", "en": "TV Show", "fr": "Série TV", "ja": "テレビ番組", "ko": "TV 프로그램", "ru": "Сериал", "zh-CN": "电视剧"},
+internal/enrich/i18n.go:38: line-length-limit: line is 141 characters, out of limit 120 (revive)
+	"web_dl":            {"de": "WEB-DL", "en": "WEB-DL", "fr": "WEB-DL", "ja": "WEB-DL", "ko": "WEB-DL", "ru": "WEB-DL", "zh-CN": "WEB-DL"},
+internal/enrich/i18n.go:39: line-length-limit: line is 154 characters, out of limit 120 (revive)
+	"zip":               {"de": "ZIP-Archiv", "en": "ZIP", "fr": "Archive ZIP", "ja": "ZIP アーカイブ", "ko": "ZIP 압축", "ru": "ZIP-архив", "zh-CN": "ZIP 压缩包"},
+internal/model/insert_sql_test.go:20: line-length-limit: line is 153 characters, out of limit 120 (revive)
+	db, err := gorm.Open(mysql.New(mysql.Config{Conn: sqlDB, SkipInitializeWithVersion: true}), &gorm.Config{DryRun: true, SkipDefaultTransaction: true})
+internal/model/torrents.go:59: line-length-limit: line is 124 characters, out of limit 120 (revive)
+	if t.SourcePublishedAt.Valid && t.SourcePublishedAt.Time.After(cutoff) && t.SourcePublishedAt.Time.Before(publishedAt) {
+internal/dhtcrawler/infohash_triage.go:87:5: if statements should only be cuddled with assignments (wsl)
+				if t, ok := foundTorrents[r.infoHash]; !ok ||
+				^
+internal/dhtcrawler/persist.go:273:6: if statements should only be cuddled with assignments (wsl)
+					if _, err := tx.Torrent.WithContext(ctx).Where(
+					^
+internal/dhtcrawler/persist.go:279:5: return statements should not be cuddled if block has more than two lines (wsl)
+				return nil
+				^
+internal/dhtcrawler/persist.go:305:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, l := range links {
+	^
+internal/dhtcrawler/persist.go:313:2: only one cuddle assignment allowed before range statement (wsl)
+	for name, group := range dict {
+	^
+internal/enrich/enrich.go:79:2: assignments should only be cuddled with other assignments (wsl)
+	i := strings.LastIndex(base, ".")
+	^
+internal/enrich/enrich.go:80:2: only one cuddle assignment allowed before if statement (wsl)
+	if i < 0 || i == len(base)-1 {
+	^
+internal/enrich/enrich.go:83:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return strings.ToLower(base[i+1:])
+	^
+internal/enrich/enrich.go:124:3: ranges should only be cuddled with assignments used in the iteration (wsl)
+		for _, p := range filePaths {
+		^
+internal/enrich/enrich.go:160:2: if statements should only be cuddled with assignments (wsl)
+	if tag, ok := extensionTags[ext]; ok {
+	^
+internal/enrich/enrich.go:175:2: expressions should not be cuddled with blocks (wsl)
+	sort.Strings(out)
+	^
+internal/enrich/enrich.go:176:2: return statements should not be cuddled if block has more than two lines (wsl)
+	return out
+	^
+internal/enrich/enrich_test.go:19:2: assignments should only be cuddled with other assignments (wsl)
+	tags := Tags("Some.Movie.2019.1080p.BluRay.x264-GRP.mkv", "mkv", 3, 1, 1)
+	^
+internal/enrich/enrich_test.go:40:2: assignments should only be cuddled with other assignments (wsl)
+	tr := Translations("movie")
+	^
+internal/enrich/enrich_test.go:41:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, locale := range Locales {
+	^
+internal/model/insert_sql_test.go:17:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:21:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/model/insert_sql_test.go:41:2: expressions should not be cuddled with blocks (wsl)
+	t.Log(sql[:200])
+	^
+56 issues:
+* errchkjson: 1
+* golines: 1
+* gosmopolitan: 1
+* revive: 35
+* wsl: 18
